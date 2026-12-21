@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-orchestrator",
+  "displayName": "Agy-Orchestrator",
+  "version": "1.0.0",
+  "description": "Model-aware subagent orchestration for Google Antigravity: single-author seam safety, cold-context security audit gates, and 23.7% lower token burn.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "paragon-ux",
+    "url": "https://github.com/paragon-ux"
+  },
+  "homepage": "https://paragon-ux.github.io/Agy-Orchestrator/",
+  "repository": "https://github.com/paragon-ux/Agy-Orchestrator",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "orchestrator",
+    "subagents",
+    "gemini",
+    "code-review",
+    "agentic-coding"
+  ],
+  "suggestedPrompts": [
+    "/orchestrate Implement this multi-package feature with single-author seam safety and a cold-context security and contract parity review",
+    "/orchestrate Reproduce and fix this intermittent production bug without weakening existing test assertions, then verify the diff",
+    "/orchestrate Run a scoped security boundary, contract parity, and deduplication audit across this repository"
+  ]
+}

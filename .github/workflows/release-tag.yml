@@ -1,0 +1,167 @@
+name: Publish npm package and GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "release-${{ github.workflow }}-${{ startsWith(github.ref, 'refs/tags/v') && 'publish' || github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Release gate (Node ${{ matrix.node }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Ensure tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          package_version="$(node -p "require('./package.json').version")"
+          tag_version="${GITHUB_REF_NAME#v}"
+          echo "package.json: ${package_version}"
+          echo "git tag:      ${tag_version}"
+          test "${package_version}" = "${tag_version}"
+      - name: Run non-destructive release preflight
+        run: node scripts/release-preflight.mjs
+      - name: Run automated test suites
+        run: npm test
+      - name: Verify npm package contents
+        run: npm run verify:package
+
+  publish:
+    name: Publish and create release
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Ensure npm supports trusted publishing
+        shell: bash
+        run: |
+          if ! node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)' "$(npm --version)"; then
+            npm install --global 'npm@11.21.3'
+          fi
+          node --version
+          npm --version
+      - name: Build publish tarball and extract plain-English release notes
+        id: pack
+        shell: bash
+        run: |
+          package_name="$(node -p "require('./package.json').name")"
+          package_version="$(node -p "require('./package.json').version")"
+          tarball="${package_name}-${package_version}.tgz"
+          release_tag="v${package_version}"
+          notes_file="$(mktemp)"
+          node --input-type=module - "${package_version}" "${notes_file}" <<'NODE'
+          import fs from "node:fs";
+          const [ver, outPath] = process.argv.slice(2);
+          const lines = fs.readFileSync("CHANGELOG.md", "utf8").replace(/\r\n/g, "\n").split("\n");
+          const headerPrefix = `## [${ver}]`;
+          const startIdx = lines.findIndex((line) => line === headerPrefix || line.startsWith(`${headerPrefix} `));
+          if (startIdx === -1) {
+            throw new Error(`Could not find CHANGELOG.md heading '${headerPrefix}'`);
+          }
+          let endIdx = lines.length;
+          for (let i = startIdx + 1; i < lines.length; i += 1) {
+            if (lines[i].startsWith("## [")) {
+              endIdx = i;
+              break;
+            }
+          }
+          const section = lines.slice(startIdx + 1, endIdx).join("\n").trim();
+          if (!section) {
+            throw new Error(`CHANGELOG.md section for version ${ver} is empty`);
+          }
+          const body = [
+            "## What changed",
+            "",
+            section,
+            "",
+            "## Install or upgrade",
+            "",
+            "```bash",
+            "npx --package=agy-orchestrator agy-orchestrator setup",
+            "npx --package=agy-orchestrator agy-orchestrator status",
+            "```",
+            "",
+            "## Links",
+            "",
+            "- Documentation: https://paragon-ux.github.io/Agy-Orchestrator/",
+            `- Full changelog: https://github.com/paragon-ux/Agy-Orchestrator/blob/v${ver}/CHANGELOG.md`,
+            ""
+          ].join("\n");
+          fs.writeFileSync(outPath, body, "utf8");
+          NODE
+          npm pack
+          test -f "${tarball}"
+          echo "tarball=${tarball}" >> "$GITHUB_OUTPUT"
+          echo "release_tag=${release_tag}" >> "$GITHUB_OUTPUT"
+          echo "notes_file=${notes_file}" >> "$GITHUB_OUTPUT"
+      - name: Create or verify GitHub Release and attach npm tarball
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.pack.outputs.release_tag }}
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+          NOTES_FILE: ${{ steps.pack.outputs.notes_file }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            existing_assets="$(gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name')"
+            if printf '%s\n' "${existing_assets}" | grep -Fx -- "${TARBALL}" >/dev/null; then
+              tmp_dir="$(mktemp -d)"
+              trap 'rm -rf "${tmp_dir}"' EXIT
+              gh release download "${RELEASE_TAG}" --pattern "${TARBALL}" --output "${tmp_dir}/${TARBALL}"
+              expected_sha="$(sha256sum "${TARBALL}" | awk '{print $1}')"
+              actual_sha="$(sha256sum "${tmp_dir}/${TARBALL}" | awk '{print $1}')"
+              if [ "${expected_sha}" != "${actual_sha}" ]; then
+                echo "Error: existing release asset ${TARBALL} on ${RELEASE_TAG} does not match newly built tarball (${actual_sha} != ${expected_sha}); refusing to overwrite." >&2
+                exit 1
+              fi
+              echo "Release asset ${TARBALL} on ${RELEASE_TAG} already matches built tarball (${expected_sha}); skipping duplicate upload."
+            else
+              gh release upload "${RELEASE_TAG}" "${TARBALL}"
+            fi
+          else
+            gh release create "${RELEASE_TAG}" "${TARBALL}" --verify-tag --title "Agy-Orchestrator ${RELEASE_TAG}" --notes-file "${NOTES_FILE}"
+          fi
+      - name: Publish to npm (OIDC Trusted Publishing or NPM_TOKEN)
+        env:
+          NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+        run: |
+          pkg_name="$(node -p "require('./package.json').name")"
+          pkg_version="$(node -p "require('./package.json').version")"
+          if npm view "${pkg_name}@${pkg_version}" version >/dev/null 2>&1; then
+            echo "Package ${pkg_name}@${pkg_version} is already published on npm; skipping duplicate publish."
+            exit 0
+          fi
+          if [ -n "${NPM_TOKEN_SECRET}" ]; then
+            export NODE_AUTH_TOKEN="${NPM_TOKEN_SECRET}"
+          fi
+          npm publish "${TARBALL}" --access public --provenance
