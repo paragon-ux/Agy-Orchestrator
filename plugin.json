@@ -3,7 +3,7 @@
   "name": "agy-orchestrator",
   "displayName": "Agy-Orchestrator",
   "version": "1.0.0",
-  "description": "Model-aware subagent orchestration for Google Antigravity: single-author seam safety, cold-context security audit gates, and lower parent input tokens.",
+  "description": "Installs the /orchestrate skill for Google Antigravity to coordinate multi-step tasks: keep connected edits together, delegate independent work to right-sized helpers, and check finished changes.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "paragon-ux",
@@ -21,8 +21,8 @@
     "agentic-coding"
   ],
   "suggestedPrompts": [
-    "/orchestrate Implement this multi-package feature with single-author seam safety and a cold-context security and contract parity review",
+    "/orchestrate Map this repository and propose a minimal plan before implementing the requested feature across affected packages",
     "/orchestrate Reproduce and fix this intermittent production bug without weakening existing test assertions, then verify the diff",
-    "/orchestrate Run a scoped security boundary, contract parity, and deduplication audit across this repository"
+    "/orchestrate Review this repository for security boundary issues, inconsistent behavior, and duplicated logic, then fix confirmed findings"
   ]
 }

@@ -1,31 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="orch-logo-title orch-logo-desc">
   <title id="orch-logo-title">Agy-Orchestrator</title>
-  <desc id="orch-logo-desc">Flat architectural fan-out and triage gate emblem: a deep-forest keystone spine branching orthogonally to a read-only research diamond, a disjoint worktree writer square, and a burnt-terracotta audit chevron.</desc>
-  <style>
-    :root {
-      --orch-spine: #78716C;
-      --orch-forest: #15803D;
-      --orch-stone: #68625C;
-      --orch-terra: #C2410C;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --orch-spine: #B8B2A6;
-        --orch-forest: #4ADE80;
-        --orch-stone: #D6D3D1;
-        --orch-terra: #FB923C;
-      }
-    }
-  </style>
-  <!-- Keystone coordinator node -->
-  <rect x="48" y="18" width="32" height="22" rx="3" fill="var(--orch-forest)"/>
-  <!-- Orthogonal fan-out bus -->
-  <path d="M64 40 V62 M26 62 H102 M26 62 V79 M64 62 V79 M102 62 V79" fill="none" stroke="var(--orch-spine)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <!-- Left lane: read-only research diamond -->
-  <polygon points="26,79 40,93 26,107 12,93" fill="none" stroke="var(--orch-forest)" stroke-width="4.5" stroke-linejoin="miter"/>
-  <!-- Center lane: disjoint writer square -->
-  <rect x="52" y="81" width="24" height="24" rx="2" fill="var(--orch-stone)"/>
-  <!-- Right lane: cold-context audit chevron -->
-  <polyline points="91,82 103,94 115,82" fill="none" stroke="var(--orch-terra)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <polyline points="91,95 103,107 115,95" fill="none" stroke="var(--orch-terra)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <desc id="orch-logo-desc">Double-walled octagonal gate crest matching the Agy plugin family: a deep cyan-to-indigo outer frame enclosing a coordinator apex node, a central delegation gate diamond, and three proportional routing lanes.</desc>
+  <defs>
+    <linearGradient id="orchCrestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0891B2" />
+      <stop offset="52%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="orchCoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="55%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <filter id="orchGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0891B2" flood-opacity="0.34" />
+    </filter>
+  </defs>
+
+  <!-- Outer Octagonal Gate Crest -->
+  <path d="M 45 18 L 83 18 L 110 45 L 110 83 L 83 110 L 45 110 L 18 83 L 18 45 Z"
+        fill="none"
+        stroke="url(#orchCrestGrad)"
+        stroke-width="5"
+        stroke-linejoin="round"
+        filter="url(#orchGlow)" />
+
+  <!-- Inner Faceted Frame -->
+  <path d="M 49 28 L 79 28 L 100 49 L 100 79 L 79 100 L 49 100 L 28 79 L 28 49 Z"
+        fill="url(#orchCrestGrad)"
+        fill-opacity="0.12"
+        stroke="url(#orchCoreGrad)"
+        stroke-width="2.5"
+        stroke-linejoin="round" />
+
+  <!-- Dashed Delegation Gate Threshold -->
+  <line x1="36" y1="64" x2="52" y2="64" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" />
+  <line x1="76" y1="64" x2="92" y2="64" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" />
+
+  <!-- Coordinator Spine and Proportional Lane Routes -->
+  <line x1="64" y1="48" x2="64" y2="55" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" />
+  <line x1="59" y1="70" x2="49" y2="80" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+  <line x1="64" y1="73" x2="64" y2="81" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+  <line x1="69" y1="70" x2="79" y2="80" stroke="#818CF8" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Central Delegation Gate Diamond -->
+  <path d="M 64 55 L 73 64 L 64 73 L 55 64 Z"
+        fill="url(#orchCoreGrad)"
+        stroke="#E0F2FE"
+        stroke-width="1.5"
+        stroke-linejoin="round" />
+  <circle cx="64" cy="64" r="2.6" fill="#083344" fill-opacity="0.45" />
+
+  <!-- Coordinator Apex Node -->
+  <circle cx="64" cy="42" r="6.5" fill="url(#orchCoreGrad)" />
+
+  <!-- Three Scoped Subagent Lane Nodes -->
+  <circle cx="46" cy="83" r="5" fill="#22D3EE" />
+  <circle cx="64" cy="87" r="5.5" fill="#38BDF8" />
+  <circle cx="82" cy="83" r="5" fill="#818CF8" />
 </svg>

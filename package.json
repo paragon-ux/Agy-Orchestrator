@@ -1,7 +1,7 @@
 {
   "name": "agy-orchestrator",
   "version": "1.0.0",
-  "description": "Model-aware subagent orchestration for Google Antigravity: single-author seam safety, cold-context security audit gates, and lower parent input tokens.",
+  "description": "Installs the /orchestrate skill for Google Antigravity to coordinate multi-step tasks: keep connected edits together, delegate independent work to right-sized helpers, and check finished changes.",
   "main": "scripts/install-register.mjs",
   "exports": {
     ".": "./scripts/install-register.mjs",

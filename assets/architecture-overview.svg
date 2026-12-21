@@ -1,142 +1,169 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-arch-title orch-arch-desc">
-  <title id="orch-arch-title">Agy-Orchestrator Execution Topology</title>
-  <desc id="orch-arch-desc">Left-to-right drafting schematic showing the single-author spine on the left, a dashed delegation boundary with orthogonal routes into three bounded subagent lanes in the center, and the triage and closure gate on the right with a terracotta hand-back return path.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 452" width="900" height="452" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-arch-title orch-arch-desc">
+  <title id="orch-arch-title">Agy-Orchestrator Gated Execution Flow and Antigravity Runtime Roles</title>
+  <desc id="orch-arch-desc">Left-to-right gated execution topology showing a single-author main coordinator spine passing through a delegation gate diamond into three bounded Antigravity runtime role lanes (read-only research reviewers, flash browser verifier, and disjoint self worktrees), merging into triage and closure with a hand-back return loop and an optional dashed Agy-Context-Saver companion dock at the bottom.</desc>
   <style>
     :root {
-      --orch-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-      --orch-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      --orch-bg: #FAF8F5;
-      --orch-card: #FFFFFF;
-      --orch-band: #F2EFEA;
-      --orch-rule: #D6D3D1;
-      --orch-fg: #1C1917;
-      --orch-muted: #57534E;
-      --orch-forest: #14532D;
-      --orch-forest-bar: #166534;
-      --orch-forest-tint: #ECF3EE;
-      --orch-terra: #9A3412;
-      --orch-terra-bar: #C2410C;
-      --orch-terra-tint: #FBF0EA;
-      --orch-axis: #78716C;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #57606a;
+      --line: #57606a;
+      --card: #ffffff;
+      --card-border: #d0d7de;
+      --band-orch: #f0f9fc;
+      --band-orch-border: #7cc4db;
+      --gate-bg: #e0f2fe;
+      --band-runtime: #f6f8fa;
+      --band-runtime-border: #d0d7de;
+      --audit-bg: #eef8f0;
+      --audit-border: #52a868;
+      --band-acs: #f7f4fc;
+      --band-acs-border: #c2a8f0;
+      --teal: #0e7490;
+      --teal-strong: #0891b2;
+      --green: #1a7f37;
+      --purple: #6639ba;
+      --amber: #9a6700;
+      --amber-mark: #bf8700;
+      --amber-bg: #fff8c5;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --orch-bg: #141413;
-        --orch-card: #1D1C1A;
-        --orch-band: #23211E;
-        --orch-rule: #3A3733;
-        --orch-fg: #F5F2EC;
-        --orch-muted: #B8B2A6;
-        --orch-forest: #6EE7A0;
-        --orch-forest-bar: #4ADE80;
-        --orch-forest-tint: #14241B;
-        --orch-terra: #FDBA74;
-        --orch-terra-bar: #FB923C;
-        --orch-terra-tint: #2B1B12;
-        --orch-axis: #8C857B;
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #9ea7b3;
+        --line: #8b949e;
+        --card: #161b22;
+        --card-border: #30363d;
+        --band-orch: #0f212b;
+        --band-orch-border: #1e607a;
+        --gate-bg: #132d3b;
+        --band-runtime: #161b22;
+        --band-runtime-border: #30363d;
+        --audit-bg: #122117;
+        --audit-border: #2d7a43;
+        --band-acs: #1b1726;
+        --band-acs-border: #55407d;
+        --teal: #38bdf8;
+        --teal-strong: #22d3ee;
+        --green: #3fb950;
+        --purple: #bc8cff;
+        --amber: #e3b341;
+        --amber-mark: #d29922;
+        --amber-bg: #272115;
       }
     }
-    text { font-family: var(--orch-font); fill: var(--orch-fg); }
-    .orch-title { font-size: 18px; font-weight: 700; }
-    .orch-sub { font-size: 12.5px; fill: var(--orch-muted); }
-    .orch-col-head { font-size: 12.5px; font-weight: 700; }
-    .orch-box-title { font-size: 13.5px; font-weight: 700; }
-    .orch-box-body { font-size: 12px; fill: var(--orch-muted); }
-    .orch-tag { font-family: var(--orch-mono); font-size: 12px; font-weight: 600; }
-    .orch-foot { font-size: 12px; fill: var(--orch-muted); }
+    text { font-family: var(--font); fill: var(--fg); }
+    .hdr-title { font-size: 17px; font-weight: 700; }
+    .hdr-sub { font-size: 12px; fill: var(--muted); }
+    .col-title { font-size: 13px; font-weight: 700; }
+    .card-title { font-size: 13px; font-weight: 600; }
+    .card-body { font-size: 12px; fill: var(--muted); }
+    .tag { font-family: var(--mono); font-size: 12px; font-weight: 600; text-anchor: middle; }
   </style>
 
-  <rect x="0" y="0" width="960" height="440" rx="4" fill="var(--orch-bg)"/>
+  <!-- Adaptive canvas background (clean on GitHub and Zensical light and dark) -->
+  <rect x="0" y="0" width="900" height="452" rx="12" fill="var(--bg)"/>
 
   <!-- Masthead -->
-  <text class="orch-title" x="24" y="34">How /orchestrate separates coupled edits from bounded subagents</text>
-  <text class="orch-sub" x="24" y="54">Drafting flow from primary coordinator through delegation boundary to triage and verified closure</text>
-  <line x1="24" y1="68" x2="936" y2="68" stroke="var(--orch-rule)" stroke-width="1"/>
+  <text class="hdr-title" x="24" y="34">Agy-Orchestrator gated execution flow and Antigravity runtime roles</text>
+  <text class="hdr-sub" x="24" y="53">Single-author main spine fanning out through a delegation gate into bounded Antigravity roles, with return triage</text>
+  <line x1="24" y1="65" x2="876" y2="65" stroke="var(--card-border)" stroke-width="1"/>
 
-  <!-- Column headers -->
-  <text class="orch-col-head" x="24" y="92" style="fill:var(--orch-forest)">1. Single-author spine</text>
-  <text class="orch-col-head" x="348" y="92">2. Bounded subagent lanes</text>
-  <text class="orch-col-head" x="700" y="92" style="fill:var(--orch-forest)">3. Triage and closure</text>
+  <!-- COLUMN 1: Main Coordinator Spine -->
+  <g id="col-coordinator">
+    <rect x="24" y="80" width="212" height="274" rx="10" fill="var(--band-orch)" stroke="var(--band-orch-border)" stroke-width="1.25"/>
+    <text class="col-title" x="38" y="105" style="fill:var(--teal)">Main Coordinator</text>
 
-  <!-- LEFT COLUMN: Single-Author Spine -->
-  <rect x="24" y="106" width="244" height="270" rx="3" fill="var(--orch-card)" stroke="var(--orch-rule)" stroke-width="1"/>
-  <rect x="24" y="106" width="4" height="270" fill="var(--orch-forest-bar)"/>
+    <rect x="36" y="118" width="188" height="66" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="card-title" x="48" y="140">Model Handshake</text>
+    <text class="card-body" x="48" y="158">Confirm tier or inherit;</text>
+    <text class="card-body" x="48" y="174">browser stays on flash</text>
 
-  <text class="orch-box-title" x="42" y="136">Model handshake</text>
-  <text class="orch-box-body" x="42" y="156">Confirm tier or inherit default</text>
-  <text class="orch-box-body" x="42" y="173">Browser stays on flash tier</text>
-  <line x1="42" y1="190" x2="252" y2="190" stroke="var(--orch-rule)" stroke-width="1"/>
+    <rect x="36" y="194" width="188" height="68" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="card-title" x="48" y="216">Coupled Code Spine</text>
+    <text class="card-body" x="48" y="234">Shared schemas, proxies,</text>
+    <text class="card-body" x="48" y="250">small diffs stay local</text>
 
-  <text class="orch-box-title" x="42" y="218">3-check delegation gate</text>
-  <text class="orch-box-body" x="42" y="238">1. Disjoint files and runtime state</text>
-  <text class="orch-box-body" x="42" y="255">2. Self-contained brief with paths</text>
-  <text class="orch-box-body" x="42" y="272">3. Net leverage over cold start</text>
-  <line x1="42" y1="289" x2="252" y2="289" stroke="var(--orch-rule)" stroke-width="1"/>
+    <rect x="36" y="272" width="188" height="70" rx="6" fill="var(--gate-bg)" stroke="var(--band-orch-border)" stroke-width="1"/>
+    <text class="card-title" x="48" y="294" style="fill:var(--teal)">3-Check Gate</text>
+    <text class="card-body" x="48" y="312">Disjoint surface, clean</text>
+    <text class="card-body" x="48" y="328">brief &amp; net leverage</text>
+  </g>
 
-  <text class="orch-box-title" x="42" y="317">Coupled seams</text>
-  <text class="orch-box-body" x="42" y="337">Keep shared schemas, proxies,</text>
-  <text class="orch-box-body" x="42" y="354">and small diffs single-authored</text>
+  <!-- Gate boundary + fan-out routing -->
+  <g id="gate-fanout">
+    <line x1="268" y1="86" x2="268" y2="348" stroke="var(--band-orch-border)" stroke-width="1.25" stroke-dasharray="4 4"/>
+    <path d="M236,218 H284 M284,128 V314 M284,128 H298 M284,226 H298 M284,314 H298" fill="none" stroke="var(--teal-strong)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="304,128 296,123.5 296,132.5" fill="var(--green)"/>
+    <polygon points="304,226 296,221.5 296,230.5" fill="var(--teal-strong)"/>
+    <polygon points="304,314 296,309.5 296,318.5" fill="var(--line)"/>
+    <!-- Delegation Gate Diamond -->
+    <polygon points="268,207 279,218 268,229 257,218" fill="var(--gate-bg)" stroke="var(--teal-strong)" stroke-width="2"/>
+  </g>
 
-  <!-- Dashed delegation boundary -->
-  <line x1="308" y1="90" x2="308" y2="386" stroke="var(--orch-axis)" stroke-width="1.25" stroke-dasharray="5 4"/>
-  <rect x="275" y="366" width="66" height="20" rx="2" fill="var(--orch-bg)"/>
-  <text class="orch-tag" x="308" y="381" text-anchor="middle" style="fill:var(--orch-muted)">gate</text>
+  <!-- COLUMN 2: Bounded Antigravity Runtime Role Lanes -->
+  <g id="col-lanes">
+    <!-- Lane 1: Read-only research (Emerald audit highlight) -->
+    <rect x="304" y="80" width="312" height="96" rx="10" fill="var(--audit-bg)" stroke="var(--audit-border)" stroke-width="1.25"/>
+    <text class="card-title" x="320" y="106" style="fill:var(--green)">Read-Only research Reviewers</text>
+    <text class="card-body" x="320" y="126">1 reviewer up to ~2.5k LOC / 15 files;</text>
+    <text class="card-body" x="320" y="144">scales across subsystems above (no cap)</text>
+    <text class="card-body" x="320" y="162">Read-only git diff; zero test runners</text>
 
-  <!-- Orthogonal fan-out routes (spine -> center lanes) -->
-  <path d="M268 158 H326 V148 H348 M326 158 V238 H348 M326 238 V328 H348" fill="none" stroke="var(--orch-axis)" stroke-width="1.5"/>
-  <polygon points="348,148 340,143.5 340,152.5" fill="var(--orch-axis)"/>
-  <polygon points="348,238 340,233.5 340,242.5" fill="var(--orch-axis)"/>
-  <polygon points="348,328 340,323.5 340,332.5" fill="var(--orch-axis)"/>
+    <!-- Lane 2: Flash browser verifier -->
+    <rect x="304" y="188" width="312" height="76" rx="10" fill="var(--card)" stroke="var(--band-orch-border)" stroke-width="1.25"/>
+    <text class="card-title" x="320" y="213" style="fill:var(--teal)">Flash browser Verifier</text>
+    <text class="card-body" x="320" y="233">Stages sandbox refs &amp; uploads on flash;</text>
+    <text class="card-body" x="320" y="251">in-memory fallback on split hosts</text>
 
-  <!-- CENTER COLUMN: Bounded Subagent Lanes -->
-  <!-- Lane 1: Read-only research (taller: primary audit workhorse) -->
-  <rect x="348" y="106" width="296" height="92" rx="3" fill="var(--orch-forest-tint)" stroke="var(--orch-forest-bar)" stroke-width="1.25"/>
-  <text class="orch-box-title" x="364" y="132" style="fill:var(--orch-forest)">Read-only research lanes</text>
-  <text class="orch-box-body" x="364" y="152">1 reviewer up to ~2.5k LOC / 15 files;</text>
-  <text class="orch-box-body" x="364" y="169">specialists above with review-rubric.md</text>
-  <text class="orch-box-body" x="364" y="186">Read-only git diff, zero test runners</text>
+    <!-- Lane 3: Disjoint self worktrees -->
+    <rect x="304" y="276" width="312" height="78" rx="10" fill="var(--band-runtime)" stroke="var(--band-runtime-border)" stroke-width="1.25"/>
+    <text class="card-title" x="320" y="301">Disjoint self Worktrees</text>
+    <text class="card-body" x="320" y="321">Isolated branch or share copies for</text>
+    <text class="card-body" x="320" y="339">independent repos; 4 hand-back rules</text>
+  </g>
 
-  <!-- Lane 2: Flash browser verifier -->
-  <rect x="348" y="210" width="296" height="72" rx="3" fill="var(--orch-card)" stroke="var(--orch-rule)" stroke-width="1"/>
-  <text class="orch-box-title" x="364" y="236">Flash browser verifier</text>
-  <text class="orch-box-body" x="364" y="255">Stages sandbox refs and uploads;</text>
-  <text class="orch-box-body" x="364" y="272">in-memory fallback on split hosts</text>
+  <!-- Merge connectors -->
+  <g id="gate-merge">
+    <path d="M616,128 H640 V314 H616 M616,226 H658" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="664,226 656,221.5 656,230.5" fill="var(--line)"/>
+  </g>
 
-  <!-- Lane 3: Disjoint worktree writers -->
-  <rect x="348" y="294" width="296" height="82" rx="3" fill="var(--orch-band)" stroke="var(--orch-rule)" stroke-width="1"/>
-  <text class="orch-box-title" x="364" y="320">Disjoint worktree writers</text>
-  <text class="orch-box-body" x="364" y="339">Isolated branch or share worktrees;</text>
-  <text class="orch-box-body" x="364" y="356">4 mechanical hand-back triggers</text>
+  <!-- COLUMN 3: Triage and Verified Closure -->
+  <g id="col-triage">
+    <rect x="664" y="80" width="212" height="274" rx="10" fill="var(--band-orch)" stroke="var(--band-orch-border)" stroke-width="1.25"/>
+    <text class="col-title" x="678" y="105" style="fill:var(--teal)">Triage &amp; Closure</text>
 
-  <!-- Orthogonal return routes (lanes -> triage) -->
-  <path d="M644 152 H672 V210 H700 M644 246 H672 V210 M644 335 H672 V210" fill="none" stroke="var(--orch-axis)" stroke-width="1.5"/>
-  <polygon points="700,210 692,205.5 692,214.5" fill="var(--orch-axis)"/>
+    <rect x="676" y="118" width="188" height="66" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="card-title" x="688" y="140">Wakeup Guard</text>
+    <text class="card-body" x="688" y="158">Pure yield mid-wave;</text>
+    <text class="card-body" x="688" y="174">enter_plan_mode first</text>
 
-  <!-- RIGHT COLUMN: Triage and Closure -->
-  <rect x="700" y="106" width="236" height="270" rx="3" fill="var(--orch-card)" stroke="var(--orch-rule)" stroke-width="1"/>
-  <rect x="700" y="106" width="4" height="270" fill="var(--orch-forest-bar)"/>
+    <rect x="676" y="194" width="188" height="68" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="card-title" x="688" y="216">Spec vs. Hardening</text>
+    <text class="card-body" x="688" y="234">Merge findings; check</text>
+    <text class="card-body" x="688" y="250">fixes against Est. LOC</text>
 
-  <text class="orch-box-title" x="718" y="136">Planner wakeup guard</text>
-  <text class="orch-box-body" x="718" y="156">Pure yield on partial waves;</text>
-  <text class="orch-box-body" x="718" y="173">enter_plan_mode before triage</text>
-  <line x1="718" y1="190" x2="920" y2="190" stroke="var(--orch-rule)" stroke-width="1"/>
+    <rect x="676" y="272" width="188" height="70" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="card-title" x="688" y="294">Verified Closure</text>
+    <text class="card-body" x="688" y="312">Integrate diffs, rerun</text>
+    <text class="card-body" x="688" y="328">checks, clean git tree</text>
+  </g>
 
-  <text class="orch-box-title" x="718" y="218">Spec vs. hardening</text>
-  <text class="orch-box-body" x="718" y="238">Merge findings, resolve conflicts,</text>
-  <text class="orch-box-body" x="718" y="255">bound fixes against Est. LOC</text>
-  <line x1="718" y1="272" x2="920" y2="272" stroke="var(--orch-rule)" stroke-width="1"/>
+  <!-- Hand-back / mid-flight pivot return loop -->
+  <g id="handback-loop">
+    <path d="M770,354 V372 H130 V360" fill="none" stroke="var(--amber-mark)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="130,354 125.5,362 134.5,362" fill="var(--amber-mark)"/>
+    <rect x="336" y="360" width="248" height="24" rx="6" fill="var(--amber-bg)" stroke="var(--amber-mark)" stroke-width="1"/>
+    <text class="tag" x="460" y="376" style="fill:var(--amber)">hand-back or mid-flight pivot</text>
+  </g>
 
-  <text class="orch-box-title" x="718" y="300">Verified closure</text>
-  <text class="orch-box-body" x="718" y="320">Integrate diffs, inspect status,</text>
-  <text class="orch-box-body" x="718" y="337">re-run checks, keep verdicts</text>
-  <text class="orch-box-body" x="718" y="354">out of tracked public docs</text>
-
-  <!-- Terracotta escalation / hand-back feedback path -->
-  <path d="M700 350 H680 V400 H146 V376" fill="none" stroke="var(--orch-terra-bar)" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <polygon points="146,376 141.5,384 150.5,384" fill="var(--orch-terra-bar)"/>
-  <rect x="292" y="388" width="256" height="24" rx="2" fill="var(--orch-terra-tint)" stroke="var(--orch-terra-bar)" stroke-width="1"/>
-  <text class="orch-tag" x="420" y="405" text-anchor="middle" style="fill:var(--orch-terra)">hand-back or pivot to coordinator</text>
-
-  <!-- Footer -->
-  <text class="orch-foot" x="24" y="429">Pure-skill plugin: zero daemons, hooks, or MCP servers. Frontmatter: 590 B (70 words, ~100 to 150 tokens).</text>
+  <!-- Optional Agy-Context-Saver Companion Dock -->
+  <g id="companion-acs">
+    <rect x="24" y="394" width="852" height="44" rx="10" fill="var(--band-acs)" stroke="var(--band-acs-border)" stroke-width="1.25" stroke-dasharray="6 4"/>
+    <text class="col-title" x="40" y="421" style="fill:var(--purple)">Optional Agy-Context-Saver</text>
+    <text class="card-body" x="244" y="421">Pre-tool read &amp; shell guards  |  RTK output compression  |  agy-context transcript CLI</text>
+  </g>
 </svg>

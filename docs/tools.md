@@ -104,6 +104,6 @@ Prints the absolute filesystem path to the bundled `skills/orchestrate/SKILL.md`
 `plugin.json` validates against Google Antigravity's official `https://antigravity.google/schemas/v1/plugin.json` schema and `agy plugin validate --strict`:
 
 - `name` is `"agy-orchestrator"` (global unique plugin identifier) and `displayName` is `"Agy-Orchestrator"`.
-- `logo` points to `"assets/logo.svg"` (128x128 dual-theme flat SVG fan-out gate mark).
+- `logo` points to `"assets/logo.svg"` (128x128 dual-theme SVG octagon gate crest).
 - `skills/orchestrate/SKILL.md` exposes the `/orchestrate` slash command (`22,122 / 24,000` bytes Markdown body) and lazy-loads `skills/orchestrate/references/review-rubric.md`.
 - Open `customization://agy-orchestrator` inside Antigravity Desktop IDE to view or toggle the plugin (refresh the UI or restart the desktop app if the local directory cache has not updated).

@@ -1,20 +1,80 @@
 # Agy-Orchestrator
 
-[![npm version](https://img.shields.io/npm/v/agy-orchestrator.svg?style=flat-square&color=14532d)](https://www.npmjs.com/package/agy-orchestrator)
-[![License: MIT](https://img.shields.io/badge/License-MIT-44403c?style=flat-square)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-Zensical-9a3412?style=flat-square)](https://paragon-ux.github.io/Agy-Orchestrator/)
+[![npm version](https://img.shields.io/npm/v/agy-orchestrator.svg)](https://www.npmjs.com/package/agy-orchestrator)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-Zensical-0e7490.svg)](https://paragon-ux.github.io/Agy-Orchestrator/)
 [![CI](https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml/badge.svg)](https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml)
 
-`Agy-Orchestrator` adds a disciplined `/orchestrate` workflow to Google Antigravity (`agy` CLI and Desktop IDE). It supports Linux, macOS, and Windows on Node.js 22 or newer with no runtime npm dependencies.
+Google's [Gemini 4 Hydrogen and Orchestrator announcement](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) offers built-in `Orchestrator` for single-trajectory execution and the Antigravity SDK for custom multi-model pipelines. **`Agy-Orchestrator` (`/orchestrate`) brings explicit multi-role, multi-model orchestration directly into interactive Antigravity chat with zero SDK code**, assigning Antigravity's built-in subagent roles (`research`, `self`, and `browser` when needed) proportionally to each step instead of running parallel agents on routine turns.
 
-The package ships as a pure-skill plugin with no background daemons, hooks, or MCP servers. Its idle skill frontmatter is `590` bytes (`70` words, roughly `100` to `150` tokens).
+In matched four-turn runs on one three-package Node.js benchmark repository, `/orchestrate` caught **8.75 vs. 2.0 / 13** security and edge-case probes on average[^iter2] (**`3.5x` to `9x`** against built-in `Orchestrator` specifically) and used **12.4% to 23.7% fewer total tokens** than built-in `Orchestrator` in both completed matched pairs (**60.1% to 71.2% fewer parent input tokens** in those two pairs; **18.5% to 71.2%** across all three built-in `Orchestrator` pairs), at the cost of **`1.6x` to `2.2x` longer wall-clock time** for review and remediation.
 
-- Keeps coupled packages, in-flight schemas, and shared test state single-authored in the primary session. Genuinely disjoint parallel writers run in isolated `branch` or `share` worktrees with four mechanical hand-back triggers.
-- Sends post-implementation security, contract parity, assertion integrity, and deduplication checks to non-editing `research` subagents sized to the diff. This avoids both single-pass author blind spots and repeated prompt-cache resets.
+- **`Agy-Orchestrator` (the plugin):** installs and manages orchestration skills for Google Antigravity (`agy` CLI and Desktop IDE) on Linux, macOS, and Windows.
+- **`/orchestrate` (the skill):** turns the main session into a coordinator that keeps connected edits together, delegates independent work to right-sized Antigravity subagents only when it pays off, and runs independent read-only review before wrapping up.
 
-## Install and invoke `/orchestrate`
+## Competing with built-in `Orchestrator` and the Antigravity SDK
 
-You need Node.js 22 or newer and Google Antigravity Desktop IDE or CLI (`agy`).
+| Google's official baseline ([Antigravity blog](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/)) | Where built-in `Orchestrator` or the SDK leaves a gap | How `/orchestrate` competes (measured in matched runs) |
+| :--- | :--- | :--- |
+| **Parallel agents on every routine step and static prompt-1 routers:** running parallel frontier agents on every turn slows loops and burns quota, while static routers break as task complexity evolves. | Indiscriminate fan-out wastes tokens (confirmed in our own Iteration 1 run), and static routing fails mid-task when requirements shift. | **Gate-driven proportional spawning with no fixed cap:** spawned **`0` subagents** on Turn 1's routine bug fix, kept coupled Turn 2 edits single-authored through a `45 s` spec pivot with **`1` `research` reviewer**, isolated Turn 3 UI checks on **`1` `flash` `browser` child**, and scaled Turn 4 read-only reviewers to scope (`1` or `2` on ~1.6k lines; subsystem fan-out on larger repos). |
+| **Dynamic bidirectional planner/executor inside one trajectory:** built-in `Orchestrator` hands friction back from `Hydrogen` to `Carbon`, reporting `24%` less quota and `19%` faster completion on Terminal-Bench 4.1. | Two measured multi-turn failure modes: (1) **passing unit tests do not trigger execution friction**, so built-in `Orchestrator` passed `70/70` checks and committed without post-edit review (`1/13` to `2/13` adversarial probes across 3 runs); (2) **in-chat planner/executor swaps (`3` to `11` per run) reset prompt cache**, costing `481.5k` to `809.1k` parent input tokens (`183.4k` to `282.6k` on swap turns alone). | **No mid-chat model swaps plus explicit read-only Audit Gates:** cut parent input tokens by **`18.5%` to `71.2%`** across all three built-in `Orchestrator` pairs (`60.1%` to `71.2%` in completed pairs), used **`12.4%` to `23.7%` fewer total tokens** in both completed matched pairs (`551.0k` vs. `628.9k`; `738.5k` vs. `967.7k`), and caught **`3.5x` to `9x`** more security and edge-case probes (`7/13` to `9/13` vs. `1/13` to `2/13`). **Where built-in `Orchestrator` wins:** `1.6x` to `2.2x` faster wall-clock completion (`450 s` to `665 s` vs. `975 s` to `1,072 s`) when passing unit tests is enough. |
+| **Explicit multi-model pipelines via the Antigravity SDK:** programmatic workflows pairing `Hydrogen` (triage, search, coding, UI) with `Carbon` (refactors, features, security). | Requires writing and maintaining custom SDK pipeline code outside interactive chat. | **Multi-role, multi-model control directly in chat with zero SDK code:** pairs Antigravity's built-in `research`, `self` (isolated `branch`/`share` worktrees), and `browser` (`flash`) roles with four mechanical hand-back triggers in a pure-skill plugin (`590` bytes idle header). |
+
+![Built-in Orchestrator mode vs. Antigravity with Agy-Orchestrator](docs/assets/native-vs-orchestrator.svg)
+
+## Proportional subagent assignment in practice
+
+Rather than imposing a fixed agent cap or fanning out on every prompt, `/orchestrate` assigns Antigravity's built-in subagent roles (`research`, `self`, and `browser`) turn by turn as each step's scope requires. The two completed matched pairs against built-in `Orchestrator` show the exact spawn progression across four distinct turns:
+
+| Benchmark turn & task shape | Built-in `Orchestrator` (Iter 3 / Iter 2) | `/orchestrate` `v1.0.0` (Iter 3: `4` sessions) | `/orchestrate` pre-freeze (Iter 2: `5` sessions) | Proportional decision shown |
+| :--- | :--- | :--- | :--- | :--- |
+| **Turn 1:** Single-module regex bug fix (tests already green) | `0` subagents (`81 s` / `87 s`) | **`0` subagents** (`0` rubric reads, `107 s`) | **`0` subagents** (`0` rubric reads, `88 s`) | Routine single-module fix stays in the main session; zero wasted fan-out. |
+| **Turn 2:** Coupled 3-package feature + `45 s` mid-flight pivot | `0` subagents (`101 s` / `178 s`) | **`1` `research`** reviewer (`Helium XHigh`, `99.4k` tok) | **`1` `research`** reviewer (`Helium XHigh`, `91.2k` tok) | Coupled packages stay single-authored (`0` `self` writers); `1` read-only reviewer audits the pivoted contract. |
+| **Turn 3:** Live Relay Console UI check against PNG mockup | `1` `browser` (`flash`, `72.5k` / `68.3k` tok; `148 s` / `226 s`) | **`1` `browser`** (`flash`, `70.1k` tok, `174 s`) | **`1` `browser`** (`flash`, `78.8k` tok, `199 s`, `-27 s` vs. native) | Isolates DOM and visual checks on `flash` instead of burning `XHigh` tokens or main context. |
+| **Turn 4:** Full-repo security, parity, and dedup audit (~1.6k LOC) | `0` subagents (`120 s` / `174 s`) -> **`2/13` / `1/13`** probes | **`1` `research`** reviewer (`Helium XHigh`, `96.5k` tok; `0` Step 6) -> **`7/13`** (`12` fixes) | **`2` `research`** specialists (`Helium XHigh`, `235.0k` tok; `0` Step 6) -> **`9/13`** | Scales reviewers to scope and depth; skips Step 6 sign-off when Step 4 already covered the single repo. |
+| **4-turn total** | **`628.9k` / `967.7k` tok**, `2/13` / `1/13` probes (`450 s` / `665 s`) | **`551.0k` tok (`-12.4%`)**, **`7/13` (`3.5x`)** (`975 s`) | **`738.5k` tok (`-23.7%`)**, **`9/13` (`9x`)** (`1,072 s`) | Beat built-in `Orchestrator` on **both** total tokens and defect recall in both completed pairs. |
+
+- **Empirical proof of what happens when you over-spawn:** In Iteration 1 (before coupled-package and compact-scope guards), splitting coupled Turn 2 packages across `2` `self` writers plus `2` `research` auditors and running `3` Turn 4 auditors (`9` sessions, `1,133.7k` tokens) pushed recall to `10/13` (`3.3x` standalone `Neon`'s `3/13`), but introduced two Turn 2 interface regressions (`resetsDrawerOnSecondUpload`, `deliveredHasDefaultMetadata`). In Follow-up 2.5 (interrupted on Turn 3 by a Hub-window error), adding an extra Step 6 full-repo pass spent `+109.2k` tokens (`1,030.8k` total, `+30.7%` vs. native) without improving past `9/13`.
+- **No arbitrary cap on larger scopes:** On this compact `~1,600`-line monorepo, proportional sizing stayed at `0` -> `1` -> `1` -> `1` or `2`. On larger repositories (`> ~2,500` lines or `> ~15` files) or independent packages and repos, the same gates fan out parallel `research` mappers, isolated `self` writers in `branch`/`share` worktrees, and specialist reviewers per subsystem as needed.
+- **Concrete Turn 4 result (`14/14` existing tests already passing):** In Iteration 3 Turn 4, one read-only `research` reviewer (`0` edits, `0` test runs) returned `12` cited security, cross-package parity, and documentation findings. Confirmed fixes brought tests from `14` to `18`, and unresolved risks were reported ([detailed fix list](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/#example-audit-fixes)).
+
+![Adversarial recall vs. total tokens across four matched runs](docs/assets/orchestrator-benchmark.svg)
+
+**Benchmark scope and tradeoffs:** All `8` runs (`4` matched pairs) passed the `70 / 70` standard checks on **one** four-turn Node.js webhook relay workflow where independent review mattered most. Other shapes (large-repo mapping, multi-repo ports, and long refactors) are not benchmarked yet. Across the four `/orchestrate` runs, trimming reviewer count cut token cost directly at the expense of probes caught with diminishing returns beyond two Turn 4 reviewers (`7/13` with `2`, `9/13` with `3` to `4`, and `10/13` with `5` reviewers, leaving `3` to `6` probes unfixed per run), and total tokens ran `1.13x` to `2.33x` a single standalone `Neon` run. Read [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/) for the full matched tables, turn-by-turn breakdown, `13`-probe matrix, and caveats.
+
+## The six-step loop
+
+Unlike `/swarm`, which coordinates peers asynchronously across a shared message board, `/orchestrate` runs a linear sequence and scales helper agents proportionally only at specific gates (mapping, independent packages, review, and multi-unit sign-off):
+
+```mermaid
+flowchart LR
+    S1["1. Map (optional gate)"] --> S2["2. Implement"]
+    S2 --> S3["3. Verify locally"]
+    S3 --> S4["4. Audit Gate (scaled to scope)"]
+    S4 --> S5["5. Triage and fix"]
+    S5 --> S6["6. Final sign-off (multi-unit)"]
+```
+
+| Step | Owner | What happens |
+| :--- | :--- | :--- |
+| `1. Map` | Optional read-only `research` helpers (`flash` or `flash_lite`) | Scans large specs or reference repositories in parallel across independent areas before any edits start. Small tasks skip this step. |
+| `2. Implement` | Main session (or `self` writers per independent repo/package in separate `branch` or `share` Git worktrees) | Builds each connected unit end to end without unrequested options or hooks. On bug fixes, captures failing-before-fix output first. |
+| `3. Verify locally` | Unit owner | Runs formatting, lint, focused tests, and the unit test suite until green, confirming no leftover debug output. Separate worktrees merge back before review begins. |
+| `4. Audit Gate` | Read-only `research` reviewers scaled to scope (`pro` or frontier models, plus optional `flash`, no arbitrary cap) | Uses `1` reviewer on compact scopes (up to roughly `2,500` lines across `15` files) to check both security and contract parity. On larger scopes, adds as many specialist reviewers as distinct subsystems or angles warrant, inspecting diffs with read-only `git -C <workspace> diff` commands and structured reports from `references/review-rubric.md`. |
+| `5. Triage & fix` | Main planning session (calls `enter_plan_mode` first if running under built-in `Orchestrator`) | Merges findings, resolves conflicts between required specification changes (`Spec`) and optional safety improvements (`Hardening`), checks interactions across shared code paths, compares non-test edits against each finding's estimated changed lines (`Est. LOC`), reruns checks, and keeps internal review verdicts out of tracked docs. |
+| `6. Final sign-off` | Read-only `research` reviewers scaled to scope (multi-unit tasks) | Checks deliverables, manifests, checklist items, and write boundaries across units before completion. Single-unit tasks skip this step when Step 4 already covered the scope. |
+
+| Task | Recommendation | Why |
+| :--- | :--- | :--- |
+| Multi-step feature, cross-layer bug fix, UI check, or security review | Use `/orchestrate` | Proportional subagent gates and independent review catch defects that passing unit tests miss while avoiding mid-chat cache swaps. |
+| Speed-first work where passing unit tests is enough | Stay in built-in `Orchestrator` | Built-in mode skips post-edit review and finished `1.6x` to `2.2x` faster in completed matched runs. |
+| Single-file tweak, copy edit, quick lookup, or prototype | Skip `/orchestrate` | Extra coordination and review add wait time without enough risk to pay off. |
+
+For model selection rules, tier mappings, representative non-exhaustive workflows, and the four conditions where a worker stops and hands work back to the main session, read [Workflow & Model Matrix](https://paragon-ux.github.io/Agy-Orchestrator/workflow/).
+
+## Install and use
+
+You need Node.js 22 or newer and Google Antigravity Desktop IDE or CLI (`agy`) on Linux, macOS, or Windows.
 
 ```bash
 # Install the plugin and managed CLI shim
@@ -24,83 +84,29 @@ npx --package=agy-orchestrator agy-orchestrator setup
 npx --package=agy-orchestrator agy-orchestrator status
 ```
 
-Antigravity discovers newly installed pure-skill plugins automatically without editing `config.json`. Invoke `/orchestrate` in chat:
+Antigravity detects the plugin automatically without editing `config.json`. Invoke `/orchestrate` directly in chat with your task:
 
 ```text
-# 1. Multi-package feature with single-author seam safety and a cold-context audit gate
-/orchestrate Add dry-run batch replay across ingest-api and dashboard-ui and update docs/api.md
-
-# 2. Intermittent bug fix without loosening existing assertions
 /orchestrate Reproduce and fix the intermittent 401 webhook signature drops under burst traffic
-
-# 3. Scoped release-readiness security and contract parity audit
-/orchestrate Audit core-schema, ingest-api, and dashboard-ui for security boundary bypasses and digest drift
 ```
 
-For `PATH` setup, local git checkouts, archiving a loose `~/.gemini/config/skills/orchestrate` copy (`--retire-loose-skill`), and clean uninstallation, read [Installation & Setup](https://paragon-ux.github.io/Agy-Orchestrator/installation/).
-
-## The six-step loop
-
-`/orchestrate` runs six stages tailored to Antigravity's subagent runtime and Gemini 4 model tiers:
-
-| Step | Owner | What happens |
-| :--- | :--- | :--- |
-| `1. Map` | Optional `research` (`flash` / `flash_lite`) | Inventories large specs or reference repositories across independent areas before editing. |
-| `2. Implement` | Primary author (or `self` per disjoint repo in `branch`/`share`) | Builds each cohesive unit end to end without unrequested options or hooks, capturing failing-before-fix output on bug fixes. |
-| `3. Verify locally` | Unit owner | Runs formatting, lint, focused tests, and the unit test suite until green, confirming no leftover debug output. |
-| `4. Audit Gate` | `1 to N` `research` reviewers (`pro` / frontier + optional `flash`) | Consolidates compact scopes (`<= ~2,500` LOC across `<= ~15` files) to `1` security and parity reviewer. Fans out specialists on larger scopes using read-only `git -C <workspace> diff` and `references/review-rubric.md`. |
-| `5. Triage & fix` | Frontier planner (`enter_plan_mode` if under native `Orchestrator`) | Resolves `Spec` vs. `Hardening` conflicts, checks cross-fix interactions, bounds remediation diffs against `Est. LOC`, and keeps review verdicts out of tracked docs. |
-| `6. Final sign-off` | `1 to N` `research` reviewers (multi-unit tasks) | Verifies deliverables, manifests, checklist items, and write boundaries before completion. |
-
-## Built-in `Orchestrator` mode vs. `/orchestrate`
-
-Google Antigravity's built-in `Orchestrator` model pairs a frontier planner (`Neon` or `Carbon`) with a fast executor (`Helium` or `Hydrogen`) inside one transcript through `exit_plan_mode` and `enter_plan_mode` handoffs. Across multi-step tasks, swapping models resets prompt caches, hands execution off one way without a post-edit frontier diff review, and wakes the fast executor first when child subagents finish.
-
-Running `/orchestrate` from a standalone frontier coordinator (`Gemini Neon` or `Gemini Carbon`, with `enter_plan_mode` guards under native `Orchestrator`) keeps the parent prompt cache warm. It delegates mapping, `flash` browser verification, and cold-context Audit Gate reviews into clean child contexts:
-
-![Built-in Native Orchestrator Mode vs. Antigravity with Agy-Orchestrator](docs/assets/native-vs-orchestrator.svg)
-
-## Benchmark results
-
-We ran four evaluation pairs on the same three-package Node.js webhook relay monorepo across four sequential turns: an intermittent signature burst bug, a cross-package replay API and CLI with a 45-second mid-flight contract pivot, live browser verification against a design mockup on a split WSL-Linux and Windows host, and a release-readiness security, nested digest parity, and deduplication audit.
-
-![Adversarial recall vs. total tokens across four matched runs](docs/assets/orchestrator-benchmark.svg)
-
-All eight runs passed the 70-point external functional and repository hygiene suite. Differences emerged on 13 adversarial security and edge-case probes and in session-tree token cost (parent plus child sessions):
-
-| Run & configuration | Probes (`/ 13`) | Total `in + out` tokens | Parent input tokens | Sessions (`parent + child`) | Total time (T3 browser) |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Baseline: Standalone `Neon (XHigh)` | `3 / 13` | **`486,598`** | `283,708` | `2` (`1 + 1`) | `897 s` (`325 s`) |
-| Baseline: Native `Orchestrator` | `1 / 13` | `967,700` | `809,149` | `2` (`1 + 1`) | **`665 s`** (`226 s`) |
-| Baseline: Iteration 1 `/orchestrate` | **`10 / 13`** | `1,133,662` | `350,586` | `9` (`1 + 8`) | `1,171 s` (`260 s`) |
-| Baseline: Iteration 2 (pre-freeze) `/orchestrate`[^iter2] | `9 / 13` | `738,511` | **`233,053`** | `5` (`1 + 4`) | `1,072 s` (`199 s`) |
-| Follow-up 2.5: Native `Orchestrator` | `2 / 13` | **`788,937`** | `617,416` | `2` (`1 + 1`) | **`706 s`** (`302 s`) |
-| Follow-up 2.5: `v1.0.0` `/orchestrate` | **`9 / 13`** | `1,030,807` | **`502,944`** | `6` (`1 + 5`) | `1,020 s` (`115 s`[^iter25]) |
-| Replication 3: Native `Orchestrator` | `2 / 13` | `628,891` | `481,538` | `2` (`1 + 1`) | **`450 s`** (`148 s`) |
-| Replication 3: `v1.0.0` `/orchestrate` | **`7 / 13`** | **`550,981`** | **`192,226`** | `4` (`1 + 3`) | `975 s` (`174 s`) |
-
-- Across all four runs, baselines averaged `2.0 / 13` adversarial probes (`3`, `1`, `2`, `2`), while `/orchestrate` averaged `8.75 / 13` (`10`, `9`, `9`, `7`).
-- Against native `Orchestrator` in the two completed matched pairs, `/orchestrate` spent `23.7%` fewer total tokens (`738,511` vs. `967,700`) and `71.2%` fewer parent input tokens in Iteration 2, and `12.4%` fewer total tokens (`550,981` vs. `628,891`) and `60.1%` fewer parent input tokens in Replication 3.
-- Follow-up 2.5 ran with `Agy-Context-Saver` disabled on both sessions (Iterations 1, 2, and 3 ran with it enabled), and `v1.0.0` closed the three boundary checks added to the finalized rubric: validating envelopes before side-effect delivery and returning idle state on empty or legacy banner payloads. Turn 4 spawned `3` `Gemini Helium (XHigh)` reviewers (`315.8k` combined child tokens), raising total tokens to `1,030,807`.
-- Compared with standalone `Gemini Neon (XHigh)`, Replication 3 `/orchestrate` used `1.13x` total tokens (`551.0k` vs. `486.6k`) and Iteration 2 used `1.52x` (`738.5k` vs. `486.6k`) while catching `2.3x` to `3x` as many probes.
-
-Results come from a single four-turn benchmark repository (`Neon XHigh` planner, `Helium XHigh` subagents, and `flash` browser verification) and vary by codebase size, task shape, and model choice. Read the full methodology and unified 13-probe matrix in [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/).
+The package runs with zero runtime npm dependencies and installs as a pure-skill plugin with no background daemons, hooks, or MCP servers (`590` bytes of idle frontmatter, roughly `100` to `150` tokens). For `PATH` setup, local git checkouts, archiving a loose copy (`--retire-loose-skill`), and clean uninstallation, read [Installation & Setup](https://paragon-ux.github.io/Agy-Orchestrator/installation/).
 
 ## Guides
 
-Read the full documentation at [paragon-ux.github.io/Agy-Orchestrator](https://paragon-ux.github.io/Agy-Orchestrator/):
+Full documentation lives at [paragon-ux.github.io/Agy-Orchestrator](https://paragon-ux.github.io/Agy-Orchestrator/):
 
-- [Overview](https://paragon-ux.github.io/Agy-Orchestrator/)
-- [Installation & Setup](https://paragon-ux.github.io/Agy-Orchestrator/installation/)
-- [Workflow & Model Matrix](https://paragon-ux.github.io/Agy-Orchestrator/workflow/)
-- [Architecture & Guards](https://paragon-ux.github.io/Agy-Orchestrator/architecture/)
-- [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/)
-- [CLI & Plugin Reference](https://paragon-ux.github.io/Agy-Orchestrator/tools/)
-- [Publishing & Verification](https://paragon-ux.github.io/Agy-Orchestrator/publishing/)
+| Goal | Guide |
+| :--- | :--- |
+| Install, configure `PATH`, retire a loose skill, or uninstall | [Installation & Setup](https://paragon-ux.github.io/Agy-Orchestrator/installation/) |
+| Read the six-step process, model choices, review rubric, and when workers return work | [Workflow & Model Matrix](https://paragon-ux.github.io/Agy-Orchestrator/workflow/) |
+| Understand delegation rules, cache behavior, shell limits, and split-host browser staging | [Architecture & Guards](https://paragon-ux.github.io/Agy-Orchestrator/architecture/) |
+| Inspect all matched runs, turn-by-turn spawn tables, caveats, and the example audit fix list | [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/) |
+| Look up CLI subcommands, flags, exit codes, and `plugin.json` fields | [CLI & Plugin Reference](https://paragon-ux.github.io/Agy-Orchestrator/tools/) |
+| Run packaging checks, preflight, test suites, and tag releases | [Publishing & Verification](https://paragon-ux.github.io/Agy-Orchestrator/publishing/) |
 
 ## License
 
 MIT License. Copyright (c) 2026 paragon-ux.
 
-[^iter2]: Produced before the final `v1.0.0` skill and rubric update. The archived raw scorecard recorded `7 / 13` prior to fixing two overly literal grader checks (verified `9 / 13` against the repository code; see [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/)).
-[^iter25]: Turn 3 browser verification stopped early at `115 s` with `conversation is not open in any Hub window`; static UI edits still satisfied the external functional check.
+[^iter2]: The pre-freeze Iteration 2 raw scorecard recorded `7 / 13` before two overly literal probe predicates were fixed (verified `9 / 13` against the repository code; `8.25 / 13` raw four-run average vs. `8.75 / 13` verified). See [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/).

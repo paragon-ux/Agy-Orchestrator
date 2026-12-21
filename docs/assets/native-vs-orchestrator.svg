@@ -1,111 +1,205 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-cmp-title orch-cmp-desc">
-  <title id="orch-cmp-title">Built-in Native Orchestrator Mode vs. Antigravity with Agy-Orchestrator</title>
-  <desc id="orch-cmp-desc">Asymmetric hairline-ruled seam ledger comparing built-in Native Orchestrator mode against Antigravity with Agy-Orchestrator across prompt caching, cross-package edits, browser verification, and post-edit auditing, summarizing four matched benchmark runs.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-cmp-title orch-cmp-desc">
+  <title id="orch-cmp-title">Built-in Orchestrator vs. Agy-Orchestrator Across Four Benchmark Turns</title>
+  <desc id="orch-cmp-desc">Horizontal dual-track swimlane timeline comparing built-in Orchestrator single-chat model swaps on the upper track against Agy-Orchestrator unbroken coordinator spine branching proportionally across four turns on the lower track (0 subagents on Turn 1, 1 research reviewer on Turn 2, 1 flash browser on Turn 3, and 1 to 2 research reviewers on Turn 4).</desc>
   <style>
     :root {
-      --orch-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-      --orch-bg: #FAF8F5;
-      --orch-band: #F2EFEA;
-      --orch-rule: #D6D3D1;
-      --orch-fg: #1C1917;
-      --orch-muted: #57534E;
-      --orch-forest: #14532D;
-      --orch-forest-bar: #166534;
-      --orch-forest-tint: #ECF3EE;
-      --orch-ctrl: #78716C;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #57606a;
+      --line: #57606a;
+      --grid: #eaeef2;
+      --card: #ffffff;
+      --card-border: #d0d7de;
+      --panel-native: #f6f8fa;
+      --panel-native-border: #d0d7de;
+      --panel-orch: #f0f9fc;
+      --panel-orch-border: #7cc4db;
+      --gate-bg: #e0f2fe;
+      --audit-bg: #eef8f0;
+      --audit-border: #52a868;
+      --teal: #0e7490;
+      --teal-strong: #0891b2;
+      --green: #1a7f37;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --orch-bg: #141413;
-        --orch-band: #1F1D1A;
-        --orch-rule: #3A3733;
-        --orch-fg: #F5F2EC;
-        --orch-muted: #B8B2A6;
-        --orch-forest: #6EE7A0;
-        --orch-forest-bar: #4ADE80;
-        --orch-forest-tint: #14241B;
-        --orch-ctrl: #8C857B;
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #9ea7b3;
+        --line: #8b949e;
+        --grid: #21262d;
+        --card: #161b22;
+        --card-border: #30363d;
+        --panel-native: #161b22;
+        --panel-native-border: #30363d;
+        --panel-orch: #0f212b;
+        --panel-orch-border: #1e607a;
+        --gate-bg: #132d3b;
+        --audit-bg: #122117;
+        --audit-border: #2d7a43;
+        --teal: #38bdf8;
+        --teal-strong: #22d3ee;
+        --green: #3fb950;
       }
     }
-    text { font-family: var(--orch-font); fill: var(--orch-fg); }
-    .orch-title { font-size: 18px; font-weight: 700; }
-    .orch-sub { font-size: 12.5px; fill: var(--orch-muted); }
-    .orch-col-ctrl { font-size: 13px; font-weight: 700; fill: var(--orch-muted); }
-    .orch-col-orch { font-size: 13px; font-weight: 700; fill: var(--orch-forest); }
-    .orch-phase { font-size: 13px; font-weight: 700; }
-    .orch-body { font-size: 12px; fill: var(--orch-muted); }
-    .orch-lead { font-size: 12.5px; font-weight: 600; fill: var(--orch-fg); }
-    .orch-foot { font-size: 12px; fill: var(--orch-muted); }
+    text { font-family: var(--font); fill: var(--fg); }
+    .hdr-title { font-size: 17px; font-weight: 700; }
+    .hdr-sub { font-size: 12px; fill: var(--muted); }
+    .col-head { font-size: 12px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
+    .track-title { font-size: 13.5px; font-weight: 700; }
+    .track-sub { font-size: 12px; fill: var(--muted); }
+    .track-mono { font-family: var(--mono); font-size: 12px; font-weight: 600; fill: var(--muted); }
+    .pill-title { font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+    .pill-sub { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+    .out-big { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .out-mono { font-family: var(--mono); font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .foot { font-size: 12px; fill: var(--muted); }
   </style>
 
-  <rect x="0" y="0" width="920" height="520" rx="4" fill="var(--orch-bg)"/>
+  <!-- Adaptive canvas background (clean on GitHub and Zensical light and dark) -->
+  <rect x="0" y="0" width="920" height="500" rx="12" fill="var(--bg)"/>
 
   <!-- Masthead -->
-  <text class="orch-title" x="24" y="34">Built-in Orchestrator mode vs. Agy-Orchestrator</text>
-  <text class="orch-sub" x="24" y="54">Phase-by-phase seam ledger across prompt caching, cross-package writes, browser checks, and review gates</text>
-  <line x1="24" y1="68" x2="896" y2="68" stroke="var(--orch-fg)" stroke-width="1.5"/>
+  <text class="hdr-title" x="24" y="34">Built-in Orchestrator vs. Agy-Orchestrator across four benchmark turns</text>
+  <text class="hdr-sub" x="24" y="54">Proportional subagent branching off one warm coordinator avoids mid-chat cache swaps and catches silent defects after checks pass</text>
+  <line x1="24" y1="67" x2="896" y2="67" stroke="var(--card-border)" stroke-width="1"/>
 
-  <!-- Column Headers -->
-  <text class="orch-phase" x="24" y="94">Phase</text>
-  <text class="orch-col-ctrl" x="190" y="94">Native Orchestrator (one chat)</text>
-  <text class="orch-col-orch" x="502" y="94">With Agy-Orchestrator (/orchestrate)</text>
-  <line x1="24" y1="106" x2="896" y2="106" stroke="var(--orch-rule)" stroke-width="1"/>
+  <!-- Column headers -->
+  <text class="col-head" x="239" y="89">Turn 1: Bug Fix</text>
+  <text class="col-head" x="391" y="89">Turn 2: 3-Pkg Pivot</text>
+  <text class="col-head" x="543" y="89">Turn 3: Live UI</text>
+  <text class="col-head" x="695" y="89">Turn 4: Full Audit</text>
+  <text class="col-head" x="832" y="89">4-Turn Result</text>
 
-  <!-- Row 1: Prompt cache -->
-  <text class="orch-phase" x="24" y="138">1. Prompt cache</text>
-  <line x1="178" y1="120" x2="178" y2="180" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
-  <text class="orch-lead" x="190" y="138">Swaps reset cache to zero</text>
-  <text class="orch-body" x="190" y="157">3 to 11 planner/executor swaps per run</text>
-  <text class="orch-body" x="190" y="174">481.5k to 809.1k parent input tokens</text>
+  <!-- UPPER TRACK: Built-in Orchestrator (One Chat) -->
+  <g id="track-native">
+    <rect x="24" y="102" width="872" height="140" rx="10" fill="var(--panel-native)" stroke="var(--panel-native-border)" stroke-width="1.25"/>
 
-  <line x1="490" y1="120" x2="490" y2="180" stroke="var(--orch-forest-bar)" stroke-width="3"/>
-  <text class="orch-lead" x="502" y="138">Warm coordinator cache (0 swaps)</text>
-  <text class="orch-body" x="502" y="157">Child file reads stay inside clean subagents</text>
-  <text class="orch-body" x="502" y="174">192.2k to 502.9k parent input (-18.5% to -71.2%)</text>
-  <line x1="24" y1="194" x2="896" y2="194" stroke="var(--orch-rule)" stroke-width="1"/>
+    <!-- Vertical turn grid inside track -->
+    <path d="M163,108 V236 M315,108 V236 M467,108 V236 M619,108 V236 M771,108 V236" fill="none" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3 3"/>
 
-  <!-- Row 2: Cross-package edits -->
-  <rect x="24" y="195" width="872" height="86" fill="var(--orch-band)" opacity="0.55"/>
-  <text class="orch-phase" x="24" y="226">2. Coupled edits</text>
-  <line x1="178" y1="208" x2="178" y2="268" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
-  <text class="orch-lead" x="190" y="226">One-way plan handoff</text>
-  <text class="orch-body" x="190" y="245">Fast executor writes and commits</text>
-  <text class="orch-body" x="190" y="262">without post-edit frontier diff review</text>
+    <!-- Left label -->
+    <text class="track-title" x="36" y="132">Built-in</text>
+    <text class="track-title" x="36" y="150">Orchestrator</text>
+    <text class="track-sub" x="36" y="176">One chat; 3 to 11</text>
+    <text class="track-sub" x="36" y="193">model swaps</text>
+    <text class="track-mono" x="36" y="218">482k-809k in</text>
 
-  <line x1="490" y1="208" x2="490" y2="268" stroke="var(--orch-forest-bar)" stroke-width="3"/>
-  <text class="orch-lead" x="502" y="226">Single-author seams + isolated writers</text>
-  <text class="orch-body" x="502" y="245">Coupled modules stay in one session; disjoint</text>
-  <text class="orch-body" x="502" y="262">repos use worktrees with 4 hand-back triggers</text>
-  <line x1="24" y1="281" x2="896" y2="281" stroke="var(--orch-rule)" stroke-width="1"/>
+    <!-- Sawtooth swap timeline across T1-T4 -->
+    <path d="M174,144 H184 M294,144 H304 L309,136 L315,152 L321,144 H336 M446,144 H456 L461,136 L467,152 L473,144 H640" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M543,144 V170" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round"/>
+    <polygon points="543,176 539,168 547,168" fill="var(--line)"/>
+    <path d="M750,144 H768" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round"/>
+    <polygon points="774,144 766,139.5 766,148.5" fill="var(--line)"/>
 
-  <!-- Row 3: Browser checks -->
-  <text class="orch-phase" x="24" y="313">3. Browser checks</text>
-  <line x1="178" y1="295" x2="178" y2="355" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
-  <text class="orch-lead" x="190" y="313">Ad-hoc upload handling</text>
-  <text class="orch-body" x="190" y="332">Subagent wakes fast executor first</text>
-  <text class="orch-body" x="190" y="349">148 s to 302 s across matched runs</text>
+    <!-- T1 -->
+    <rect x="184" y="128" width="110" height="32" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="pill-title" x="239" y="148">0 subagents</text>
+    <text class="pill-sub" x="239" y="186">In-chat fix</text>
+    <text class="pill-sub" x="239" y="204">81 s to 87 s</text>
 
-  <line x1="490" y1="295" x2="490" y2="355" stroke="var(--orch-forest-bar)" stroke-width="3"/>
-  <text class="orch-lead" x="502" y="313">Staged flash verifier + split-host rule</text>
-  <text class="orch-body" x="502" y="332">Pre-authorizes in-memory buffer fallback</text>
-  <text class="orch-body" x="502" y="349">174 s to 260 s in completed runs (174-199 s Iter 2-3)</text>
-  <line x1="24" y1="369" x2="896" y2="369" stroke="var(--orch-rule)" stroke-width="1"/>
+    <!-- T2 -->
+    <rect x="336" y="128" width="110" height="32" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="pill-title" x="391" y="148">0 subagents</text>
+    <text class="pill-sub" x="391" y="186">Swaps reset cache</text>
+    <text class="pill-sub" x="391" y="204">101 s to 178 s</text>
 
-  <!-- Row 4: Post-edit audit (tinted emphasis) -->
-  <rect x="24" y="370" width="872" height="86" fill="var(--orch-forest-tint)"/>
-  <text class="orch-phase" x="24" y="401" style="fill:var(--orch-forest)">4. Post-edit audit</text>
-  <line x1="178" y1="383" x2="178" y2="443" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
-  <text class="orch-lead" x="190" y="401">Single-pass blind spots</text>
-  <text class="orch-body" x="190" y="420">70/70 standard checks passed, but only</text>
-  <text class="orch-body" x="190" y="437">2.0 / 13 adversarial probes avg (4 runs)</text>
+    <!-- T3 -->
+    <circle cx="543" cy="144" r="4" fill="var(--line)"/>
+    <rect x="478" y="176" width="130" height="50" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="pill-title" x="543" y="197">1 flash browser</text>
+    <text class="pill-sub" x="543" y="216">68.3k-72.5k tok</text>
 
-  <line x1="490" y1="383" x2="490" y2="443" stroke="var(--orch-forest-bar)" stroke-width="3"/>
-  <text class="orch-lead" x="502" y="401" style="fill:var(--orch-forest)">Cold-context security &amp; parity gate</text>
-  <text class="orch-body" x="502" y="420">Non-editing reviewer + Est. LOC bounds</text>
-  <text class="orch-body" x="502" y="437">8.75 / 13 adversarial probes avg (4 runs)</text>
-  <line x1="24" y1="456" x2="896" y2="456" stroke="var(--orch-fg)" stroke-width="1.25"/>
+    <!-- T4 -->
+    <rect x="640" y="128" width="110" height="32" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="pill-title" x="695" y="148">0 subagents</text>
+    <text class="pill-sub" x="695" y="186">70/70 green; no</text>
+    <text class="pill-sub" x="695" y="204">friction -&gt; commit</text>
 
-  <!-- Unboxed footprint footer -->
-  <text class="orch-foot" x="24" y="484">Pure-skill footprint: zero background daemons, hooks, or MCP servers. Idle frontmatter: 590 B (70 words, ~100 to 150 tokens).</text>
-  <text class="orch-foot" x="24" y="503">Ranges summarize the four benchmark pairs (Iteration 1, Iteration 2 pre-freeze, Iteration 2.5 follow-up, and Iteration 3 replication).</text>
+    <!-- Outcome -->
+    <rect x="776" y="114" width="110" height="116" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
+    <text class="out-big" x="831" y="141">1-2 / 13</text>
+    <text class="pill-sub" x="831" y="159">probes caught</text>
+    <line x1="788" y1="170" x2="874" y2="170" stroke="var(--grid)" stroke-width="1"/>
+    <text class="out-mono" x="831" y="190" style="fill:var(--muted)">629k-968k</text>
+    <text class="pill-sub" x="831" y="213">450-706 s</text>
+  </g>
+
+  <!-- LOWER TRACK: Agy-Orchestrator (/orchestrate) -->
+  <g id="track-orchestrator">
+    <rect x="24" y="256" width="872" height="208" rx="10" fill="var(--panel-orch)" stroke="var(--panel-orch-border)" stroke-width="1.25"/>
+
+    <!-- Vertical turn grid inside track -->
+    <path d="M163,262 V458 M315,262 V458 M467,262 V458 M619,262 V458 M771,262 V458" fill="none" stroke="var(--panel-orch-border)" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+
+    <!-- Left label -->
+    <text class="track-title" x="34" y="288" style="fill:var(--teal)">Agy-Orchestrator</text>
+    <text class="track-mono" x="34" y="307" style="fill:var(--teal)">/orchestrate</text>
+    <text class="track-sub" x="34" y="334">0 mid-chat swaps</text>
+    <text class="track-mono" x="34" y="354" style="fill:var(--green)">192k-503k in</text>
+    <text class="track-sub" x="34" y="372" style="fill:var(--green)">-18.5% to -71.2%</text>
+    <text class="track-sub" x="34" y="410">590 B pure skill</text>
+    <text class="track-sub" x="34" y="428">Zero SDK code</text>
+
+    <!-- Single unbroken Deep Teal coordinator spine -->
+    <line x1="174" y1="298" x2="768" y2="298" stroke="var(--teal-strong)" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="775,298 766,293 766,303" fill="var(--teal-strong)"/>
+
+    <!-- T1: 0 branches -->
+    <rect x="184" y="282" width="110" height="32" rx="6" fill="var(--card)" stroke="var(--panel-orch-border)" stroke-width="1.25"/>
+    <text class="pill-title" x="239" y="302" style="fill:var(--teal)">0 subagents</text>
+    <text class="pill-sub" x="239" y="340">Single module</text>
+    <text class="pill-sub" x="239" y="358">0 rubric reads</text>
+    <text class="pill-sub" x="239" y="376">88 s to 107 s</text>
+
+    <!-- T2: Gate diamond + 1 research branch -->
+    <text class="pill-sub" x="391" y="279">1 owner (0 writers)</text>
+    <path d="M391,307 V334" fill="none" stroke="var(--teal-strong)" stroke-width="1.75" stroke-linecap="round"/>
+    <polygon points="391,340 387,332 395,332" fill="var(--teal-strong)"/>
+    <polygon points="391,290 399,298 391,306 383,298" fill="var(--gate-bg)" stroke="var(--teal-strong)" stroke-width="2"/>
+    <rect x="324" y="340" width="134" height="72" rx="6" fill="var(--card)" stroke="var(--panel-orch-border)" stroke-width="1.25"/>
+    <text class="pill-title" x="391" y="362" style="fill:var(--teal)">1 research</text>
+    <text class="pill-sub" x="391" y="381">Post-pivot audit</text>
+    <text class="pill-sub" x="391" y="399">91.2k-99.4k tok</text>
+
+    <!-- T3: Gate diamond + 1 flash browser branch -->
+    <text class="pill-sub" x="543" y="279">Staged UI check</text>
+    <path d="M543,307 V334" fill="none" stroke="var(--teal-strong)" stroke-width="1.75" stroke-linecap="round"/>
+    <polygon points="543,340 539,332 547,332" fill="var(--teal-strong)"/>
+    <polygon points="543,290 551,298 543,306 535,298" fill="var(--gate-bg)" stroke="var(--teal-strong)" stroke-width="2"/>
+    <rect x="476" y="340" width="134" height="72" rx="6" fill="var(--card)" stroke="var(--panel-orch-border)" stroke-width="1.25"/>
+    <text class="pill-title" x="543" y="362" style="fill:var(--teal)">1 flash browser</text>
+    <text class="pill-sub" x="543" y="381">DOM &amp; mockup</text>
+    <text class="pill-sub" x="543" y="399">70.1k-78.8k tok</text>
+
+    <!-- T4: Gate diamond + 1-2 Emerald research reviewers -->
+    <text class="pill-sub" x="695" y="279">0 Step 6 (1 repo)</text>
+    <path d="M695,307 V334" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round"/>
+    <polygon points="695,340 691,332 699,332" fill="var(--green)"/>
+    <polygon points="695,290 703,298 695,306 687,298" fill="var(--audit-bg)" stroke="var(--green)" stroke-width="2"/>
+    <rect x="628" y="340" width="134" height="72" rx="6" fill="var(--audit-bg)" stroke="var(--audit-border)" stroke-width="1.25"/>
+    <text class="pill-title" x="695" y="362" style="fill:var(--green)">1-2 research</text>
+    <text class="pill-sub" x="695" y="381">Audit when green</text>
+    <text class="pill-sub" x="695" y="399">96.5k-235k tok</text>
+
+    <!-- Scaling note along lower floor -->
+    <text class="foot" x="176" y="446">No fixed cap: scales reviewers or isolated self worktrees on &gt;2.5k LOC or independent repos.</text>
+
+    <!-- Outcome -->
+    <rect x="776" y="270" width="110" height="178" rx="6" fill="var(--audit-bg)" stroke="var(--audit-border)" stroke-width="1.25"/>
+    <text class="out-big" x="831" y="297" style="fill:var(--green)">7-9 / 13</text>
+    <text class="pill-sub" x="831" y="315" style="fill:var(--green);font-weight:600">3.5x to 9x</text>
+    <line x1="788" y1="328" x2="874" y2="328" stroke="var(--audit-border)" stroke-width="1" opacity="0.6"/>
+    <text class="out-mono" x="831" y="350" style="fill:var(--teal)">551k-739k</text>
+    <text class="pill-sub" x="831" y="368" style="fill:var(--green);font-weight:600">-12.4% / -23.7%</text>
+    <text class="pill-sub" x="831" y="384">total tokens</text>
+    <line x1="788" y1="396" x2="874" y2="396" stroke="var(--audit-border)" stroke-width="1" opacity="0.6"/>
+    <text class="out-mono" x="831" y="416" style="fill:var(--muted)">975-1,072 s</text>
+    <text class="pill-sub" x="831" y="434">1.6x-2.2x slower</text>
+  </g>
+
+  <!-- Footer -->
+  <text class="foot" x="24" y="487">Completed Iter 3 &amp; Iter 2 turn cells (all 3 Native pairs for swaps &amp; parent in, 3-run Native runtime; full Iter 1 &amp; 2.5 in benchmarks.md).</text>
 </svg>
