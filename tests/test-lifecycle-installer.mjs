@@ -63,7 +63,7 @@ function runCli(profileDir, args, extraEnv = {}) {
     assert.equal(install2.status, 0);
     assert.match(install2.stdout, /up-to-date/);
 
-    // Copy mode upgrade replaces link with clean directory excluding tests/ and .git/
+    // Copy mode upgrade replaces link with clean allowlisted directory
     const installCopy = runCli(profile, ["setup", "--copy"], envWithPath);
     assert.equal(installCopy.status, 0);
     const pluginDest = path.join(profile, ".gemini", "config", "plugins", "agy-orchestrator");
@@ -71,6 +71,11 @@ function runCli(profileDir, args, extraEnv = {}) {
     assert.equal(fs.existsSync(path.join(pluginDest, "skills", "orchestrate", "SKILL.md")), true);
     assert.equal(fs.existsSync(path.join(pluginDest, "tests")), false);
     assert.equal(fs.existsSync(path.join(pluginDest, ".git")), false);
+    assert.equal(fs.existsSync(path.join(pluginDest, ".github")), false);
+    assert.equal(fs.existsSync(path.join(pluginDest, "zensical.toml")), false);
+    assert.equal(fs.existsSync(path.join(pluginDest, "SECURITY.md")), false);
+    assert.equal(fs.existsSync(path.join(pluginDest, "docs", "plans")), false);
+    assert.equal(fs.existsSync(path.join(pluginDest, "docs", "reviews")), false);
 
     // Uninstall removes plugin and managed shims
     const un = runCli(profile, ["uninstall"], envWithPath);
@@ -130,7 +135,8 @@ function runCli(profileDir, args, extraEnv = {}) {
     assert.equal(st.details.config.enabled, false);
     assert.ok(st.details.cliShim.unmanagedConflicts.includes("agy-orchestrator"));
 
-    runCli(profile, ["uninstall"]);
+    const unRes = runCli(profile, ["uninstall"]);
+    assert.equal(unRes.status, 0, unRes.stderr || unRes.stdout);
     assert.equal(fs.readFileSync(unmanagedPath, "utf8"), unmanagedBody, "Uninstall must preserve unmanaged shim");
   } finally {
     fs.rmSync(profile, { recursive: true, force: true });

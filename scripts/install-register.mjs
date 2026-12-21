@@ -37,16 +37,16 @@ const PACKAGE_VERSION = (() => {
 })();
 
 const DOC_EXCLUDED_ENTRIES = new Set(["plans", "reviews"]);
-const COPY_EXCLUDED_TOP_DIRS = new Set([
-  ".git",
-  ".github",
-  "node_modules",
-  ".venv",
-  ".cache",
-  "scratch",
-  "site",
-  "artifacts",
-  "tests"
+const COPY_EXCLUDED_SEGMENTS = new Set(["scratch", "artifacts", "site", ".cache", ".waymark", ".env", ".ds_store"]);
+const COPY_ALLOWED_TOP_DIRS = new Set(["assets", "bin", "docs", "scripts", "skills"]);
+const COPY_ALLOWED_ROOT_FILES = new Set([
+  "plugin.json",
+  "package.json",
+  "install.ps1",
+  "install.sh",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE"
 ]);
 
 export function parseNodeMajorVersion(versionStr = process.versions.node) {
@@ -568,7 +568,17 @@ export async function runInstall(options = {}) {
     const rel = path.relative(repoRoot, src);
     if (!rel) return true;
     const parts = rel.split(path.sep);
-    if (COPY_EXCLUDED_TOP_DIRS.has(parts[0])) return false;
+    if (parts.length === 1) {
+      return COPY_ALLOWED_TOP_DIRS.has(parts[0]) || COPY_ALLOWED_ROOT_FILES.has(parts[0]);
+    }
+    if (!COPY_ALLOWED_TOP_DIRS.has(parts[0])) return false;
+    if (parts[0] === "bin") return parts.length === 2 && parts[1] === "agy-orchestrator.mjs";
+    const lower = rel.toLowerCase();
+    const lowerParts = parts.map((p) => p.toLowerCase());
+    if (lower.endsWith(".tgz") || lower.endsWith(".log")) return false;
+    if (lowerParts.some((p) => COPY_EXCLUDED_SEGMENTS.has(p))) return false;
+    const base = lowerParts[lowerParts.length - 1];
+    if (base === "hooks.json" || base === "mcp_config.json") return false;
     if (parts[0] === "docs" && DOC_EXCLUDED_ENTRIES.has(parts[1])) return false;
     return true;
   };

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="orch-logo-title orch-logo-desc">
+  <title id="orch-logo-title">Agy-Orchestrator</title>
+  <desc id="orch-logo-desc">Flat architectural fan-out and triage gate emblem: a deep-forest keystone spine branching orthogonally to a read-only research diamond, a disjoint worktree writer square, and a burnt-terracotta audit chevron.</desc>
+  <style>
+    :root {
+      --orch-spine: #78716C;
+      --orch-forest: #15803D;
+      --orch-stone: #68625C;
+      --orch-terra: #C2410C;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --orch-spine: #B8B2A6;
+        --orch-forest: #4ADE80;
+        --orch-stone: #D6D3D1;
+        --orch-terra: #FB923C;
+      }
+    }
+  </style>
+  <!-- Keystone coordinator node -->
+  <rect x="48" y="18" width="32" height="22" rx="3" fill="var(--orch-forest)"/>
+  <!-- Orthogonal fan-out bus -->
+  <path d="M64 40 V62 M26 62 H102 M26 62 V79 M64 62 V79 M102 62 V79" fill="none" stroke="var(--orch-spine)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Left lane: read-only research diamond -->
+  <polygon points="26,79 40,93 26,107 12,93" fill="none" stroke="var(--orch-forest)" stroke-width="4.5" stroke-linejoin="miter"/>
+  <!-- Center lane: disjoint writer square -->
+  <rect x="52" y="81" width="24" height="24" rx="2" fill="var(--orch-stone)"/>
+  <!-- Right lane: cold-context audit chevron -->
+  <polyline points="91,82 103,94 115,82" fill="none" stroke="var(--orch-terra)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline points="91,95 103,107 115,95" fill="none" stroke="var(--orch-terra)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

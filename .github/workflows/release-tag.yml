@@ -89,7 +89,7 @@ jobs:
           }
           let endIdx = lines.length;
           for (let i = startIdx + 1; i < lines.length; i += 1) {
-            if (lines[i].startsWith("## [")) {
+            if (lines[i].startsWith("## ") || /^\[[^\]]+\]:\s/.test(lines[i])) {
               endIdx = i;
               break;
             }
@@ -120,16 +120,22 @@ jobs:
           NODE
           npm pack
           test -f "${tarball}"
+          is_prerelease="false"
+          if [[ "${package_version%%+*}" == *-* ]]; then
+            is_prerelease="true"
+          fi
           echo "tarball=${tarball}" >> "$GITHUB_OUTPUT"
           echo "release_tag=${release_tag}" >> "$GITHUB_OUTPUT"
           echo "notes_file=${notes_file}" >> "$GITHUB_OUTPUT"
-      - name: Create or verify GitHub Release and attach npm tarball
+          echo "is_prerelease=${is_prerelease}" >> "$GITHUB_OUTPUT"
+      - name: Create or verify draft GitHub Release and attach npm tarball
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.pack.outputs.release_tag }}
           TARBALL: ${{ steps.pack.outputs.tarball }}
           NOTES_FILE: ${{ steps.pack.outputs.notes_file }}
+          IS_PRERELEASE: ${{ steps.pack.outputs.is_prerelease }}
         run: |
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
             existing_assets="$(gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name')"
@@ -148,12 +154,17 @@ jobs:
               gh release upload "${RELEASE_TAG}" "${TARBALL}"
             fi
           else
-            gh release create "${RELEASE_TAG}" "${TARBALL}" --verify-tag --title "Agy-Orchestrator ${RELEASE_TAG}" --notes-file "${NOTES_FILE}"
+            prerelease_flag=()
+            if [ "${IS_PRERELEASE}" = "true" ]; then
+              prerelease_flag+=(--prerelease)
+            fi
+            gh release create "${RELEASE_TAG}" "${TARBALL}" --draft --verify-tag "${prerelease_flag[@]}" --title "Agy-Orchestrator ${RELEASE_TAG}" --notes-file "${NOTES_FILE}"
           fi
       - name: Publish to npm (OIDC Trusted Publishing or NPM_TOKEN)
         env:
           NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}
           TARBALL: ${{ steps.pack.outputs.tarball }}
+          IS_PRERELEASE: ${{ steps.pack.outputs.is_prerelease }}
         run: |
           pkg_name="$(node -p "require('./package.json').name")"
           pkg_version="$(node -p "require('./package.json').version")"
@@ -164,4 +175,18 @@ jobs:
           if [ -n "${NPM_TOKEN_SECRET}" ]; then
             export NODE_AUTH_TOKEN="${NPM_TOKEN_SECRET}"
           fi
-          npm publish "${TARBALL}" --access public --provenance
+          tag_args=()
+          if [ "${IS_PRERELEASE}" = "true" ]; then
+            tag_args+=(--tag next)
+          fi
+          npm publish "${TARBALL}" --access public --provenance "${tag_args[@]}"
+      - name: Publish draft GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.pack.outputs.release_tag }}
+        run: |
+          is_draft="$(gh release view "${RELEASE_TAG}" --json isDraft --jq '.isDraft')"
+          if [ "${is_draft}" = "true" ]; then
+            gh release edit "${RELEASE_TAG}" --draft=false
+          fi

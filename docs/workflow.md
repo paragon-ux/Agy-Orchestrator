@@ -2,17 +2,17 @@
 
 `/orchestrate` coordinates multi-step implementation, debugging, UI verification, and code review in Google Antigravity by matching model tiers to distinct roles and keeping coupled edits single-authored.
 
----
-
 ## Model selection handshake and Gemini 4 tiers
 
 Before spawning its first subagent, `/orchestrate` checks whether subagent model preferences are already specified in your prompt or project instructions:
 
-- **When unspecified**: Asks once concisely whether you prefer `inherit`, capability-tier aliases (`flash_lite`, `flash`, `pro`), or explicit named Gemini 4 models, recommending per-angle tiering (`flash_lite` or `flash` for mapping and mechanical/docs checks; `pro` or frontier for contract parity, security, and final sign-off). It asks which primary model is active only if neither your input nor host metadata has disclosed it.
-- **When asked which primary model to select**: Recommends standalone `Gemini Neon` or `Gemini Carbon` over built-in `Orchestrator` mode on Pro, Ultra, and Team plans for multi-wave subagent work, avoiding intra-session prompt-cache swaps.
-- **When the active primary model is native `Orchestrator`**: Recommends pairing fast worker tiers with an explicit standalone frontier model (`Gemini Neon (High)`/`(XHigh)` or `Gemini Carbon (High)`) for Step 4 and Step 6 sign-off rather than `inherit` (because `inherit` under an `Orchestrator` parent spawns a nested `Orchestrator` child whose file reads execute on its fast executor).
-- **When you pin a uniform frontier or `XHigh` subagent model**: Obeys silently without pushback and folds mechanical, docs, and hygiene checks into substantive reviewers instead of spawning dedicated high-tier hygiene subagents.
-- **Default fallback**: Uses `inherit` in unattended runs or when no preference is given, except `TypeName: "browser"`, which defaults to `Model: "flash"` unless overridden.
+| Situation | Behavior |
+| :--- | :--- |
+| Unspecified preference | Asks once concisely whether you prefer `inherit`, tier aliases (`flash_lite`, `flash`, `pro`), or explicit Gemini 4 models, recommending fast tiers for mapping/docs and `pro` or frontier for parity, security, and sign-off. Asks which primary model is active only if neither your prompt nor host metadata discloses it. |
+| Asked which primary model to pick | Recommends standalone `Gemini Neon` or `Gemini Carbon` over built-in `Orchestrator` mode on Pro, Ultra, and Team plans for multi-wave subagent work, avoiding intra-session prompt-cache swaps. |
+| Active primary is native `Orchestrator` | Recommends pairing fast workers with an explicit standalone frontier model (`Gemini Neon (High)`/`(XHigh)` or `Gemini Carbon (High)`) for Step 4 and Step 6 sign-off rather than `inherit`, because `inherit` spawns a nested `Orchestrator` child whose reads run on the fast executor. |
+| Uniform frontier or `XHigh` user pin | Applies the pin without extra prompts and folds mechanical, docs, and hygiene checks into substantive reviewers instead of spawning dedicated high-tier hygiene subagents. |
+| Unattended or default fallback | Uses `inherit`, except `TypeName: "browser"`, which defaults to `Model: "flash"` unless overridden. |
 
 ### Capability tiers and role mapping
 
@@ -24,8 +24,6 @@ Before spawning its first subagent, `/orchestrate` checks whether subagent model
 | `inherit` (standalone `Carbon` / `Neon`) or approved standalone frontier | Frontier planner & reviewer | Architecture decisions, seam arbitration, root-cause debugging, security boundary audits, and final holistic sign-off. |
 
 Plan availability boundaries: Free, Google AI Plus, standard Pro Trial, and Starter Workspace accounts expose `Gemini Helium` and `Gemini Hydrogen` up to `XHigh`. On Gemini Enterprise, native `Orchestrator` locks to `Carbon (High)` paired with `Hydrogen (High)`, and `Orchestrator (Neon)` is unavailable.
-
----
 
 ## Six-step repeatable loop
 
@@ -59,7 +57,7 @@ Reviewer count scales to the inspected scope across both implementation gates an
 - **Compact scopes (`<= ~2,500` inspected LOC across `<= ~15` files)**: Defaults to **1** high-tier `Security + Contract/Parity` reviewer (plus `+1` `flash_lite` or `flash` mechanical/docs check only when relevant and cheap tiers are active; folded into `1` reviewer under a uniform frontier or `XHigh` user pin).
 - **Larger scopes**: Fans out across disjoint subsystems or distinct specialist angles scoped to each angle's relevant files, with explicit 1-line angle boundaries so siblings do not duplicate work.
 
-Reviewers never write temporary diff files into the workspace or read `<parent-id>/scratch/`. Small diffs are inlined, or `research` reviewers run read-only `git -C <workspace> diff <base-or-HEAD> -- <angle-paths>` directly (limiting diffs to `<test-paths>` for assertion-integrity checks during full-file release audits, and inspecting touched file/line ranges directly in non-Git workspaces).
+Reviewers never write temporary diff files into the workspace or read `<parent-id>/scratch/`. The coordinator inlines compact diffs, or `research` reviewers run read-only `git -C <workspace> diff <base-or-HEAD> -- <angle-paths>` directly (limiting diffs to `<test-paths>` for assertion-integrity checks during full-file release audits, and inspecting touched file and line ranges directly in non-Git workspaces).
 
 ### 5. Triage, remediate, and checkpoint (frontier planner)
 
@@ -68,14 +66,12 @@ When a parallel reviewer finishes while sibling reviewers in the same gate wave 
 Once the full gate wave lands (calling `enter_plan_mode` first if running under native `Orchestrator` mode so the frontier planner owns triage), the coordinator:
 
 1. Merges reports, deduplicates overlaps, drops items superseded by any mid-flight user pivot, and triages optional hardening or hygiene notes even when a report requires no blocking fixes.
-2. Defers cosmetic low-impact hygiene churn outside touched lines when minimal or surgical diffs are expected, resolves specification vs. hardening conflicts, and checks cross-fix interactions on shared data paths.
+2. Defers cosmetic low-impact hygiene churn outside touched lines when the task asks for minimal or surgical diffs, resolves specification vs. hardening conflicts, and checks cross-fix interactions on shared data paths.
 3. Applies accepted fixes with targeted regression assertions for behavioral changes, compares Step 5's non-test remediation diff delta against accepted findings' `Est. LOC` sum to catch runaway edits, re-runs verification, and commits or checkpoints when requested without writing internal review verdicts into tracked repository docs.
 
 ### 6. Final holistic sign-off (`1 to N` `TypeName: "research"` reviewers)
 
 On multi-unit tasks, a final scope-sized read-only check verifies deliverables, manifests, checklist completeness, and write boundaries before completion.
-
----
 
 ## Audit Gate review rubric
 

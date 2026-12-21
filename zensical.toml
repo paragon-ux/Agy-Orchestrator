@@ -1,9 +1,12 @@
 [project]
 site_url = "https://paragon-ux.github.io/Agy-Orchestrator/"
 site_name = "Agy-Orchestrator Documentation"
-site_description = "Model-aware subagent orchestration for Google Antigravity: single-author seam safety, cold-context security audit gates, and 23.7% lower token burn."
+site_description = "Model-aware subagent orchestration for Google Antigravity: single-author seam safety, cold-context security audit gates, and lower parent input tokens."
 site_author = "paragon-ux"
 copyright = "Copyright &copy; 2026 paragon-ux. Released under the MIT License."
+extra_css = [
+  "stylesheets/extra.css",
+]
 
 repo_url = "https://github.com/paragon-ux/Agy-Orchestrator"
 repo_name = "paragon-ux/Agy-Orchestrator"
@@ -21,13 +24,13 @@ nav = [
     { "Benchmarks vs. Native" = "benchmarks.md" },
     { "CLI & Plugin Reference" = "tools.md" },
   ] },
-  { "Project" = [
-    { "Publishing & Verification" = "publishing.md" },
-  ] },
+  { "Publishing & Verification" = "publishing.md" },
 ]
 
 [project.theme]
 language = "en"
+logo = "assets/logo.svg"
+favicon = "assets/logo.svg"
 features = [
   "announce.dismiss",
   "content.code.annotate",
@@ -55,18 +58,26 @@ toggle.name = "Switch to light mode"
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "green"
+accent = "deep orange"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "green"
+accent = "deep orange"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
 link = "https://github.com/paragon-ux/Agy-Orchestrator"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/npm"
+link = "https://www.npmjs.com/package/agy-orchestrator"
 
 [project.markdown_extensions]
 abbr = {}

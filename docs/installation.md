@@ -2,14 +2,10 @@
 
 `Agy-Orchestrator` installs on Linux, macOS, and Windows with zero external npm runtime dependencies.
 
----
-
 ## Prerequisites
 
-- **Node.js**: Version 22.0.0 or newer (`>=22` required; tested on Node 22 and 24 across Linux, macOS, and Windows).
-- **Google Antigravity**: Antigravity Desktop IDE or CLI (`agy`).
-
----
+- Node.js 22.0.0 or newer (`>=22` required; tested on Node 22 and 24 across Linux, macOS, and Windows).
+- Google Antigravity Desktop IDE or CLI (`agy`).
 
 ## Installation methods
 
@@ -23,9 +19,9 @@ npx --package=agy-orchestrator agy-orchestrator setup
 
 `agy-orchestrator setup` performs three safe operations:
 
-1. Validates any existing `~/.gemini/config/config.json` read-only via `O_NOFOLLOW` regular-file checks (failing closed without writing if `config.json` is malformed or symlinked). Because pure-skill plugins without `"disabled": true` are enabled automatically by Antigravity, setup never writes to `config.json`, `hooks.json`, or `mcp_config.json`.
-2. Copies the whitelisted plugin bundle into `~/.gemini/config/plugins/agy-orchestrator` when run from `npx` or `node_modules` (or creates a directory symlink / Windows junction when run from a persistent local git checkout).
-3. Installs a managed `agy-orchestrator` CLI shim into `~/.gemini/antigravity/bin/` (`0755` on POSIX, `.cmd` on Windows) without overwriting any pre-existing unmanaged executable.
+1. Validates any existing `~/.gemini/config/config.json` read-only via `O_NOFOLLOW` regular-file checks (failing closed without writing if `config.json` is malformed or symlinked). Because pure-skill plugins without `"enabled": false` are enabled automatically by Antigravity, setup never writes to `config.json`, `hooks.json`, or `mcp_config.json`.
+2. Copies the allowlisted plugin bundle matching `package.json` `"files"` into `~/.gemini/config/plugins/agy-orchestrator` when run from `npx`, `node_modules`, or `--copy` (or creates a directory symlink / Windows junction when run from a persistent local git checkout).
+3. Installs a managed `agy-orchestrator` CLI shim into `~/.gemini/antigravity/bin/` (`0755` on POSIX; both extensionless and `.cmd` on Windows) without overwriting any pre-existing unmanaged executable.
 
 Antigravity discovers newly installed pure-skill plugins automatically from the next turn. If the Desktop UI Customizations page (`customization://agy-orchestrator`) has not refreshed its local directory cache yet, refresh the UI or restart the desktop app to view the plugin card.
 
@@ -95,15 +91,14 @@ You can also invoke the platform wrapper scripts directly:
 
 ### Archiving a pre-existing loose `/orchestrate` skill
 
-If you previously placed a standalone copy of `/orchestrate` at `~/.gemini/config/skills/orchestrate`, Antigravity's global skills folder can shadow or duplicate the plugin-bundled skill. `agy-orchestrator setup` leaves loose user skills untouched by default and notes their presence in `status`.
+!!! warning "Global skill shadowing"
+    If you previously placed a standalone copy of `/orchestrate` at `~/.gemini/config/skills/orchestrate`, Antigravity's global skills folder can shadow or duplicate the plugin-bundled skill. `agy-orchestrator setup` leaves loose user skills untouched by default and reports them in `status`.
 
 To archive that loose copy into `~/.gemini/config/backups/agy-orchestrator/loose-skill-orchestrate` (outside `skills/` so Antigravity does not double-scan it), pass `--retire-loose-skill`:
 
 ```bash
 agy-orchestrator setup --retire-loose-skill
 ```
-
----
 
 ## Health auditing and read-only checks
 
@@ -134,8 +129,6 @@ To inspect an environment without writing any files or directories, run:
 ```bash
 agy-orchestrator setup --check
 ```
-
----
 
 ## Clean uninstallation
 

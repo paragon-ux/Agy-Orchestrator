@@ -27,8 +27,10 @@ const REQUIRED = [
   "docs/tools.md",
   "docs/workflow.md",
   "docs/assets/architecture-overview.svg",
+  "docs/assets/logo.svg",
   "docs/assets/native-vs-orchestrator.svg",
-  "docs/assets/orchestrator-benchmark.svg"
+  "docs/assets/orchestrator-benchmark.svg",
+  "docs/stylesheets/extra.css"
 ];
 
 const DENYLIST = [
@@ -57,10 +59,13 @@ function validate(packages) {
 
   const hasBadSubpath = (name) => {
     const lower = name.toLowerCase();
+    const parts = lower.split("/");
+    const base = parts[parts.length - 1];
     return (
       lower.endsWith(".tgz") ||
       lower.endsWith(".log") ||
-      /(?:^|\/)scratch(?:\/|$)/.test(lower) ||
+      parts.some((p) => ["scratch", "artifacts", "site", ".cache", ".waymark", ".env", ".ds_store"].includes(p)) ||
+      DENYLIST.some((d) => d.toLowerCase() === base) ||
       lower === "docs/plans" ||
       lower.startsWith("docs/plans/") ||
       lower === "docs/reviews" ||
@@ -110,7 +115,12 @@ function selfTest() {
     "other/private.txt",
     "../outside.txt",
     "hooks.json",
-    "mcp_config.json"
+    "mcp_config.json",
+    "docs/artifacts/report.md",
+    "docs/site/index.html",
+    "docs/.cache/db",
+    "scripts/.env",
+    "scripts/hooks.json"
   ];
   for (const bad of badCases) {
     assert.throws(

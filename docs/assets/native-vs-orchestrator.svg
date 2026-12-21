@@ -1,142 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 716" width="920" height="716" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-cmp-title orch-cmp-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-cmp-title orch-cmp-desc">
   <title id="orch-cmp-title">Built-in Native Orchestrator Mode vs. Antigravity with Agy-Orchestrator</title>
-  <desc id="orch-cmp-desc">Side-by-side comparison showing how Agy-Orchestrator eliminates intra-session planner and executor prompt-cache swaps, prevents coupled-package writer collisions, speeds up split-host browser checks on flash, and catches 9x more adversarial security and parity defects through cold-context Audit Gates.</desc>
+  <desc id="orch-cmp-desc">Asymmetric hairline-ruled seam ledger comparing built-in Native Orchestrator mode against Antigravity with Agy-Orchestrator across prompt caching, cross-package edits, browser verification, and post-edit auditing, summarizing four matched benchmark runs.</desc>
   <style>
     :root {
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-      --bg: #ffffff;
-      --fg: #1f2328;
-      --muted: #57606a;
-      --line: #57606a;
-      --card: #ffffff;
-      --panel-native: #f6f8fa;
-      --panel-native-border: #d0d7de;
-      --panel-orch: #f2f7fd;
-      --panel-orch-border: #80b3f2;
-      --panel-add: #f6f8fa;
-      --audit-bg: #eef8f0;
-      --audit-border: #52a868;
-      --card-border: #d0d7de;
-      --accent: #0969da;
-      --green: #1a7f37;
+      --orch-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --orch-bg: #FAF8F5;
+      --orch-band: #F2EFEA;
+      --orch-rule: #D6D3D1;
+      --orch-fg: #1C1917;
+      --orch-muted: #57534E;
+      --orch-forest: #14532D;
+      --orch-forest-bar: #166534;
+      --orch-forest-tint: #ECF3EE;
+      --orch-ctrl: #78716C;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0d1117;
-        --fg: #e6edf3;
-        --muted: #9ea7b3;
-        --line: #8b949e;
-        --card: #161b22;
-        --panel-native: #161b22;
-        --panel-native-border: #30363d;
-        --panel-orch: #121d2b;
-        --panel-orch-border: #2f5d96;
-        --panel-add: #161b22;
-        --audit-bg: #122117;
-        --audit-border: #2d7a43;
-        --card-border: #30363d;
-        --accent: #58a6ff;
-        --green: #3fb950;
+        --orch-bg: #141413;
+        --orch-band: #1F1D1A;
+        --orch-rule: #3A3733;
+        --orch-fg: #F5F2EC;
+        --orch-muted: #B8B2A6;
+        --orch-forest: #6EE7A0;
+        --orch-forest-bar: #4ADE80;
+        --orch-forest-tint: #14241B;
+        --orch-ctrl: #8C857B;
       }
     }
-    text { font-family: var(--font); fill: var(--fg); }
-    .panel-title { font-size: 15px; font-weight: 700; }
-    .panel-sub { font-size: 12px; fill: var(--muted); }
-    .section-title { font-size: 13px; font-weight: 700; fill: var(--accent); }
-    .row-title { font-size: 13px; font-weight: 600; }
-    .row-sub { font-size: 11.5px; fill: var(--muted); }
-    .card-head { font-size: 13px; font-weight: 600; }
-    .card-body { font-size: 11.5px; fill: var(--muted); }
-    .foot-note { font-size: 11.5px; fill: var(--muted); text-anchor: middle; }
+    text { font-family: var(--orch-font); fill: var(--orch-fg); }
+    .orch-title { font-size: 18px; font-weight: 700; }
+    .orch-sub { font-size: 12.5px; fill: var(--orch-muted); }
+    .orch-col-ctrl { font-size: 13px; font-weight: 700; fill: var(--orch-muted); }
+    .orch-col-orch { font-size: 13px; font-weight: 700; fill: var(--orch-forest); }
+    .orch-phase { font-size: 13px; font-weight: 700; }
+    .orch-body { font-size: 12px; fill: var(--orch-muted); }
+    .orch-lead { font-size: 12.5px; font-weight: 600; fill: var(--orch-fg); }
+    .orch-foot { font-size: 12px; fill: var(--orch-muted); }
   </style>
 
-  <rect x="0" y="0" width="920" height="716" rx="12" fill="var(--bg)"/>
+  <rect x="0" y="0" width="920" height="520" rx="4" fill="var(--orch-bg)"/>
 
-  <!-- LEFT PANEL: Built-in Native Orchestrator Mode -->
-  <g id="panel-native">
-    <rect x="16" y="16" width="424" height="464" rx="10" fill="var(--panel-native)" stroke="var(--panel-native-border)" stroke-width="1.25"/>
-    <text class="panel-title" x="36" y="44">Built-in Native Orchestrator Mode</text>
-    <text class="panel-sub" x="36" y="63">Single-session planner and fast executor swaps</text>
+  <!-- Masthead -->
+  <text class="orch-title" x="24" y="34">Built-in Orchestrator mode vs. Agy-Orchestrator</text>
+  <text class="orch-sub" x="24" y="54">Phase-by-phase seam ledger across prompt caching, cross-package writes, browser checks, and review gates</text>
+  <line x1="24" y1="68" x2="896" y2="68" stroke="var(--orch-fg)" stroke-width="1.5"/>
 
-    <rect x="36" y="82" width="384" height="72" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="row-title" x="52" y="108">Intra-Session Cache Thrashing</text>
-    <text class="row-sub" x="52" y="128">11 planner/executor model swaps reset prompt caches</text>
-    <text class="row-sub" x="52" y="144">and drive parent input tokens to 809.1k</text>
+  <!-- Column Headers -->
+  <text class="orch-phase" x="24" y="94">Phase</text>
+  <text class="orch-col-ctrl" x="190" y="94">Native Orchestrator (one chat)</text>
+  <text class="orch-col-orch" x="502" y="94">With Agy-Orchestrator (/orchestrate)</text>
+  <line x1="24" y1="106" x2="896" y2="106" stroke="var(--orch-rule)" stroke-width="1"/>
 
-    <rect x="36" y="168" width="384" height="72" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="row-title" x="52" y="194">One-Way Plan Handoffs</text>
-    <text class="row-sub" x="52" y="214">exit_plan_mode hands off to the fast executor with</text>
-    <text class="row-sub" x="52" y="230">no automatic post-edit frontier diff inspection</text>
+  <!-- Row 1: Prompt cache -->
+  <text class="orch-phase" x="24" y="138">1. Prompt cache</text>
+  <line x1="178" y1="120" x2="178" y2="180" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="orch-lead" x="190" y="138">Swaps reset cache to zero</text>
+  <text class="orch-body" x="190" y="157">3 to 11 planner/executor swaps per run</text>
+  <text class="orch-body" x="190" y="174">481.5k to 809.1k parent input tokens</text>
 
-    <rect x="36" y="254" width="384" height="72" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="row-title" x="52" y="280">Fast-Executor Subagent Wakeups</text>
-    <text class="row-sub" x="52" y="300">Subagent replies wake the fast executor first,</text>
-    <text class="row-sub" x="52" y="316">costing extra retry and re-planning turns</text>
+  <line x1="490" y1="120" x2="490" y2="180" stroke="var(--orch-forest-bar)" stroke-width="3"/>
+  <text class="orch-lead" x="502" y="138">Warm coordinator cache (0 swaps)</text>
+  <text class="orch-body" x="502" y="157">Child file reads stay inside clean subagents</text>
+  <text class="orch-body" x="502" y="174">192.2k to 502.9k parent input (-18.5% to -71.2%)</text>
+  <line x1="24" y1="194" x2="896" y2="194" stroke="var(--orch-rule)" stroke-width="1"/>
 
-    <rect x="36" y="340" width="384" height="72" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="row-title" x="52" y="366">Single-Pass Boundary Blindness</text>
-    <text class="row-sub" x="52" y="386">Passed standard tests (70/70) while catching only</text>
-    <text class="row-sub" x="52" y="402">1 of 13 adversarial security and parity probes</text>
+  <!-- Row 2: Cross-package edits -->
+  <rect x="24" y="195" width="872" height="86" fill="var(--orch-band)" opacity="0.55"/>
+  <text class="orch-phase" x="24" y="226">2. Coupled edits</text>
+  <line x1="178" y1="208" x2="178" y2="268" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="orch-lead" x="190" y="226">One-way plan handoff</text>
+  <text class="orch-body" x="190" y="245">Fast executor writes and commits</text>
+  <text class="orch-body" x="190" y="262">without post-edit frontier diff review</text>
 
-    <text class="foot-note" x="228" y="444">Keeps edits in one chat, but model swaps burn input</text>
-    <text class="foot-note" x="228" y="462">tokens and skip independent post-edit review</text>
-  </g>
+  <line x1="490" y1="208" x2="490" y2="268" stroke="var(--orch-forest-bar)" stroke-width="3"/>
+  <text class="orch-lead" x="502" y="226">Single-author seams + isolated writers</text>
+  <text class="orch-body" x="502" y="245">Coupled modules stay in one session; disjoint</text>
+  <text class="orch-body" x="502" y="262">repos use worktrees with 4 hand-back triggers</text>
+  <line x1="24" y1="281" x2="896" y2="281" stroke="var(--orch-rule)" stroke-width="1"/>
 
-  <!-- Center Transition Indicator -->
-  <g id="bridge-indicator">
-    <line x1="446" y1="248" x2="466" y2="248" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-    <polygon points="474,248 464,242.5 464,253.5" fill="var(--accent)"/>
-  </g>
+  <!-- Row 3: Browser checks -->
+  <text class="orch-phase" x="24" y="313">3. Browser checks</text>
+  <line x1="178" y1="295" x2="178" y2="355" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="orch-lead" x="190" y="313">Ad-hoc upload handling</text>
+  <text class="orch-body" x="190" y="332">Subagent wakes fast executor first</text>
+  <text class="orch-body" x="190" y="349">148 s to 302 s across matched runs</text>
 
-  <!-- RIGHT PANEL: Antigravity + Agy-Orchestrator -->
-  <g id="panel-orchestrate">
-    <rect x="480" y="16" width="424" height="464" rx="10" fill="var(--panel-orch)" stroke="var(--panel-orch-border)" stroke-width="1.25"/>
-    <text class="panel-title" x="500" y="44" style="fill:var(--accent)">Antigravity + Agy-Orchestrator</text>
-    <text class="panel-sub" x="500" y="63">Single-author seams paired with cold-context Audit Gates</text>
+  <line x1="490" y1="295" x2="490" y2="355" stroke="var(--orch-forest-bar)" stroke-width="3"/>
+  <text class="orch-lead" x="502" y="313">Staged flash verifier + split-host rule</text>
+  <text class="orch-body" x="502" y="332">Pre-authorizes in-memory buffer fallback</text>
+  <text class="orch-body" x="502" y="349">174 s to 260 s in completed runs (174-199 s Iter 2-3)</text>
+  <line x1="24" y1="369" x2="896" y2="369" stroke="var(--orch-rule)" stroke-width="1"/>
 
-    <rect x="500" y="82" width="384" height="72" rx="6" fill="var(--card)" stroke="var(--panel-orch-border)" stroke-width="1"/>
-    <text class="row-title" x="516" y="108">Warm Parent Cache &#8594; -23.7% Tokens</text>
-    <text class="row-sub" x="516" y="128">Isolates child reads in clean subagents, holding</text>
-    <text class="row-sub" x="516" y="144">parent input to 233.1k (-71.2% vs. Native)</text>
+  <!-- Row 4: Post-edit audit (tinted emphasis) -->
+  <rect x="24" y="370" width="872" height="86" fill="var(--orch-forest-tint)"/>
+  <text class="orch-phase" x="24" y="401" style="fill:var(--orch-forest)">4. Post-edit audit</text>
+  <line x1="178" y1="383" x2="178" y2="443" stroke="var(--orch-ctrl)" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="orch-lead" x="190" y="401">Single-pass blind spots</text>
+  <text class="orch-body" x="190" y="420">70/70 standard checks passed, but only</text>
+  <text class="orch-body" x="190" y="437">2.0 / 13 adversarial probes avg (4 runs)</text>
 
-    <rect x="500" y="168" width="384" height="72" rx="6" fill="var(--card)" stroke="var(--panel-orch-border)" stroke-width="1"/>
-    <text class="row-title" x="516" y="194">Coupled-Package Delegation Gate</text>
-    <text class="row-sub" x="516" y="214">Keeps shared in-flight contracts single-authored;</text>
-    <text class="row-sub" x="516" y="230">isolates disjoint parallel writers in worktrees</text>
+  <line x1="490" y1="383" x2="490" y2="443" stroke="var(--orch-forest-bar)" stroke-width="3"/>
+  <text class="orch-lead" x="502" y="401" style="fill:var(--orch-forest)">Cold-context security &amp; parity gate</text>
+  <text class="orch-body" x="502" y="420">Non-editing reviewer + Est. LOC bounds</text>
+  <text class="orch-body" x="502" y="437">8.75 / 13 adversarial probes avg (4 runs)</text>
+  <line x1="24" y1="456" x2="896" y2="456" stroke="var(--orch-fg)" stroke-width="1.25"/>
 
-    <rect x="500" y="254" width="384" height="72" rx="6" fill="var(--card)" stroke="var(--panel-orch-border)" stroke-width="1"/>
-    <text class="row-title" x="516" y="280">Split-Host Browser Pre-Authorization</text>
-    <text class="row-sub" x="516" y="300">Runs UI verification on flash with same-turn</text>
-    <text class="row-sub" x="516" y="316">in-memory fixture fallback and zero host probes</text>
-
-    <rect x="500" y="340" width="384" height="72" rx="6" fill="var(--audit-bg)" stroke="var(--audit-border)" stroke-width="1.25"/>
-    <text class="row-title" x="516" y="366" style="fill:var(--green)">Cold-Context Security Audit Gate</text>
-    <text class="row-sub" x="516" y="386">Non-editing reviewer caught symlink escapes, proxy</text>
-    <text class="row-sub" x="516" y="402">bypasses, and 9 of 13 adversarial probes (9x Native)</text>
-
-    <text class="foot-note" x="692" y="444">Pure-skill plugin: zero daemons, zero hooks, zero MCP</text>
-    <text class="foot-note" x="692" y="462">servers, and ~70 tokens of idle frontmatter metadata</text>
-  </g>
-
-  <!-- BOTTOM SUMMARY STRIP -->
-  <g id="panel-additions">
-    <rect x="16" y="498" width="888" height="202" rx="10" fill="var(--panel-add)" stroke="var(--panel-native-border)" stroke-width="1.25"/>
-    <text class="section-title" x="36" y="525">How /orchestrate governs multi-step builds, pivots, browser checks, and audits</text>
-
-    <rect x="36" y="540" width="416" height="66" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="card-head" x="52" y="564">1. Prevents Cross-Writer Seam Collisions</text>
-    <text class="card-body" x="52" y="586">Single-authors coupled modules, proxies, and shared test state</text>
-
-    <rect x="468" y="540" width="416" height="66" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="card-head" x="484" y="564">2. Consolidates Small-Scope Reviews</text>
-    <text class="card-body" x="484" y="586">Uses 1 reviewer up to ~2.5k LOC; fans out specialists above</text>
-
-    <rect x="36" y="618" width="416" height="66" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="card-head" x="52" y="642">3. Enforces Mechanical Writer Hand-Backs</text>
-    <text class="card-body" x="52" y="664">Stops workers on out-of-scope edits, 2 test failures, or ambiguity</text>
-
-    <rect x="468" y="618" width="416" height="66" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1"/>
-    <text class="card-head" x="484" y="642">4. Guards Frontier Triage &amp; Diff Size</text>
-    <text class="card-body" x="484" y="664">Checks fixes against Est. LOC bounds and keeps reviews untracked</text>
-  </g>
+  <!-- Unboxed footprint footer -->
+  <text class="orch-foot" x="24" y="484">Pure-skill footprint: zero background daemons, hooks, or MCP servers. Idle frontmatter: 590 B (70 words, ~100 to 150 tokens).</text>
+  <text class="orch-foot" x="24" y="503">Ranges summarize the four benchmark pairs (Iteration 1, Iteration 2 pre-freeze, Iteration 2.5 follow-up, and Iteration 3 replication).</text>
 </svg>

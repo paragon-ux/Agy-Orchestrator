@@ -50,7 +50,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          has_pages="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.has_pages' 2>/dev/null || echo false)"
+          err_file="$(mktemp)"
+          trap 'rm -f "${err_file}"' EXIT
+          if has_pages="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.has_pages' 2>"${err_file}")"; then
+            case "${has_pages}" in
+              true|false) ;;
+              *)
+                echo "::error::Unexpected GitHub Pages status response: ${has_pages}"
+                exit 1
+                ;;
+            esac
+          else
+            if grep -q "HTTP 404" "${err_file}"; then
+              has_pages="false"
+            else
+              echo "::warning::Could not query GitHub Pages status: $(cat "${err_file}")"
+              exit 1
+            fi
+          fi
           echo "enabled=${has_pages}" >> "$GITHUB_OUTPUT"
 
       - name: Upload Pages artifact

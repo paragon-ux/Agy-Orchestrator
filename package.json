@@ -1,7 +1,7 @@
 {
   "name": "agy-orchestrator",
   "version": "1.0.0",
-  "description": "Model-aware subagent orchestration for Google Antigravity: single-author seam safety, cold-context security audit gates, and 23.7% lower token burn.",
+  "description": "Model-aware subagent orchestration for Google Antigravity: single-author seam safety, cold-context security audit gates, and lower parent input tokens.",
   "main": "scripts/install-register.mjs",
   "exports": {
     ".": "./scripts/install-register.mjs",

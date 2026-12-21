@@ -2,8 +2,6 @@
 
 `Agy-Orchestrator` provides the `agy-orchestrator` CLI for managing plugin installation, health verification, and clean uninstallation across Linux, macOS, and Windows.
 
----
-
 ## `agy-orchestrator` CLI
 
 ```text
@@ -15,8 +13,8 @@ Commands:
   status [--json]     Verify plugin installation, skill files, CLI shim, and enablement
   uninstall [options] Remove the plugin link/copy and managed CLI shim
   skill-path          Print the resolved path to bundled skills/orchestrate/SKILL.md
-  --help | -h         Show CLI usage help
-  --version | -v      Print CLI version
+  --help | -h         Show CLI usage help (or help)
+  --version | -v      Print CLI version (or version)
 ```
 
 ### `agy-orchestrator setup` (alias: `install`)
@@ -95,22 +93,17 @@ Removes `~/.gemini/config/plugins/agy-orchestrator` and any managed `agy-orchest
 
 Prints the absolute filesystem path to the bundled `skills/orchestrate/SKILL.md` file (useful for workspace test harnesses and CI conformance checks).
 
----
-
 ## Environment variables
 
 | Variable | Purpose |
 | :--- | :--- |
 | `AGY_TEST_PROFILE_DIR` | Overrides `os.homedir()` in `scripts/install-register.mjs` so automated tests and contributor checks run inside disposable temporary profiles without touching `~/.gemini`. |
 
----
-
 ## Plugin manifest (`plugin.json`)
 
 `plugin.json` validates against Google Antigravity's official `https://antigravity.google/schemas/v1/plugin.json` schema and `agy plugin validate --strict`:
 
-- **`name`**: `"agy-orchestrator"` (global unique plugin identifier).
-- **`displayName`**: `"Agy-Orchestrator"` (UI presentation title).
-- **`logo`**: `"assets/logo.svg"` (128x128 dual-theme SVG emblem with outer margin).
-- **`skills/orchestrate/SKILL.md`**: Exposes the `/orchestrate` slash command (`22,122 / 24,000` bytes Markdown body) and lazy-loaded `skills/orchestrate/references/review-rubric.md`.
-- **UI management link**: Open `customization://agy-orchestrator` inside Antigravity Desktop IDE to view or toggle the plugin live without restarting.
+- `name` is `"agy-orchestrator"` (global unique plugin identifier) and `displayName` is `"Agy-Orchestrator"`.
+- `logo` points to `"assets/logo.svg"` (128x128 dual-theme flat SVG fan-out gate mark).
+- `skills/orchestrate/SKILL.md` exposes the `/orchestrate` slash command (`22,122 / 24,000` bytes Markdown body) and lazy-loads `skills/orchestrate/references/review-rubric.md`.
+- Open `customization://agy-orchestrator` inside Antigravity Desktop IDE to view or toggle the plugin (refresh the UI or restart the desktop app if the local directory cache has not updated).

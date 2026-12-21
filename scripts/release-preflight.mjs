@@ -164,8 +164,24 @@ export function runReleasePreflight() {
     }
 
     const changelogText = readText("CHANGELOG.md");
-    if (changelogText && pkg.version && !changelogText.includes(`## [${pkg.version}]`)) {
-      errors.push(`CHANGELOG.md is missing a release heading for current version "## [${pkg.version}]".`);
+    if (changelogText && pkg.version) {
+      const lines = changelogText.replace(/\r\n/g, "\n").split("\n");
+      const headerPrefix = `## [${pkg.version}]`;
+      const startIdx = lines.findIndex((line) => line === headerPrefix || line.startsWith(`${headerPrefix} `));
+      if (startIdx === -1) {
+        errors.push(`CHANGELOG.md is missing an exact release heading for current version "${headerPrefix}".`);
+      } else {
+        let endIdx = lines.length;
+        for (let i = startIdx + 1; i < lines.length; i += 1) {
+          if (lines[i].startsWith("## ") || /^\[[^\]]+\]:\s/.test(lines[i])) {
+            endIdx = i;
+            break;
+          }
+        }
+        if (!lines.slice(startIdx + 1, endIdx).join("\n").trim()) {
+          errors.push(`CHANGELOG.md section for version ${pkg.version} is empty.`);
+        }
+      }
     }
 
     const requiredMetadata = [
@@ -202,7 +218,7 @@ export function runReleasePreflight() {
 
     for (const relativePath of requiredPackageFiles) {
       if (!exists(relativePath)) errors.push(`Required runtime/release file is missing: ${relativePath}`);
-      const alwaysIncluded = ["package.json", "README.md", "CHANGELOG.md", "LICENSE"].includes(relativePath);
+      const alwaysIncluded = ["package.json", "README.md", "LICENSE"].includes(relativePath);
       const coveredByFiles = alwaysIncluded || isPackageFileCovered(relativePath, pkg.files);
       if (!coveredByFiles) {
         errors.push(`package.json "files" does not clearly include ${relativePath}.`);

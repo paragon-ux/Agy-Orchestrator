@@ -1,10 +1,8 @@
-# Architecture & Runtime Guards
+# Architecture & Guards
 
 `Agy-Orchestrator` aligns orchestration rules directly with Google Antigravity's subagent tools, prompt-caching behavior, worktree modes, and browser sandbox boundaries.
 
 ![Agy-Orchestrator subagent execution topology](assets/architecture-overview.svg)
-
----
 
 ## Proportional sizing and the Delegation Gate
 
@@ -12,9 +10,11 @@ Over-spawning subagents on small or coupled tasks multiplies cold-context file r
 
 ### Proportional sizing tiers
 
-- **Small / single-module change (`0-1` subagents)**: Implement directly in the primary session; add one read-only review pass only when the change touches high-risk security, concurrency, or data-integrity paths.
-- **Medium / single-crate or multi-file change (`1` author + `1-3` read-only angles)**: Keep implementation single-authored in the primary session and size read-only mapping and Audit Gate reviewers to the inspected scope.
-- **Large / multi-repo, full port, or broad audit**: Parallelize writers only across disjoint repositories or packages with locked interfaces (keeping implementation single-authored below roughly 300 to 400 expected changed lines across packages), and fan out read-only reviewers by subsystem or domain angle.
+| Scope | Writers | Read-only subagents |
+| :--- | :--- | :--- |
+| Small or single-module change | Primary session | `0` to `1` review pass only on risky security, concurrency, or data paths |
+| Medium, single-crate, or multi-file change | Primary session (single-authored) | `1` to `3` read-only angles sized to inspected scope |
+| Large, multi-repo, full port, or broad audit | Disjoint repos/packages with locked interfaces (single-authored below ~300 to 400 changed lines) | Parallel subsystem or domain-angle reviewers |
 
 ### Three-check Delegation Gate
 
@@ -23,8 +23,6 @@ All three checks must hold before calling `invoke_subagent`; if any check fails,
 1. **Disjoint surface**: The subagent shares no mutable files, shared helpers, or in-flight interfaces with the primary agent or any sibling subagent. Separate packages in a monorepo count as **coupled (single-author)** whenever one consumes or documents another's unfinished interface, shares non-isolated test state (fixed ports, databases, or temp paths), or cannot pass its own tests before a sibling lands.
 2. **Self-contained brief**: The task can be specified with verified existing file paths and 5 to 15 verbatim active requirement lines without re-explaining the coordinator's full conversation history.
 3. **Net leverage**: Cold-context inspection or true concurrency saves more tokens and rework than spawning, briefing, supervising, and integrating a child session.
-
----
 
 ## Native `Orchestrator` cache swaps and `enter_plan_mode` guard
 
@@ -37,8 +35,6 @@ Our four-turn telemetry audit identified three runtime behaviors that `/orchestr
 3. **Fast-executor wakeups on `<SYSTEM_MESSAGE>` returns**: When a child subagent completes or hands back via `send_message`, Antigravity delivers `<SYSTEM_MESSAGE>` with Plan Mode **off**, waking the fast executor rather than the frontier planner.
 
 When `/orchestrate` runs inside a native `Orchestrator` primary session (`enter_plan_mode` exposed on wakeup), it combines **Pure Yield (`0` tool calls)** on partial-wave returns with an immediate **`enter_plan_mode(reason=...)`** call once the full Audit Gate wave lands (or immediately on a writer `HAND-BACK` or mid-flight user pivot). That ensures the frontier planner owns seam arbitration and Step 5 triage without thrashing caches mid-wave.
-
----
 
 ## Runtime containment boundaries
 
@@ -56,7 +52,7 @@ When two or more `TypeName: "self"` writers or test suites genuinely qualify to 
 
 - Each writer runs in `Workspace: "branch"` or `"share"` so concurrent builds and test suites never collide in `Workspace: "inherit"`.
 - Because `Workspace: "branch"` forks from `HEAD` and misses uncommitted parent seam edits, `/orchestrate` forbids making unrequested mid-task `git commit`s just to satisfy `"branch"`. The coordinator verifies baseline visibility in `"share"` first or keeps the coupled change single-authored.
-- Writers stay idle until verified diffs are integrated from their reported `Workspace` root path into the primary workspace, because calling `manage_subagents(Action="kill")` permanently deletes `branch` and `share` worktrees.
+- Leave writers idle until the coordinator integrates verified diffs from each reported `Workspace` root path into the primary workspace, because calling `manage_subagents(Action="kill")` permanently deletes `branch` and `share` worktrees.
 
 ### 3. Split-host `TypeName: "browser"` staging and pre-authorized fallback
 

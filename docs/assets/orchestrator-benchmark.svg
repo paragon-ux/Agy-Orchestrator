@@ -1,338 +1,203 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 596" width="920" height="596" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-bench-title orch-bench-desc">
-  <title id="orch-bench-title">Agy-Orchestrator Benchmark: v1.0 vs. Native Orchestrator</title>
-  <desc id="orch-bench-desc">Adaptive light and dark benchmark dashboard comparing Agy-Orchestrator v1.0 against Native Antigravity Orchestrator mode, Standalone Neon, and Iteration 1 on a matched 4-turn monorepo task: 9/13 vs. 1/13 adversarial probes passed (9x), 738.5k vs. 967.7k total input plus output tokens (-23.7%), 233.1k vs. 809.1k parent input tokens (-71.2%), and 199 s vs. 226 s Turn 3 live browser verification.</desc>
-  <defs>
-    <linearGradient id="orchBadgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4F46E5"/>
-      <stop offset="50%" stop-color="#7C3AED"/>
-      <stop offset="100%" stop-color="#2563EB"/>
-    </linearGradient>
-    <linearGradient id="orchNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#818CF8"/>
-    </linearGradient>
-    <linearGradient id="orchBestBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#7c3aed" style="stop-color:var(--purple-grad-top)"/>
-      <stop offset="100%" stop-color="#4f46e5" style="stop-color:var(--purple-grad-bot)"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-bench-title orch-bench-desc">
+  <title id="orch-bench-title">Adversarial Recall vs. Total Tokens Across Four Matched Runs</title>
+  <desc id="orch-bench-desc">Editorial evidence sheet with a scatter plot of adversarial probe recall versus total input plus output tokens for all eight benchmark configurations across four runs, paired with a hairline-ruled summary ledger noting averages, parent-input reductions, and the Iteration 2.5 Hub-window caveat.</desc>
   <style>
     :root {
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      --bg: #ffffff;
-      --fg: #1f2328;
-      --muted: #57606a;
-      --grid: #eaeef2;
-      --axis: #8c959f;
-      --card: #ffffff;
-      --card-border: #d0d7de;
-      --band-neutral: #f6f8fa;
-      --band-purple: #f7f4fc;
-      --band-purple-border: #c2a8f0;
-      --purple: #6639ba;
-      --purple-badge-bg: #efe8fc;
-      --purple-grad-top: #7c3aed;
-      --purple-grad-bot: #4f46e5;
-      --bar-native: #b6bfc8;
-      --bar-iter: #c2a8f0;
-      --audit-bg: #eef8f0;
-      --audit-border: #52a868;
-      --green: #1a7f37;
-      --green-badge-bg: #dcf4e2;
-      --accent: #0969da;
+      --orch-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --orch-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --orch-bg: #FAF8F5;
+      --orch-card: #FFFFFF;
+      --orch-band: #F2EFEA;
+      --orch-grid: #E7E5E4;
+      --orch-rule: #D6D3D1;
+      --orch-axis: #78716C;
+      --orch-fg: #1C1917;
+      --orch-muted: #57534E;
+      --orch-forest: #14532D;
+      --orch-data-orch: #166534;
+      --orch-data-ctrl: #78716C;
+      --orch-terra: #9A3412;
+      --orch-terra-mark: #C2410C;
+      --orch-terra-tint: #FBF0EA;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0d1117;
-        --fg: #e6edf3;
-        --muted: #9ea7b3;
-        --grid: #21262d;
-        --axis: #6e7681;
-        --card: #161b22;
-        --card-border: #30363d;
-        --band-neutral: #161b22;
-        --band-purple: #1b1726;
-        --band-purple-border: #55407d;
-        --purple: #bc8cff;
-        --purple-badge-bg: #2a2140;
-        --purple-grad-top: #a371f7;
-        --purple-grad-bot: #6e40c9;
-        --bar-native: #484f58;
-        --bar-iter: #55407d;
-        --audit-bg: #122117;
-        --audit-border: #2d7a43;
-        --green: #3fb950;
-        --green-badge-bg: #183622;
-        --accent: #58a6ff;
+        --orch-bg: #141413;
+        --orch-card: #1D1C1A;
+        --orch-band: #23211E;
+        --orch-grid: #2E2C29;
+        --orch-rule: #3A3733;
+        --orch-axis: #8C857B;
+        --orch-fg: #F5F2EC;
+        --orch-muted: #B8B2A6;
+        --orch-forest: #6EE7A0;
+        --orch-data-orch: #4ADE80;
+        --orch-data-ctrl: #8C857B;
+        --orch-terra: #FDBA74;
+        --orch-terra-mark: #FB923C;
+        --orch-terra-tint: #2B1B12;
       }
     }
-    text { font-family: var(--font); fill: var(--fg); }
-    .hdr-title { font-size: 18.5px; font-weight: 700; }
-    .hdr-sub { font-size: 12px; fill: var(--muted); }
-    .hdr-pill { font-family: var(--font-mono); font-size: 11px; font-weight: 600; fill: var(--purple); text-anchor: middle; }
-    .kpi-title { font-size: 12.5px; font-weight: 700; }
-    .kpi-label { font-size: 10.5px; fill: var(--muted); }
-    .kpi-val-acs { font-size: 21px; font-weight: 700; fill: var(--purple); }
-    .kpi-val-nat { font-size: 21px; font-weight: 700; fill: var(--fg); }
-    .kpi-val-acs-sm { font-size: 17px; font-weight: 700; fill: var(--purple); }
-    .kpi-val-nat-sm { font-size: 17px; font-weight: 700; fill: var(--fg); }
-    .delta-main { font-size: 13.5px; font-weight: 700; fill: var(--green); }
-    .delta-sub { font-size: 10.5px; fill: var(--muted); text-anchor: middle; }
-    .panel-title { font-size: 13.5px; font-weight: 700; }
-    .axis-label { font-size: 10.5px; fill: var(--muted); }
-    .axis-x { font-size: 10.5px; font-weight: 600; fill: var(--fg); }
-    .axis-x-sub { font-size: 9.8px; fill: var(--muted); }
-    .axis-title { font-size: 11px; fill: var(--muted); text-anchor: middle; }
-    .bar-val { font-size: 11px; font-weight: 700; text-anchor: middle; }
-    .bar-probe { font-size: 10px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
-    .best-pill { font-size: 10px; font-weight: 700; fill: var(--green); text-anchor: middle; }
-    .metric-lbl { font-size: 10.5px; fill: var(--muted); }
-    .metric-val { font-size: 16.5px; font-weight: 700; fill: var(--purple); }
-    .metric-unit { font-size: 10.5px; font-weight: 500; fill: var(--muted); }
-    .takeaway { font-size: 11.2px; fill: var(--fg); }
-    .foot-note { font-size: 11px; fill: var(--muted); }
-    .divider { stroke: var(--card-border); stroke-width: 1; opacity: 0.75; }
+    text { font-family: var(--orch-font); fill: var(--orch-fg); }
+    .orch-title { font-size: 18.5px; font-weight: 700; }
+    .orch-sub { font-size: 12.5px; fill: var(--orch-muted); }
+    .orch-panel-head { font-size: 13.5px; font-weight: 700; }
+    .orch-axis-lbl { font-size: 12px; fill: var(--orch-muted); }
+    .orch-axis-title { font-size: 12px; font-weight: 600; fill: var(--orch-muted); text-anchor: middle; }
+    .orch-pt-lbl { font-size: 12px; font-weight: 600; fill: var(--orch-fg); }
+    .orch-pt-sub { font-size: 12px; fill: var(--orch-muted); }
+    .orch-tbl-head { font-size: 12px; font-weight: 700; fill: var(--orch-muted); }
+    .orch-tbl-lbl { font-size: 12px; fill: var(--orch-fg); }
+    .orch-tbl-val { font-family: var(--orch-mono); font-size: 12px; font-weight: 600; text-anchor: end; }
+    .orch-big { font-size: 20px; font-weight: 700; }
+    .orch-note { font-size: 12px; fill: var(--orch-fg); }
+    .orch-foot { font-size: 12px; fill: var(--orch-muted); }
   </style>
 
-  <rect x="0" y="0" width="920" height="596" rx="12" fill="var(--bg)"/>
+  <rect x="0" y="0" width="960" height="560" rx="4" fill="var(--orch-bg)"/>
 
-  <!-- HEADER -->
-  <g id="header">
-    <g transform="translate(14, 15) scale(0.36)">
-      <path d="M 64 15 L 106 39 L 106 89 L 64 113 L 22 89 L 22 39 Z"
-            fill="none" stroke="url(#orchBadgeGrad)" stroke-width="6.5" stroke-linejoin="round"/>
-      <path d="M 64 24 L 98 43.5 L 98 84.5 L 64 104 L 30 84.5 L 30 43.5 Z"
-            fill="url(#orchBadgeGrad)" fill-opacity="0.14" stroke="url(#orchNodeGrad)" stroke-width="3" stroke-linejoin="round"/>
-      <line x1="64" y1="36" x2="64" y2="47" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
-      <line x1="55" y1="65" x2="42" y2="76" stroke="#818CF8" stroke-width="3.5" stroke-linecap="round"/>
-      <line x1="64" y1="70" x2="64" y2="85" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
-      <line x1="73" y1="65" x2="86" y2="76" stroke="#818CF8" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="64" cy="58" r="12" fill="none" stroke="url(#orchNodeGrad)" stroke-width="3.5" stroke-dasharray="4 3"/>
-      <circle cx="64" cy="58" r="5.5" fill="url(#orchNodeGrad)"/>
-      <circle cx="64" cy="33" r="4" fill="#38BDF8"/>
-      <circle cx="39" cy="79" r="4" fill="#818CF8"/>
-      <circle cx="64" cy="89" r="4" fill="#38BDF8"/>
-      <circle cx="89" cy="79" r="4" fill="#818CF8"/>
-    </g>
+  <!-- Masthead (no capsule pill, no gradient logo) -->
+  <text class="orch-title" x="24" y="34">Does /orchestrate catch more defects per token across matched runs?</text>
+  <text class="orch-sub" x="24" y="55">All 8 runs scored 70/70 on functional &amp; hygiene checks. Plot compares 13 adversarial probes against total in + out tokens.</text>
 
-    <line x1="66" y1="21" x2="66" y2="57" stroke="var(--card-border)" stroke-width="1.25"/>
-    <text class="hdr-title" x="80" y="38">Agy-Orchestrator Benchmark: v1.0 vs. Native Orchestrator</text>
-    <text class="hdr-sub" x="80" y="57">Matched 4-turn monorepo bug fix, pivot, UI check, and security audit (Neon + Helium XHigh)</text>
+  <!-- Inline shape+color legend -->
+  <g transform="translate(24, 68)">
+    <circle cx="7" cy="7" r="5" fill="var(--orch-bg)" stroke="var(--orch-data-ctrl)" stroke-width="2.2"/>
+    <text class="orch-axis-lbl" x="18" y="11">Baseline (Native Orch. or Standalone)</text>
 
-    <rect x="752" y="24" width="152" height="28" rx="14" fill="var(--purple-badge-bg)" stroke="var(--band-purple-border)" stroke-width="1"/>
-    <text class="hdr-pill" x="828" y="42">9/13 probes | -23.7%</text>
+    <rect x="266" y="2" width="10" height="10" rx="1" fill="var(--orch-data-orch)"/>
+    <text class="orch-axis-lbl" x="282" y="11">/orchestrate (completed run)</text>
+
+    <polygon points="484,1 490,7 484,13 478,7" fill="var(--orch-terra-mark)"/>
+    <text class="orch-axis-lbl" x="496" y="11">Iter 2.5* (Turn 3 Hub-interrupted; 3 T4 reviewers)</text>
   </g>
+  <line x1="24" y1="90" x2="936" y2="90" stroke="var(--orch-rule)" stroke-width="1"/>
 
-  <!-- ROW 1: 4 KPI SUMMARY CARDS -->
-  <g id="kpi-row">
-    <!-- Card 1: Adversarial probes -->
-    <rect x="16" y="78" width="213" height="146" rx="10" fill="var(--card)" stroke="var(--audit-border)" stroke-width="1.25"/>
-    <g transform="translate(29, 89)" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M7.5,1.5 L13.5,4 V8.5 C13.5,12 10.8,14.5 7.5,15.5 C4.2,14.5 1.5,12 1.5,8.5 V4 Z"/>
-      <polyline points="5,8.5 6.8,10.3 10.2,6.7"/>
-    </g>
-    <text class="kpi-title" x="50" y="102">Adversarial probes</text>
-    <text class="kpi-label" x="30" y="126">v1.0 (/orch)</text>
-    <text class="kpi-val-acs" x="30" y="153">9 / 13</text>
-    <line class="divider" x1="120" y1="118" x2="120" y2="158"/>
-    <text class="kpi-label" x="132" y="126">Native Orch.</text>
-    <text class="kpi-val-nat" x="132" y="153">1 / 13</text>
-    <rect x="28" y="170" width="189" height="42" rx="6" fill="var(--audit-bg)" stroke="var(--audit-border)" stroke-width="1"/>
-    <text class="delta-main" x="122.5" y="189" text-anchor="middle">9x more catches</text>
-    <text class="delta-sub" x="122.5" y="205" style="fill:var(--green)">69.2% vs. 7.7% edge recall</text>
+  <!-- LEFT PANEL: Recall vs Total Tokens Scatter Plot (x: 400k..1200k -> 86..554, 0.585 px/k; y: 0..12 -> 470..146, 27 px/probe) -->
+  <rect x="24" y="106" width="552" height="414" rx="3" fill="var(--orch-card)" stroke="var(--orch-rule)" stroke-width="1"/>
+  <text class="orch-panel-head" x="42" y="132">Probes caught (of 13) vs. total in + out tokens</text>
 
-    <!-- Card 2: Total in + out tokens -->
-    <rect x="241" y="78" width="213" height="146" rx="10" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.25"/>
-    <g transform="translate(254, 89)" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="7.5" cy="4" rx="5.5" ry="2.2"/>
-      <path d="M2,4 V12 C2,13.2 4.5,14.2 7.5,14.2 C10.5,14.2 13,13.2 13,12 V4"/>
-      <path d="M2,8 C2,9.2 4.5,10.2 7.5,10.2 C10.5,10.2 13,9.2 13,8"/>
-    </g>
-    <text class="kpi-title" x="275" y="102">Total in + out tokens</text>
-    <text class="kpi-label" x="255" y="126">v1.0 (/orch)</text>
-    <text class="kpi-val-acs-sm" x="255" y="151">738.5k</text>
-    <line class="divider" x1="345" y1="118" x2="345" y2="158"/>
-    <text class="kpi-label" x="357" y="126">Native Orch.</text>
-    <text class="kpi-val-nat-sm" x="357" y="151">967.7k</text>
-    <rect x="253" y="170" width="189" height="42" rx="6" fill="var(--audit-bg)"/>
-    <text class="delta-main" x="347.5" y="189" text-anchor="middle">-23.7% tokens</text>
-    <text class="delta-sub" x="347.5" y="205">-229.2k vs. Native Orch.</text>
+  <!-- Horizontal gridlines: y_probe = 470 - p*27 -->
+  <path d="M86,470 H554 M86,416 H554 M86,362 H554 M86,308 H554 M86,254 H554 M86,200 H554 M86,146 H554" fill="none" stroke="var(--orch-grid)" stroke-width="1"/>
+  <!-- Vertical gridlines: 400k..1200k step 200k -> 86, 203, 320, 437, 554 -->
+  <path d="M203,146 V470 M320,146 V470 M437,146 V470 M554,146 V470" fill="none" stroke="var(--orch-grid)" stroke-width="1"/>
 
-    <!-- Card 3: Parent input tokens -->
-    <rect x="466" y="78" width="213" height="146" rx="10" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.25"/>
-    <g transform="translate(479, 89)" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12.5,5 A5.5,5.5 0 0,0 3,6.5"/>
-      <polyline points="12.5,2 12.5,5.5 9,5.5"/>
-      <path d="M2.5,11 A5.5,5.5 0 0,0 12,9.5"/>
-      <polyline points="2.5,14 2.5,10.5 6,10.5"/>
-    </g>
-    <text class="kpi-title" x="500" y="102">Parent input tokens</text>
-    <text class="kpi-label" x="478" y="126">v1.0 (/orch)</text>
-    <text class="kpi-val-acs-sm" x="478" y="151">233.1k</text>
-    <line class="divider" x1="572" y1="118" x2="572" y2="158"/>
-    <text class="kpi-label" x="582" y="126">Native Orch.</text>
-    <text class="kpi-val-nat-sm" x="582" y="151">809.1k</text>
-    <rect x="478" y="170" width="189" height="42" rx="6" fill="var(--audit-bg)"/>
-    <text class="delta-main" x="572.5" y="189" text-anchor="middle">-71.2% parent in</text>
-    <text class="delta-sub" x="572.5" y="205">0 planner/executor swaps</text>
-
-    <!-- Card 4: Turn 3 browser check -->
-    <rect x="691" y="78" width="213" height="146" rx="10" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.25"/>
-    <g transform="translate(704, 89)" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="7.5" cy="9" r="6"/>
-      <line x1="7.5" y1="9" x2="7.5" y2="5.8"/>
-      <line x1="7.5" y1="9" x2="10" y2="10.2"/>
-      <line x1="5.5" y1="1.5" x2="9.5" y2="1.5"/>
-    </g>
-    <text class="kpi-title" x="725" y="102">Turn 3 browser check</text>
-    <text class="kpi-label" x="705" y="126">v1.0 (/orch)</text>
-    <text class="kpi-val-acs" x="705" y="153">199 s</text>
-    <line class="divider" x1="795" y1="118" x2="795" y2="158"/>
-    <text class="kpi-label" x="807" y="126">Native Orch.</text>
-    <text class="kpi-val-nat" x="807" y="153">226 s</text>
-    <rect x="703" y="170" width="189" height="42" rx="6" fill="var(--audit-bg)"/>
-    <text class="delta-main" x="797.5" y="189" text-anchor="middle">-27 s faster</text>
-    <text class="delta-sub" x="797.5" y="205">1.63x faster vs. standalone</text>
+  <!-- Axes -->
+  <path d="M86,146 V470 H554" fill="none" stroke="var(--orch-axis)" stroke-width="1.25"/>
+  <g class="orch-axis-lbl" text-anchor="end">
+    <text x="76" y="150">12</text>
+    <text x="76" y="204">10</text>
+    <text x="76" y="258">8</text>
+    <text x="76" y="312">6</text>
+    <text x="76" y="366">4</text>
+    <text x="76" y="420">2</text>
+    <text x="76" y="474">0</text>
   </g>
-
-  <!-- ROW 2 LEFT: 4-ARM TOKEN AND PROBE COMPARISON CHART -->
-  <g id="chart-panel">
-    <rect x="16" y="238" width="478" height="322" rx="10" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.25"/>
-    <g transform="translate(30, 253)" fill="var(--purple)">
-      <rect x="1" y="7" width="3" height="7" rx="0.8" opacity="0.55"/>
-      <rect x="6" y="4" width="3" height="10" rx="0.8" opacity="0.75"/>
-      <rect x="11" y="1" width="3" height="13" rx="0.8"/>
-    </g>
-    <text class="panel-title" x="51" y="266">Total in + out tokens &amp; probe recall across 4-turn runs</text>
-
-    <text class="axis-title" transform="translate(31, 404) rotate(-90)">Input + output tokens (k)</text>
-
-    <!-- Gridlines (0..1200k, y=506..290, 0.18 px per 1k tokens) -->
-    <path d="M78,290 H474 M78,326 H474 M78,362 H474 M78,398 H474 M78,434 H474 M78,470 H474"
-          fill="none" stroke="var(--grid)" stroke-width="1"/>
-
-    <g class="axis-label" text-anchor="end">
-      <text x="70" y="293.5">1,200k</text>
-      <text x="70" y="329.5">1,000k</text>
-      <text x="70" y="365.5">800k</text>
-      <text x="70" y="401.5">600k</text>
-      <text x="70" y="437.5">400k</text>
-      <text x="70" y="473.5">200k</text>
-      <text x="70" y="509.5">0</text>
-    </g>
-
-    <g id="bars">
-      <!-- 4 bars (width=56, centers=132, 228, 324, 420; y_base=506, scale=0.18 px/k) -->
-      <!-- Bar 1: Standalone Neon (486.6k -> h=87.6, y=418.4) -->
-      <rect x="104" y="418.4" width="56" height="87.6" rx="4" fill="var(--bar-native)"/>
-      <text class="bar-val" x="132" y="400">486.6k</text>
-      <text class="bar-probe" x="132" y="413">3/13 probes</text>
-
-      <!-- Bar 2: Native Orchestrator (967.7k -> h=174.2, y=331.8) -->
-      <rect x="200" y="331.8" width="56" height="174.2" rx="4" fill="var(--bar-native)"/>
-      <text class="bar-val" x="228" y="313">967.7k</text>
-      <text class="bar-probe" x="228" y="326">1/13 probes</text>
-
-      <!-- Bar 3: Iter 1 /orchestrate (1,133.7k -> h=204.1, y=301.9) -->
-      <rect x="296" y="301.9" width="56" height="204.1" rx="4" fill="var(--bar-iter)"/>
-      <text class="bar-val" x="324" y="284">1,133.7k</text>
-      <text class="bar-probe" x="324" y="297">10/13 probes</text>
-
-      <!-- Bar 4: v1.0 /orchestrate (738.5k -> h=132.9, y=373.1) -->
-      <rect x="392" y="373.1" width="56" height="132.9" rx="4" fill="url(#orchBestBarGrad)"/>
-      <text class="bar-val" x="420" y="355" style="fill:var(--purple)">738.5k</text>
-      <text class="bar-probe" x="420" y="368" style="fill:var(--green)">9/13 probes</text>
-
-      <!-- Best balance callout -->
-      <rect x="377" y="302" width="86" height="22" rx="5" fill="var(--audit-bg)" stroke="var(--audit-border)" stroke-width="1.2"/>
-      <text class="best-pill" x="420" y="316.5">Best balance</text>
-      <path d="M420,324 V338" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round"/>
-      <polygon points="420,343 416.2,336 423.8,336" fill="var(--green)"/>
-    </g>
-
-    <path d="M78,290 V506 H474 M74,290 H78 M74,326 H78 M74,362 H78 M74,398 H78 M74,434 H78 M74,470 H78 M74,506 H78"
-          fill="none" stroke="var(--axis)" stroke-width="1.2"/>
-
-    <g text-anchor="middle">
-      <text class="axis-x" x="132" y="525">Standalone</text>
-      <text class="axis-x-sub" x="132" y="540">Neon XHigh</text>
-
-      <text class="axis-x" x="228" y="525">Native Orch.</text>
-      <text class="axis-x-sub" x="228" y="540">Neon + Helium</text>
-
-      <text class="axis-x" x="324" y="525">Iter 1</text>
-      <text class="axis-x-sub" x="324" y="540">/orchestrate</text>
-
-      <rect x="382" y="512" width="76" height="33" rx="6" fill="var(--green-badge-bg)"/>
-      <text class="best-pill" x="420" y="525.5">v1.0 (/orch)</text>
-      <text class="axis-x-sub" x="420" y="539.5" style="fill:var(--green)">scope-gated</text>
-    </g>
+  <g class="orch-axis-lbl" text-anchor="middle">
+    <text x="86" y="489">400k</text>
+    <text x="203" y="489">600k</text>
+    <text x="320" y="489">800k</text>
+    <text x="437" y="489">1,000k</text>
+    <text x="554" y="489">1,200k</text>
   </g>
+  <text class="orch-axis-title" x="320" y="509">Total input + output tokens (parent + child sessions)</text>
+  <text class="orch-axis-title" transform="translate(46, 308) rotate(-90)">Adversarial probes passed</text>
 
-  <!-- ROW 2 TOP-RIGHT: SELECTED V1.0 METRICS -->
-  <g id="metrics-panel">
-    <rect x="506" y="238" width="398" height="176" rx="10" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.25"/>
-    <g transform="translate(520, 252)" fill="none" stroke="var(--purple)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="7.5,1.5 14,5 7.5,8.5 1,5"/>
-      <polyline points="1,8.5 7.5,12 14,8.5"/>
-      <polyline points="1,12 7.5,15.5 14,12"/>
-    </g>
-    <text class="panel-title" x="541" y="266">Selected v1.0 metrics (4-turn run)</text>
+  <!-- Ideal region cue -->
+  <text class="orch-axis-lbl" x="96" y="164" style="fill:var(--orch-forest)">Higher recall, fewer tokens</text>
 
-    <line class="divider" x1="520" y1="342" x2="890" y2="342"/>
-    <line class="divider" x1="606" y1="282" x2="606" y2="334"/>
-    <line class="divider" x1="700" y1="282" x2="700" y2="334"/>
-    <line class="divider" x1="792" y1="282" x2="792" y2="334"/>
-    <line class="divider" x1="606" y1="352" x2="606" y2="402"/>
-    <line class="divider" x1="700" y1="352" x2="700" y2="402"/>
-    <line class="divider" x1="792" y1="352" x2="792" y2="402"/>
+  <!-- Dashed pair connectors (Baseline -> /orchestrate) -->
+  <!-- Pair Iter 2 (pre-freeze): Native (967.7k->418.1, 1->443) -> Iter 2 (738.5k->284.0, 9->227) -->
+  <line x1="418.1" y1="443" x2="284.0" y2="227" stroke="var(--orch-data-orch)" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.65"/>
+  <!-- Pair Iter 3: Native (628.9k->219.9, 2->416) -> v1.0 Iter 3 (551.0k->174.3, 7->281) -->
+  <line x1="219.9" y1="416" x2="174.3" y2="281" stroke="var(--orch-data-orch)" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.65"/>
+  <!-- Pair Iter 2.5*: Native (788.9k->313.5, 2->416) -> v1.0 2.5* (1030.8k->455.0, 9->227) -->
+  <line x1="313.5" y1="416" x2="455.0" y2="227" stroke="var(--orch-terra-mark)" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.75"/>
 
-    <text class="metric-lbl" x="522" y="296">Holdout + hygiene</text>
-    <text class="metric-val" x="522" y="325">70 / 70</text>
+  <!-- Baseline points (hollow circles) -->
+  <!-- Standalone Neon (486.6k -> 136.7, 3 -> 389) -->
+  <circle cx="136.7" cy="389" r="6" fill="var(--orch-card)" stroke="var(--orch-data-ctrl)" stroke-width="2.4"/>
+  <text class="orch-pt-sub" x="100" y="373">Neon (3/13)</text>
 
-    <text class="metric-lbl" x="614" y="296">Sessions</text>
-    <text class="metric-val" x="614" y="325">5 <tspan class="metric-unit">(1+4)</tspan></text>
+  <!-- Native Iter 3 (628.9k -> 219.9, 2 -> 416) -->
+  <circle cx="219.9" cy="416" r="6" fill="var(--orch-card)" stroke="var(--orch-data-ctrl)" stroke-width="2.4"/>
+  <text class="orch-pt-sub" x="200" y="440">Nat 3 (2/13)</text>
 
-    <text class="metric-lbl" x="708" y="296">Total steps</text>
-    <text class="metric-val" x="708" y="325">328</text>
+  <!-- Native Iter 2.5 (788.9k -> 313.5, 2 -> 416) -->
+  <circle cx="313.5" cy="416" r="6" fill="var(--orch-card)" stroke="var(--orch-data-ctrl)" stroke-width="2.4"/>
+  <text class="orch-pt-sub" x="305" y="440">Nat 2.5 (2/13)</text>
 
-    <text class="metric-lbl" x="800" y="296">Host probes</text>
-    <text class="metric-val" x="800" y="325">0</text>
+  <!-- Native Iter 2 (967.7k -> 418.1, 1 -> 443) -->
+  <circle cx="418.1" cy="443" r="6" fill="var(--orch-card)" stroke="var(--orch-data-ctrl)" stroke-width="2.4"/>
+  <text class="orch-pt-sub" x="430" y="448">Nat 2 (1/13)</text>
 
-    <text class="metric-lbl" x="522" y="366">Rubric reads</text>
-    <text class="metric-val" x="522" y="395">4 <tspan class="metric-unit">(-50%)</tspan></text>
+  <!-- /orchestrate points -->
+  <!-- Iter 1 (1,133.7k -> 515.2, 10 -> 200) -->
+  <rect x="509.2" y="194" width="12" height="12" rx="1.5" fill="var(--orch-data-orch)"/>
+  <text class="orch-pt-lbl" x="500" y="184" text-anchor="end">Iter 1 (10/13)</text>
 
-    <text class="metric-lbl" x="614" y="366">Research shell</text>
-    <text class="metric-val" x="614" y="395">8 <tspan class="metric-unit">(-76%)</tspan></text>
+  <!-- Iter 2 pre-freeze (738.5k -> 284.0, 9 -> 227) -->
+  <rect x="278.0" y="221" width="12" height="12" rx="1.5" fill="var(--orch-data-orch)"/>
+  <text class="orch-pt-lbl" x="284" y="209" text-anchor="middle" style="fill:var(--orch-forest)">Iter 2 (9/13)</text>
 
-    <text class="metric-lbl" x="708" y="366">Prod LOC</text>
-    <text class="metric-val" x="708" y="395">+547</text>
+  <!-- v1.0 Iter 3 (551.0k -> 174.3, 7 -> 281) -->
+  <rect x="168.3" y="275" width="12" height="12" rx="1.5" fill="var(--orch-data-orch)"/>
+  <text class="orch-pt-lbl" x="158" y="272" text-anchor="end" style="fill:var(--orch-forest)">v1.0</text>
+  <text class="orch-pt-lbl" x="158" y="288" text-anchor="end" style="fill:var(--orch-forest)">Iter 3</text>
+  <text class="orch-pt-sub" x="158" y="304" text-anchor="end">(7/13)</text>
 
-    <text class="metric-lbl" x="800" y="366">Test LOC</text>
-    <text class="metric-val" x="800" y="395">+607</text>
-  </g>
+  <!-- v1.0 Iter 2.5* (1,030.8k -> 455.0, 9 -> 227) -->
+  <polygon points="455,219 463,227 455,235 447,227" fill="var(--orch-terra-mark)"/>
+  <text class="orch-pt-lbl" x="455" y="208" text-anchor="middle" style="fill:var(--orch-terra)">v1.0 2.5* (9/13)</text>
 
-  <!-- ROW 2 BOTTOM-RIGHT: KEY TAKEAWAYS -->
-  <g id="takeaways-panel">
-    <rect x="506" y="426" width="398" height="134" rx="10" fill="var(--band-purple)" stroke="var(--band-purple-border)" stroke-width="1.25"/>
-    <g transform="translate(520, 440)" fill="none" stroke="var(--purple)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="7.5" cy="7.5" r="6.2"/>
-      <circle cx="7.5" cy="7.5" r="3.2"/>
-      <circle cx="7.5" cy="7.5" r="1" fill="var(--purple)"/>
-    </g>
-    <text class="panel-title" x="541" y="454" style="fill:var(--purple)">Key takeaways</text>
+  <!-- RIGHT PANEL: Hairline-Ruled Summary Ledger (x=598..936, w=338) -->
+  <rect x="598" y="106" width="338" height="414" rx="3" fill="var(--orch-card)" stroke="var(--orch-rule)" stroke-width="1"/>
+  <text class="orch-panel-head" x="616" y="132">4-run summary ledger</text>
 
-    <circle cx="526" cy="477" r="3" fill="var(--purple)"/>
-    <text class="takeaway" x="538" y="481">Cold security review caught symlink and proxy bypasses.</text>
+  <!-- Two headline averages side by side (ruled, not card boxes) -->
+  <line x1="616" y1="146" x2="918" y2="146" stroke="var(--orch-fg)" stroke-width="1.25"/>
+  <text class="orch-tbl-head" x="616" y="166">/orchestrate avg</text>
+  <text class="orch-big" x="616" y="191" style="fill:var(--orch-forest)">8.75 / 13</text>
+  <line x1="767" y1="154" x2="767" y2="198" stroke="var(--orch-rule)" stroke-width="1"/>
+  <text class="orch-tbl-head" x="782" y="166">Baseline avg</text>
+  <text class="orch-big" x="782" y="191">2.0 / 13</text>
+  <line x1="616" y1="206" x2="918" y2="206" stroke="var(--orch-rule)" stroke-width="1"/>
 
-    <circle cx="526" cy="504" r="3" fill="var(--purple)"/>
-    <text class="takeaway" x="538" y="508">Single-author Turn 2 gate cut 34.9% of Iter 1 tokens.</text>
+  <!-- Per-pair deltas table -->
+  <text class="orch-tbl-head" x="616" y="228">Pair vs. Native Orch.</text>
+  <text class="orch-tbl-head" x="836" y="228" text-anchor="end">Total</text>
+  <text class="orch-tbl-head" x="918" y="228" text-anchor="end">Parent in</text>
+  <line x1="616" y1="236" x2="918" y2="236" stroke="var(--orch-rule)" stroke-width="1"/>
 
-    <circle cx="526" cy="531" r="3" fill="var(--purple)"/>
-    <text class="takeaway" x="538" y="535">Caught 3x standalone Neon probes (9/13) at 1.52x cost.</text>
-  </g>
+  <text class="orch-tbl-lbl" x="616" y="259">Iter 2 (pre-freeze)</text>
+  <text class="orch-tbl-val" x="836" y="259" style="fill:var(--orch-forest)">-23.7%</text>
+  <text class="orch-tbl-val" x="918" y="259" style="fill:var(--orch-forest)">-71.2%</text>
+  <line x1="616" y1="271" x2="918" y2="271" stroke="var(--orch-grid)" stroke-width="1"/>
 
-  <!-- FOOTER -->
-  <text class="foot-note" x="16" y="582">Matched 4-turn webhook relay monorepo benchmark (same base commit and prompts). Token totals sum parent and child sessions.</text>
+  <text class="orch-tbl-lbl" x="616" y="294">Iter 2.5* (3 T4 rev.)</text>
+  <text class="orch-tbl-val" x="836" y="294" style="fill:var(--orch-terra)">+30.7%*</text>
+  <text class="orch-tbl-val" x="918" y="294" style="fill:var(--orch-forest)">-18.5%</text>
+  <line x1="616" y1="306" x2="918" y2="306" stroke="var(--orch-grid)" stroke-width="1"/>
+
+  <text class="orch-tbl-lbl" x="616" y="329">Iter 3 (1 T4 rev.)</text>
+  <text class="orch-tbl-val" x="836" y="329" style="fill:var(--orch-forest)">-12.4%</text>
+  <text class="orch-tbl-val" x="918" y="329" style="fill:var(--orch-forest)">-60.1%</text>
+  <line x1="616" y1="343" x2="918" y2="343" stroke="var(--orch-rule)" stroke-width="1"/>
+
+  <!-- 3 plain findings (no colored dots) -->
+  <text class="orch-note" x="616" y="368">1. Single-author Turn 2 kept seams intact</text>
+  <text class="orch-axis-lbl" x="630" y="385">and cut 395.2k total tokens vs. Iter 1.</text>
+
+  <text class="orch-note" x="616" y="409">2. Iter 3 used 4 sessions (551.0k total,</text>
+  <text class="orch-axis-lbl" x="630" y="426">3.5x Native probes, 192.2k parent in).</text>
+
+  <!-- Terracotta caveat callout -->
+  <rect x="616" y="440" width="302" height="68" rx="2" fill="var(--orch-terra-tint)"/>
+  <rect x="616" y="440" width="4" height="68" fill="var(--orch-terra-mark)"/>
+  <text class="orch-note" x="630" y="461" style="fill:var(--orch-terra)">*Iter 2.5 caveat</text>
+  <text class="orch-axis-lbl" x="630" y="479">Turn 3 hit a Hub-window error; 3 T4</text>
+  <text class="orch-axis-lbl" x="630" y="497">reviewers used 315.8k combined tokens.</text>
+
+  <!-- Footer -->
+  <text class="orch-foot" x="24" y="543">4-turn webhook relay benchmark (same base commit &amp; prompts). Iter 2 raw scorecard predates 2 probe fixes (see benchmarks.md).</text>
 </svg>
