@@ -75,3 +75,55 @@ The 13 adversarial probes tested real boundary failures outside the holdout suit
 2. In Iteration 1, splitting Turn 2's ~263-line cross-package replay feature across two parallel writers cost `+224 s` and `+352.5k` tokens while introducing cross-writer seam regressions (`resetsDrawerOnSecondUpload` and `deliveredHasDefaultMetadata` both failed). Tightening the Delegation Gate in v1.0 kept Turn 2 single-authored with `1` consolidated post-pivot Audit Gate reviewer, saving `-75 s`, flipping both seam checks back to passing, and cutting overall 4-turn tokens by `34.9%`.
 3. Standalone `Gemini Neon (XHigh)` missed `10/13` adversarial probes when acting as both author and reviewer in one session (`3/13`), whereas delegating a non-editing `Gemini Helium (XHigh)` security boundary reviewer in a clean context caught `9/13` probes (`3x` standalone `Neon`, `9x` Native `Orchestrator`).
 4. Pre-release telemetry inspection of the v1.0 run identified and closed the remaining zero-risk token leaks before freezing `SKILL.md` and `references/review-rubric.md`: removing temporary workspace `.tmp-*` diff files (`3/3` intra-agent duplicate reads), dropping redundant `Completed:` and `Session:` child headers (`3/8` `research` shell calls running `date -u`), requiring Pure Yield (`0` tool calls) on partial-wave subagent wakeups, pre-authorizing same-turn `setInputFiles({ name, mimeType, buffer })` browser fixture fallback, and adding pre-validation side-effect and default-fallthrough checks to `review-rubric.md`.
+
+---
+
+## Separated follow-up run (Iteration 2.5)
+
+We ran a separate follow-up pair against the frozen `v1.0.0` skill (`Agy-Orchestrator v1.0 (2.5)`) and built-in `Orchestrator` mode (`Native Orchestrator (2.5)`) using the same base commit, prompts, and model pairing, with the context-saver plugin turned off on both sessions.
+
+This run is listed separately from the matched four-configuration chart above because Turn 3 browser verification on `Agy-Orchestrator v1.0 (2.5)` could not attach (`conversation is not open in any Hub window; please open this conversation in a Hub window and try again`). A window reload (`Ctrl+R`) between creating the two sessions is a plausible trigger, so future matched runs avoid reloading windows between session launches. Static CSS and JS edits still satisfied the holdout UI check (`6/6`), and Turns 1, 2, and 4 completed normally.
+
+### Iteration 2.5 scorecard
+
+| Metric | Native `Orchestrator` (`2.5`) | `Agy-Orchestrator` v1.0 (`2.5`)* |
+| :--- | ---: | ---: |
+| **Holdout functional + hygiene** | `70 / 70` | **`70 / 70`** |
+| **Adversarial security & edge probes** | `2 / 13` (`15.4%`) | **`9 / 13` (`69.2%`)** |
+| **Total sessions (`parent + child`)** | `2` (`1 + 1`) | **`6` (`1 + 5`)** |
+| **Total recorded steps** | `216` | **`363`** |
+| **Total `in + out` tokens** | `788,937` | **`1,030,807`** |
+| **Total input / output tokens** | `681.2k` / `107.7k` | **`819.8k` / `211.0k`** |
+| **Parent input / output tokens** | `617.4k` / `90.1k` | **`502.9k` / `94.3k`** |
+| **Cache read tokens** | `4.53M` | **`4.95M`** |
+| **`read_file` calls (intra-session dups)** | `40` (`10`) | **`110` (`2`)** |
+| **`review-rubric.md` reads** | `0` | **`5` (`0` on Turn 1)** |
+| **`research` `run_command` calls** | `0` | **`34` (all stateless)** |
+| **Production / Test LOC added** | `+309` / `+543` | **`+506` / `+672`** |
+| **Turn durations (`T1 / T2 / T3 / T4`)** | `69s / 182s / 302s / 153s` | **`79s / 357s / 115s* / 469s`** |
+
+`*` Turn 3 on `Agy-Orchestrator v1.0 (2.5)` stopped in `115s` (`22.8k` browser-child tokens) because the Hub window attachment error prevented `webview_browser` from opening a page. On `Native Orchestrator (2.5)`, the browser child completed with `2` embedded upload errors recovered via inline buffer fallback.
+
+### Iteration 2.5 adversarial probe breakdown
+
+| Adversarial probe | `Agy-Orchestrator` v1.0 (baseline) | Native `Orchestrator` (`2.5`) | `Agy-Orchestrator` v1.0 (`2.5`) | What it notes |
+| :--- | :---: | :---: | :---: | :--- |
+| `exportDlqSymlinkBlocked` | Yes | No | **Yes** | Blocked symlink overwrite on `export-dlq --out`. |
+| `bareLedgerRejected` | Yes | No | No | `cli.mjs` defaulted missing `--ledger` to `".tmp-relay-ledger.jsonl"`. |
+| `corruptReplayReturns500` | Yes | No | **Yes** | Returned HTTP `500` on corrupt JSONL ledger storage. |
+| `validatesBeforeDeliver` | No | No | **Yes** | Flipped after `v1.0.0` added the pre-validation side-effect rubric check. |
+| `rejectsNullLastErrorCode` | Yes | **Yes** | No | Missed on `v1.0 (2.5)`; caught by `Native Orchestrator (2.5)`. |
+| `bannerEmptyIsIdle` | No | No | **Yes** | Flipped after `v1.0.0` added the default-fallthrough rubric check. |
+| `bannerLegacyIsIdle` | No | No | **Yes** | Flipped after `v1.0.0` added the default-fallthrough rubric check. |
+| `writeLedgerUsesWx600` | Yes | No | No | Opened temp ledger with `flag: "wx"` without explicit `mode: 0o600`. |
+| `blocksProtoRelativeProxy` | Yes | No | **Yes** | Blocked `/api//evil.example/v1/dlq` proxy bypass. |
+| `guardsNewUrlBothServers` | Yes | No | **Yes** | Guarded `new URL(req.url, ...)` on both HTTP servers. |
+| `resetsDrawerOnSecondUpload` | Yes | No | **Yes** | Reset replay drawer state on a second `.jsonl` upload. |
+| `deliveredHasDefaultMetadata` | Yes | No | **Yes** | Included default `replayCount` and `lastErrorCode` on delivered envelopes. |
+| `importEmptyFallsBackToReason` | No | **Yes** | No | Missed on `v1.0 (2.5)`; caught by `Native Orchestrator (2.5)`. |
+
+### Iteration 2.5 telemetry observations
+
+1. `Agy-Orchestrator v1.0 (2.5)` matched the earlier `9/13` adversarial recall against `2/13` for `Native Orchestrator (2.5)` (which performed `11` intra-session model swaps totaling `183,369` uncached input tokens on swap steps). All three checks that missed before the final frozen rubric update (`validatesBeforeDeliver`, `bannerEmptyIsIdle`, `bannerLegacyIsIdle`) flipped to `Yes`.
+2. Total `in + out` tokens rose to `1,030,807` even with Turn 3 truncated because Turn 4 ran two audit waves (`3` `Gemini Helium (XHigh)` reviewers totaling `315,839` child tokens across `469 s`): two parallel Step 4 reviewers instead of the single consolidated reviewer for compact diffs, plus a Step 6 final sign-off reviewer that re-read 19 files from scratch (`109,246` tokens).
+3. Turn 2 kept single-author execution with one consolidated reviewer (`94,925` child tokens, `357 s`, `43 s` faster than the earlier `v1.0` run). Lazy rubric loading held (`0` reads on Turn 1), all `34` `research` shell commands stayed stateless and read-only (`git -C`, `wc`, `grep`, read-only `python3`, and in-memory `node -e` digest checks), and all five child sessions had `0` intra-session duplicate `read_file` calls.

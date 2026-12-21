@@ -66,6 +66,17 @@ All four configurations passed the standard 70-point functional and repository h
 - Tightening the coupled-package Delegation Gate kept Turn 2 single-authored (`1` consolidated audit reviewer instead of `2` parallel writers + `2` auditors), fixing cross-writer UI state-reset and default envelope metadata bugs while cutting total `in + out` tokens by **34.9%** (`738,511` vs. `1,133,662`) and extra test churn by **32.8%** (`+607` vs. `+903` test lines).
 - Compared with standalone `Gemini Neon (XHigh)` running without `/orchestrate`, `Agy-Orchestrator` v1.0 spent `1.52x` total `in + out` tokens (`738.5k` vs. `486.6k`) in exchange for **3x higher adversarial probe recall** (`9/13` vs. `3/13`) and **1.63x faster Turn 3 browser verification** (`199 s` vs. `325 s`, with zero host-path probes outside the workspace).
 
+### Separated follow-up run (Iteration 2.5)
+
+We also ran a separate check on the frozen `v1.0.0` skill with the context-saver plugin disabled on both sessions. Because Turn 3 on `Agy-Orchestrator v1.0 (2.5)` hit a Hub-window attachment error (`conversation is not open in any Hub window`), it is reported separately rather than merged into the matched chart above:
+
+| Configuration | Functional & hygiene | Adversarial probes | Total `in + out` tokens | Parent input tokens | Sessions (`parent + child`) | Turn 3 browser time |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Native `Orchestrator` (`2.5`)** | `70 / 70` | `2 / 13` (`15.4%`) | `788,937` | `617,416` | `2` (`1 + 1`) | `302 s` |
+| **`Agy-Orchestrator` v1.0 (`2.5`)\*** | **`70 / 70`** | **`9 / 13` (`69.2%`)** | `1,030,807` | **`502,944`** | `6` (`1 + 5`) | `115 s*` |
+
+`Agy-Orchestrator v1.0 (2.5)` kept the `9 / 13` recall advantage and flipped all three checks targeted by the frozen `v1.0.0` rubric update (`validatesBeforeDeliver`, `bannerEmptyIsIdle`, `bannerLegacyIsIdle`), while Turn 4 spawned two extra `Gemini Helium (XHigh)` reviewers (`3` total across Step 4 and Step 6, `315.8k` child tokens), driving the higher total token count. `*` Turn 3 browser verification stopped early on the Hub-window error above; static UI edits still passed the holdout check.
+
 Results come from a single matched four-turn benchmark repository (`Neon XHigh` planner with `Helium XHigh` subagents and `flash` browser verification) and vary by codebase size, task shape, and model selection. Read the full methodology and probe breakdown in [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/).
 
 ## How `/orchestrate` works
