@@ -77,6 +77,17 @@ We also ran a separate check on the frozen `v1.0.0` skill with the context-saver
 
 `Agy-Orchestrator v1.0 (2.5)` kept the `9 / 13` recall advantage and flipped all three checks targeted by the frozen `v1.0.0` rubric update (`validatesBeforeDeliver`, `bannerEmptyIsIdle`, `bannerLegacyIsIdle`), while Turn 4 spawned two extra `Gemini Helium (XHigh)` reviewers (`3` total across Step 4 and Step 6, `315.8k` child tokens), driving the higher total token count. `*` Turn 3 browser verification stopped early on the Hub-window error above; static UI edits still passed the holdout check.
 
+### Replication run (Iteration 3)
+
+A clean matched replication on fresh zero-preflight sessions (zero `Ctrl+R` reloads, zero Hub-window errors, Playwright browser mode on both sessions) confirmed the lower token footprint of compact-scope consolidation (`4` sessions total):
+
+| Configuration | Functional & hygiene | Adversarial probes | Total `in + out` tokens | Parent input tokens | Sessions (`parent + child`) | Turn 3 browser time |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Native `Orchestrator` (`Iter 3`)** | `70 / 70` | `2 / 13` (`15.4%`) | `628,891` | `481,538` | `2` (`1 + 1`) | `148 s` |
+| **`Agy-Orchestrator` v1.0 (`Iter 3`)** | **`70 / 70`** | **`7 / 13` (`53.8%`)** | **`550,981`** | **`192,226`** | **`4` (`1 + 3`)** | `174 s` |
+
+Across all four runs, native/standalone baselines averaged `2.0 / 13` probes while `/orchestrate` averaged `8.75 / 13`. In Iteration 3, `Agy-Orchestrator` used `12.4%` fewer total tokens and `60.1%` fewer parent input tokens than `Native Orchestrator` while catching `3.5x` as many probes (`7/13` vs. `2/13`).
+
 Results come from a single matched four-turn benchmark repository (`Neon XHigh` planner with `Helium XHigh` subagents and `flash` browser verification) and vary by codebase size, task shape, and model selection. Read the full methodology and probe breakdown in [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/).
 
 ## How `/orchestrate` works

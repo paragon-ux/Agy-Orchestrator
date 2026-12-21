@@ -127,3 +127,51 @@ This run is listed separately from the matched four-configuration chart above be
 1. `Agy-Orchestrator v1.0 (2.5)` matched the earlier `9/13` adversarial recall against `2/13` for `Native Orchestrator (2.5)` (which performed `11` intra-session model swaps totaling `183,369` uncached input tokens on swap steps). All three checks that missed before the final frozen rubric update (`validatesBeforeDeliver`, `bannerEmptyIsIdle`, `bannerLegacyIsIdle`) flipped to `Yes`.
 2. Total `in + out` tokens rose to `1,030,807` even with Turn 3 truncated because Turn 4 ran two audit waves (`3` `Gemini Helium (XHigh)` reviewers totaling `315,839` child tokens across `469 s`): two parallel Step 4 reviewers instead of the single consolidated reviewer for compact diffs, plus a Step 6 final sign-off reviewer that re-read 19 files from scratch (`109,246` tokens).
 3. Turn 2 kept single-author execution with one consolidated reviewer (`94,925` child tokens, `357 s`, `43 s` faster than the earlier `v1.0` run). Lazy rubric loading held (`0` reads on Turn 1), all `34` `research` shell commands stayed stateless and read-only (`git -C`, `wc`, `grep`, read-only `python3`, and in-memory `node -e` digest checks), and all five child sessions had `0` intra-session duplicate `read_file` calls.
+
+---
+
+## Replication run (Iteration 3)
+
+We ran a clean matched replication on fresh zero-preflight sessions against the frozen `v1.0.0` skill (`Agy-Orchestrator v1.0 (Iter 3)`) and built-in `Orchestrator` mode (`Native Orchestrator (Iter 3)`) with zero `Ctrl+R` reloads and zero Hub-window errors. Both sessions completed Turn 3 live browser checks in Playwright script mode (recovering from the split WSL/Windows `uploads/` path via inline buffer fallback: `1` embedded browser error on `Native Orchestrator (Iter 3)`, `2` on `Agy-Orchestrator v1.0 (Iter 3)`).
+
+### Iteration 3 scorecard
+
+| Metric | Native `Orchestrator` (`Iter 3`) | `Agy-Orchestrator` v1.0 (`Iter 3`) |
+| :--- | ---: | ---: |
+| **Holdout functional + hygiene** | `70 / 70` | **`70 / 70`** |
+| **Adversarial security & edge probes** | `2 / 13` (`15.4%`) | **`7 / 13` (`53.8%`)** |
+| **Total sessions (`parent + child`)** | `2` (`1 + 1`) | **`4` (`1 + 3`)** |
+| **Total recorded steps** | `222` | **`292`** |
+| **Total `in + out` tokens** | `628,891` | **`550,981`** |
+| **Total input / output tokens** | `539.5k` / `89.4k` | **`391.2k` / `159.8k`** |
+| **Parent input / output tokens** | `481.5k` / `74.9k` | **`192.2k` / `92.7k`** |
+| **Cache read tokens** | `3.46M` | **`4.53M`** |
+| **`read_file` calls (intra-session dups)** | `39` (`9`) | **`78` (`1`)** |
+| **`review-rubric.md` reads** | `0` | **`3` (`0` on Turn 1)** |
+| **`research` `run_command` calls** | `0` | **`4` (all read-only `git -C`)** |
+| **Production / Test LOC added** | `+325` / `+451` | **`+440` / `+657`** |
+| **Turn durations (`T1 / T2 / T3 / T4`)** | `81s / 101s / 148s / 120s` | **`107s / 377s / 174s / 317s`** |
+
+### Iteration 3 adversarial probe breakdown
+
+| Adversarial probe | Native `Orchestrator` (`Iter 3`) | `Agy-Orchestrator` v1.0 (`Iter 3`) | What happened |
+| :--- | :---: | :---: | :--- |
+| `exportDlqSymlinkBlocked` | No | **Yes** | Shared `writeFileNoFollow` blocked symlink targets on `export-dlq --out`. |
+| `bareLedgerRejected` | No | No | `cli.mjs` defaulted missing `--ledger` to `".tmp-relay-ledger.jsonl"`. |
+| `corruptReplayReturns500` | No | **Yes** | Returned HTTP `500` on corrupt JSONL ledger storage. |
+| `validatesBeforeDeliver` | No | **Yes** | Validated envelopes before invoking `deliverFn`. |
+| `rejectsNullLastErrorCode` | **Yes** | **Yes** | Both rejected `lastErrorCode: null` in `validateEnvelope`. |
+| `bannerEmptyIsIdle` | No | **Yes** | Returned `IDLE` on empty banner input. |
+| `bannerLegacyIsIdle` | No | **Yes** | Returned `IDLE` on unknown legacy `dry_run` input. |
+| `writeLedgerUsesWx600` | No | No | Atomic ledger temp write used `fs.writeFileSync` instead of `O_EXCL` with `0o600`. |
+| `blocksProtoRelativeProxy` | No | No | Checked `url.pathname.startsWith("/api/")` without blocking `/api//`. |
+| `guardsNewUrlBothServers` | No | No | Left `new URL(req.url, ...)` unguarded on both HTTP servers. |
+| `resetsDrawerOnSecondUpload` | No | No | Left drawer banner state unreset on a second `.jsonl` upload. |
+| `deliveredHasDefaultMetadata` | No | **Yes** | Populated default `replayCount` and `lastErrorCode` on delivered envelopes. |
+| `importEmptyFallsBackToReason` | **Yes** | No | Checked `typeof === "string"` instead of `.length > 0` on `POST /v1/import-dlq`. |
+
+### Iteration 3 telemetry observations
+
+1. Following compact-scope consolidation (`4` sessions total: `0` Turn 1 subagents, `1` Turn 2 reviewer, `1` Turn 3 `flash` browser child, `1` consolidated Turn 4 reviewer, no redundant Step 6 re-read), `Agy-Orchestrator v1.0 (Iter 3)` used **`12.4%` fewer total `in + out` tokens** (`550,981` vs. `628,891`) and **`60.1%` fewer parent input tokens** (`192,226` vs. `481,538`) than `Native Orchestrator (Iter 3)`, which performed `3` intra-session model swaps totaling `282,557` uncached swap input tokens.
+2. Across all four runs, native/standalone baselines averaged **`2.0 / 13`** adversarial probes (`3`, `1`, `2`, `2`), while `/orchestrate` averaged **`8.75 / 13`** (`10`, `9`, `9`, `7`). Even on its lowest-recall run (`7/13`), `Agy-Orchestrator v1.0 (Iter 3)` caught `3.5x` as many probes as `Native Orchestrator (Iter 3)` (`2/13`) at lower total token cost.
+3. All six misses on `Agy-Orchestrator v1.0 (Iter 3)` are confirmed code gaps rather than grading artifacts, reflecting the variance between `1` consolidated Turn 4 reviewer (`551k`, `7/13`) and `2` parallel specialist reviewers (`739k` to `1,031k`, `9/13`). Active wall-clock turn time remained longer (`975 s` vs. `450 s`) because `Agy-Orchestrator` ran cold-context reviews and remediation on Turns 2 and 4.
