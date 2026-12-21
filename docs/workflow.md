@@ -50,7 +50,7 @@ On `HAND-BACK`, the coordinator inspects working-tree diffs and child transcript
 
 The unit owner runs formatting, lint, focused tests, and the unit's full test suite until green, confirming failing-before-fix to passing-after-fix output and zero leftover debug instrumentation on bug fixes. Verified `branch` or `share` writer diffs are integrated into the primary workspace before Step 4.
 
-### 4. Audit Gate (`1 to N` read-only `TypeName: "research"` reviewers)
+### 4. Audit Gate (read-only `TypeName: "research"` reviewers, scaled to scope)
 
 Reviewer count scales to the inspected scope across both implementation gates and standalone audits:
 
@@ -69,7 +69,7 @@ Once the full gate wave lands (calling `enter_plan_mode` first if running under 
 2. Defers cosmetic low-impact hygiene churn outside touched lines when the task asks for minimal or surgical diffs, resolves specification vs. hardening conflicts, and checks cross-fix interactions on shared data paths.
 3. Applies accepted fixes with targeted regression assertions for behavioral changes, compares Step 5's non-test remediation diff delta against accepted findings' `Est. LOC` sum to catch runaway edits, re-runs verification, and commits or checkpoints when requested without writing internal review verdicts into tracked repository docs.
 
-### 6. Final holistic sign-off (`1 to N` `TypeName: "research"` reviewers)
+### 6. Final holistic sign-off (read-only `TypeName: "research"` reviewers, scaled to scope)
 
 On multi-unit tasks, a final scope-sized read-only check verifies deliverables, manifests, checklist completeness, and write boundaries before completion.
 
@@ -84,3 +84,14 @@ On multi-unit tasks, a final scope-sized read-only check verifies deliverables, 
   - **Low-impact note**: Minor copy, attribute, or hygiene consistency.
 - **Authority tags**: Every finding carries a tag distinguishing binding specification or brief requirements, non-conflicting security defects, extra-spec hardening proposals (requiring frontier sign-off before changing), and code/docs hygiene.
 - **Remediation bounds**: Every finding includes `Est. LOC: +<add>/-<del>`, and `Planned fix total` equals the exact sum across findings so Step 5 can verify remediation diff size mechanically. Host `[Message]` timestamps and sender IDs are not duplicated inside child templates, saving shell `date` round-trips.
+
+## Representative workflows (not exhaustive)
+
+These four shapes illustrate how the six-step loop adapts to different multi-step tasks without restricting `/orchestrate` to a fixed catalog:
+
+| Task shape | Steps emphasized | Typical subagent mix |
+| :--- | :--- | :--- |
+| Understand a large codebase or multi-doc spec | Step 1 (Map) | Parallel read-only `research` scanners (`flash_lite` / `flash`) across independent areas before any edits start. |
+| Build a feature, refactor, or port | Steps 2 to 5 (Implement, Verify, Audit Gate, Triage) | Primary session owns coupled code end to end; `self` writers run in `branch` or `share` worktrees only for independent packages/repos with visible baselines. |
+| Verify live UI behavior against pages or mockups | Steps 2 to 3 plus UI check | `TypeName: "browser"` (`flash` default) stages sandbox files with split-host in-memory upload fallback for small non-secret fixtures. |
+| Reproduce bugs or run a release-readiness audit | Steps 2 to 6 (Repro/Verify, Audit Gate, Triage, optional Sign-off) | Captures failing-before-fix output on bug fixes; runs scope-sized read-only `research` reviewers (`1` on compact scopes, specialists on larger scopes) before minimal fixes. |

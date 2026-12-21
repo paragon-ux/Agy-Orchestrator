@@ -30,6 +30,18 @@ A pull request touching `skills/orchestrate/` or `scripts/install-register.mjs` 
 - Stack-neutral, VCS-safe guidance that works standalone and alongside optional companion plugins without hardcoding repository coupling.
 - Fresh-profile installation, idempotent re-runs, read-only `--check`, malformed `config.json` fail-closed inspection, unmanaged CLI shim preservation, and clean uninstallation covered by isolated regression tests.
 
+## Authoritative sources
+
+Update the owning file below when a claim or invariant changes, and keep summaries in `README.md` and `docs/index.md` aligned with it (do not add a competing root `ARCHITECTURE.md`):
+
+| Claim or topic | Authoritative file |
+| :--- | :--- |
+| Runtime skill instructions, delegation prompt rules, and review rubric | [skills/orchestrate/SKILL.md](skills/orchestrate/SKILL.md) (plus `skills/orchestrate/references/review-rubric.md`) |
+| Architecture, Delegation Gate checks, cache-swap handling, and containment bounds | [docs/architecture.md](docs/architecture.md) |
+| Six-step loop, model selection matrix, representative workflows, and rubric overview | [docs/workflow.md](docs/workflow.md) |
+| Benchmark methodology, full telemetry tables, probe matrix, caveats, and example audit fixes | [docs/benchmarks.md](docs/benchmarks.md) |
+| Durable design decisions and invariants (`ADR-001` through `ADR-005`) | [DECISIONS.md](DECISIONS.md) |
+
 ## Pull requests
 
 - Explain the user-visible behavior change and compatibility impact in plain English.

@@ -23,6 +23,7 @@ function walkFiles(absDir, relPrefix = "", { skipDirs = new Set() } = {}) {
 const ROOT_PUBLIC_FILES = [
   "README.md",
   "CHANGELOG.md",
+  "DECISIONS.md",
   "SECURITY.md",
   "CONTRIBUTING.md",
   "CODE_OF_CONDUCT.md",
