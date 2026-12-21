@@ -47,7 +47,7 @@ function runCli(profileDir, args, extraEnv = {}) {
 
     const shimExec =
       os.platform() === "win32"
-        ? spawnSync("cmd.exe", ["/d", "/s", "/c", `"${path.join(binDir, "agy-orchestrator.cmd")}" --version`], {
+        ? spawnSync("cmd.exe", ["/d", "/c", path.join(binDir, "agy-orchestrator.cmd"), "--version"], {
             encoding: "utf8",
             env: { ...process.env, AGY_TEST_PROFILE_DIR: profile }
           })
@@ -106,15 +106,25 @@ function runCli(profileDir, args, extraEnv = {}) {
     assert.match(badRes.stderr, /Configuration error/);
     assert.equal(fs.readFileSync(configJson, "utf8"), malformedBody, "Malformed config.json must stay untouched");
 
-    // Symlinked config.json fails closed
+    // Symlinked config.json fails closed (gracefully skipped on unprivileged Windows hosts)
     fs.unlinkSync(configJson);
     const targetCfg = path.join(profile, "outside-config.json");
     fs.writeFileSync(targetCfg, "{}", "utf8");
-    fs.symlinkSync(targetCfg, configJson);
-    const symRes = runCli(profile, ["setup"]);
-    assert.notEqual(symRes.status, 0);
-    assert.match(symRes.stderr, /regular non-symlink file/);
-    fs.unlinkSync(configJson);
+    let configSymCreated = false;
+    try {
+      fs.symlinkSync(targetCfg, configJson, "file");
+      configSymCreated = true;
+    } catch (error) {
+      if (os.platform() !== "win32" || !["EPERM", "EACCES"].includes(error.code)) {
+        throw error;
+      }
+    }
+    if (configSymCreated) {
+      const symRes = runCli(profile, ["setup"]);
+      assert.notEqual(symRes.status, 0);
+      assert.match(symRes.stderr, /regular non-symlink file/);
+      fs.unlinkSync(configJson);
+    }
 
     // UTF-8 BOM valid disabled config + unmanaged extensionless shim preserved on all platforms
     const disabledBody = `\uFEFF${JSON.stringify({ plugins: { "agy-orchestrator": { enabled: false } } }, null, 2)}`;

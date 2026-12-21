@@ -3,7 +3,7 @@
   "name": "agy-orchestrator",
   "displayName": "Agy-Orchestrator",
   "version": "1.0.0",
-  "description": "Installs the /orchestrate skill for Google Antigravity to coordinate multi-step tasks: keep connected edits together, delegate independent work to right-sized helpers, and check finished changes.",
+  "description": "Proportional subagent orchestration (/orchestrate) for Google Antigravity: keeps coupled edits together, assigns right-sized subagents without mid-chat cache swaps, and runs read-only review gates.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "paragon-ux",
@@ -14,10 +14,16 @@
   "license": "MIT",
   "keywords": [
     "antigravity",
+    "google-antigravity",
+    "agy-plugin",
     "orchestrator",
     "subagents",
+    "multi-agent",
     "gemini",
     "code-review",
+    "agent-orchestration",
+    "llm-orchestration",
+    "coding-agents",
     "agentic-coding"
   ],
   "suggestedPrompts": [
