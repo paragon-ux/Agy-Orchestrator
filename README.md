@@ -105,6 +105,13 @@ Full documentation lives at [paragon-ux.github.io/Agy-Orchestrator](https://para
 | Look up CLI subcommands, flags, exit codes, and `plugin.json` fields | [CLI & Plugin Reference](https://paragon-ux.github.io/Agy-Orchestrator/tools/) |
 | Run packaging checks, preflight, test suites, and tag releases | [Publishing & Verification](https://paragon-ux.github.io/Agy-Orchestrator/publishing/) |
 
+## Related projects
+
+Agy-Squad, Agy-Orchestrator, and Agy-Context-Saver are independent Antigravity plugins that work well together.
+
+- [Agy-Squad](https://github.com/paragon-ux/Agy-Squad) ([docs](https://paragon-ux.github.io/Agy-Squad/)): `/swarm` and subagent teams: bounded squads, read-only reviewers, and SHA-256 audited reports.
+- [Agy-Context-Saver](https://github.com/paragon-ux/Agy-Context-Saver) ([docs](https://paragon-ux.github.io/Agy-Context-Saver/)): Core ACS and ACS-Transcript: bounded reads, trimmed command output, and transcript recall.
+
 ## License
 
 MIT License. Copyright (c) 2026 paragon-ux.
