@@ -1,9 +1,17 @@
-# Agy-Orchestrator
+<p align="center">
+  <img src="assets/logo.svg" width="140" alt="Agy-Orchestrator octagonal gate crest enclosing a coordinator node and three subagent lanes">
+</p>
 
-[![npm version](https://img.shields.io/npm/v/agy-orchestrator.svg)](https://www.npmjs.com/package/agy-orchestrator)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-Zensical-0e7490.svg)](https://paragon-ux.github.io/Agy-Orchestrator/)
-[![CI](https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml/badge.svg)](https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml)
+<h1 align="center">Agy-Orchestrator</h1>
+
+<p align="center"><strong>Keep coupled edits in one session. Delegate when work splits.</strong></p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/agy-orchestrator"><img src="https://img.shields.io/npm/v/agy-orchestrator.svg" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://paragon-ux.github.io/Agy-Orchestrator/"><img src="https://img.shields.io/badge/docs-Zensical-0e7490.svg" alt="Docs"></a>
+  <a href="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml"><img src="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml/badge.svg" alt="CI"></a>
+</p>
 
 Google's [Gemini 4 Hydrogen and Orchestrator announcement](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) offers built-in `Orchestrator` for single-trajectory execution and the Antigravity SDK for custom multi-model pipelines. **`Agy-Orchestrator` (`/orchestrate`) brings explicit multi-role, multi-model orchestration directly into interactive Antigravity chat with zero SDK code**, assigning Antigravity's built-in subagent roles (`research`, `self`, and `browser` when needed) proportionally to each step instead of running parallel agents on routine turns.
 
