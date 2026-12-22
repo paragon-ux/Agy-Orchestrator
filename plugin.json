@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agy-orchestrator",
   "displayName": "Agy-Orchestrator",
-  "version": "1.0.0",
-  "description": "Proportional subagent orchestration (/orchestrate) for Google Antigravity: keeps coupled edits together, assigns right-sized subagents without mid-chat cache swaps, and runs read-only review gates.",
+  "version": "1.0.1",
+  "description": "Proportional subagent orchestration (/orchestrate) for Google Antigravity: keeps coupled edits together, assigns right-sized subagents without mid-chat cache swaps, and runs read-only review gates. Standalone, and compatible with Agy-Squad and Agy-Context-Saver.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "paragon-ux",

@@ -107,10 +107,10 @@ Full documentation lives at [paragon-ux.github.io/Agy-Orchestrator](https://para
 
 ## Related projects
 
-Agy-Squad, Agy-Orchestrator, and Agy-Context-Saver are independent Antigravity plugins that work well together.
+Agy-Squad, Agy-Orchestrator, and Agy-Context-Saver are standalone Antigravity plugins. Each works on its own, and all three are compatible when installed together.
 
-- [Agy-Squad](https://github.com/paragon-ux/Agy-Squad) ([docs](https://paragon-ux.github.io/Agy-Squad/)): `/swarm` and subagent teams: bounded squads, read-only reviewers, and SHA-256 audited reports.
-- [Agy-Context-Saver](https://github.com/paragon-ux/Agy-Context-Saver) ([docs](https://paragon-ux.github.io/Agy-Context-Saver/)): Core ACS and ACS-Transcript: bounded reads, trimmed command output, and transcript recall.
+- [Agy-Squad](https://github.com/paragon-ux/Agy-Squad) ([docs](https://paragon-ux.github.io/Agy-Squad/)) adds `/swarm` and subagent teams (parallel, asynchronous boards) with bounded squads, read-only reviewers, and SHA-256 audited reports.
+- [Agy-Context-Saver](https://github.com/paragon-ux/Agy-Context-Saver) ([docs](https://paragon-ux.github.io/Agy-Context-Saver/)) adds Core ACS and ACS-Transcript for bounded reads, trimmed command output, and transcript recall.
 
 ## License
 

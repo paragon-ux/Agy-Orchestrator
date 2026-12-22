@@ -1,7 +1,7 @@
 [project]
 site_url = "https://paragon-ux.github.io/Agy-Orchestrator/"
 site_name = "Agy-Orchestrator Documentation"
-site_description = "Proportional subagent orchestration (/orchestrate) for Google Antigravity: keeps coupled edits together, assigns right-sized subagents without mid-chat cache swaps, and runs read-only review gates."
+site_description = "Proportional subagent orchestration (/orchestrate) for Google Antigravity: keeps coupled edits together, assigns right-sized subagents without mid-chat cache swaps, and runs read-only review gates. Standalone, and compatible with Agy-Squad and Agy-Context-Saver."
 site_author = "paragon-ux"
 copyright = "Copyright &copy; 2026 paragon-ux. Released under the MIT License."
 extra_css = [

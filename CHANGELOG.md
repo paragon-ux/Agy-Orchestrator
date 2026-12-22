@@ -4,6 +4,13 @@ All notable changes to `Agy-Orchestrator` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-21
+
+### Changed
+
+- Added a Related projects section to the README that links Agy-Squad, Agy-Orchestrator, and Agy-Context-Saver and notes that each works alone and together.
+- Updated the package, plugin, and docs site descriptions to say the plugin is standalone and compatible with the other two.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added
