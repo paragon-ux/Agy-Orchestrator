@@ -16,7 +16,7 @@
 Type `/orchestrate` followed by your task in Google Antigravity. Your current chat becomes the coordinator. It makes connected edits itself in one session, hands independent pieces to Antigravity's built-in `research`, `self`, and `browser` subagents only when the work really splits, and, on work big enough to need it, ends with a read-only review by separate reviewers before it calls the task done, even when your tests already pass.
 
 - **Use it** for changes that touch several files or packages and that you want checked by something other than the model that wrote them.
-- **Expect extra time on big tasks.** Small fixes stay in your main session with no subagents. When it does add review, a full benchmark run took 1.6x to 2.2x longer than built-in `Orchestrator`.
+- **It scales to the task.** Small fixes stay in your main session with no subagents. Reviewers and extra models come in only when the work is big enough to need them.
 - **It asks once before spawning subagents.** If you have not said which model the subagents should use, it asks one short question and recommends a split: faster models for mapping and mechanical checks, stronger ones for security, parity, and sign-off. If you do not answer, or the run is unattended, subagents inherit your current model.
 - **Setup is one command.** There is no other command to learn. Type `/orchestrate`.
 
