@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Rewrote the top of the README to say what `/orchestrate` does and when to skip it.
+- Rewrote the top of the README to say what `/orchestrate` does, when to skip it, and that it asks once about subagent models before spawning any.
 - Ignored the local `wt/` worktree folder in Git.
 
 ## [1.0.1] - 2026-12-21

@@ -17,6 +17,7 @@ Type `/orchestrate` followed by your task in Google Antigravity. Your current ch
 
 - **Use it** for changes that touch several files or packages and that you want checked by something other than the model that wrote them.
 - **Skip it** for one-file fixes. The review step adds time: in our benchmark a run took 1.6x to 2.2x longer.
+- **It asks once before spawning subagents.** If you have not said which model the subagents should use, it asks one short question and recommends a split: faster models for mapping and mechanical checks, stronger ones for security, parity, and sign-off. If you do not answer, or the run is unattended, subagents inherit your current model.
 - **Setup is one command.** There is no other command to learn. Type `/orchestrate`.
 
 ## Quickstart
