@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const PLUGIN_SCHEMA_URL = "https://antigravity.google/schemas/v1/plugin.json";
 const MAX_SKILL_BODY_BYTES = 24000;
-const FROZEN_SKILL_SHA256 = "c81c76946bc227c77b97ba831cf0a8c01442242b3831aefaf3c00a88ea7531a4";
+const FROZEN_SKILL_SHA256 = "c5e876ab1d0b35c466137761d74fe7c0694e1f816d24c1f4f16e457a085203dd";
 const FROZEN_RUBRIC_SHA256 = "1c17bed77dfb1f1cd6dc5d1125d520765bb536f0608fd40fcddf0175a615ae61";
 
 const __filename = fileURLToPath(import.meta.url);
