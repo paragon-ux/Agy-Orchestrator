@@ -4,6 +4,19 @@ All notable changes to `Agy-Orchestrator` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Bundled `starter-prompt`, `nonhuman`, and `ponytail` under `skills/orchestrate/references/`, so `/orchestrate` no longer points to skills it does not ship. It still prefers an installed copy.
+- Added `npm run digests:update` for contributors. It refreshes the frozen skill and rubric digests after an intentional edit.
+- Listed the built-in and bundled pieces `/orchestrate` relies on in the installation guide.
+
+### Changed
+
+- Rewrote the top of the README to say what `/orchestrate` does and when to skip it.
+- Ignored the local `wt/` worktree folder in Git.
+
 ## [1.0.1] - 2026-12-21
 
 ### Changed

@@ -13,10 +13,11 @@
   <a href="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml"><img src="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml/badge.svg" alt="CI"></a>
 </p>
 
-Agy-Orchestrator brings explicit multi-role, multi-model orchestration directly into Google Antigravity chat on Linux, macOS, and Windows (Node.js 22 or newer, zero runtime npm dependencies, zero Antigravity SDK pipeline code). Instead of fanning out parallel agents on every routine turn or swapping models mid-chat, it keeps connected edits inside one coordinator session and assigns Antigravity's built-in subagents (`research`, `self`, and `browser`) only when a step's scope calls for them.
+Type `/orchestrate` followed by your task in Google Antigravity. Your current chat becomes the coordinator. It makes connected edits itself in one session, hands independent pieces to Antigravity's built-in `research`, `self`, and `browser` subagents only when the work really splits, and ends with a read-only review by separate reviewers before it calls the task done, even when your tests already pass.
 
-- **`Agy-Orchestrator` (plugin):** Installs and manages orchestration skills for Google Antigravity (`agy` CLI and Desktop IDE) with 590 bytes of idle frontmatter and no background daemons, hooks, or MCP servers.
-- **`/orchestrate` (skill):** Turns your active session into a coordinator that keeps coupled edits together, delegates independent work to right-sized subagents at explicit gates, and runs read-only review before wrapping up.
+- **Use it** for changes that touch several files or packages and that you want checked by something other than the model that wrote them.
+- **Skip it** for one-file fixes. The review step adds time: in our benchmark a run took 1.6x to 2.2x longer.
+- **Setup is one command.** There is no other command to learn. Type `/orchestrate`.
 
 ## Quickstart
 
@@ -37,6 +38,13 @@ Reload Antigravity Desktop IDE (or open a new `agy` session) after setup finishe
 ```
 
 For `PATH` setup, local Git checkouts, archiving an earlier loose copy (`--retire-loose-skill`), and clean uninstallation, read [Installation & Setup](https://paragon-ux.github.io/Agy-Orchestrator/installation/).
+
+## What's in the package
+
+Agy-Orchestrator brings explicit multi-role, multi-model orchestration directly into Google Antigravity chat on Linux, macOS, and Windows (Node.js 22 or newer, zero runtime npm dependencies, zero Antigravity SDK pipeline code). Instead of fanning out parallel agents on every routine turn or swapping models mid-chat, it keeps connected edits inside one coordinator session and assigns Antigravity's built-in subagents (`research`, `self`, and `browser`) only when a step's scope calls for them.
+
+- **`Agy-Orchestrator` (plugin):** Installs and manages orchestration skills for Google Antigravity (`agy` CLI and Desktop IDE) with 590 bytes of idle frontmatter and no background daemons, hooks, or MCP servers.
+- **`/orchestrate` (skill):** Turns your active session into a coordinator that keeps coupled edits together, delegates independent work to right-sized subagents at explicit gates, and runs read-only review before wrapping up.
 
 ## How `/orchestrate` works
 
