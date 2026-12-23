@@ -20,6 +20,8 @@ npm run verify:package
 git diff --check
 ```
 
+If you changed `skills/orchestrate/SKILL.md` or `skills/orchestrate/references/review-rubric.md` on purpose, run `npm run digests:update` first. It rewrites the frozen SHA-256 digests in `scripts/release-preflight.mjs` and `tests/test-skill-conformance.mjs`. Review that diff in your pull request.
+
 `scripts/release-preflight.mjs` is strictly read-only. It checks `package.json` and `plugin.json` metadata, skill body byte budgets, npm file inclusion, parity between documented and executed test suites, and required policy files.
 
 ## Skill and installer changes

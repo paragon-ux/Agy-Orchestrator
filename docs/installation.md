@@ -5,7 +5,18 @@
 ## Prerequisites
 
 - Node.js 22.0.0 or newer (`>=22` required; tested on Node 22 and 24 across Linux, macOS, and Windows).
-- Google Antigravity Desktop IDE or CLI (`agy`).
+- Google Antigravity Desktop IDE or CLI (`agy`). The maintainer environment is `agy` 1.6.1 on Linux (WSL2).
+
+### What `/orchestrate` relies on
+
+Nothing outside the plugin needs to be installed. The skill uses these pieces:
+
+| Piece | Where it comes from |
+| --- | --- |
+| `research`, `self`, and `browser` subagent types, and `/swarm` | Built into Antigravity |
+| `/antigravity-guide` | Built-in Antigravity skill |
+| `/starter-prompt`, `/nonhuman`, and `/ponytail` | Bundled as `skills/orchestrate/references/starter-prompt.md`, `nonhuman.md`, and `ponytail.md`. The skill reads an installed copy of each skill first and falls back to the bundled one. |
+| Review rubric | Bundled as `skills/orchestrate/references/review-rubric.md` |
 
 ## Installation methods
 

@@ -4,6 +4,20 @@ All notable changes to `Agy-Orchestrator` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Bundled `starter-prompt`, `nonhuman`, and `ponytail` under `skills/orchestrate/references/`, so `/orchestrate` no longer points to skills it does not ship. It still prefers an installed copy.
+- Added `npm run digests:update` for contributors. It refreshes the frozen skill and rubric digests after an intentional edit.
+- Listed the built-in and bundled pieces `/orchestrate` relies on in the installation guide.
+
+### Changed
+
+- Reordered the README so the first screen covers what `/orchestrate` is, the install and run commands, and what you get, including model routing as core execution strategy and the one-question prompt before spawning subagents. Added a Scope discipline section documenting the bundled `starter-prompt.md` (linking the OpenAI Cookbook's Codex Prompting Guide), `nonhuman.md`, `ponytail.md`, and `review-rubric.md` files alongside how they curb scope expansion and line-count growth. The six-step loop and comparison with built-in `Orchestrator` moved below Quickstart, and the benchmark numbers stay in the Benchmarks section.
+- Removed README wording that implied reviewers are a different model from the author. Subagents inherit your model unless you choose otherwise.
+- Ignored the local `wt/` worktree folder in Git.
+
 ## [1.0.1] - 2026-12-21
 
 ### Changed
