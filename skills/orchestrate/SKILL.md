@@ -100,6 +100,6 @@ Default subagents to `inherit` (except `browser` -> `flash` unless user-overridd
 
 ## Composition
 
-- When installed, pair with `/starter-prompt` (git safety and end-to-end verification), `/nonhuman` (terse intra-session execution, while `Proportional sizing` and scoped briefs govern cross-agent fan-out), and `/ponytail` (minimal complete diffs and reuse over new code).
+- Pair with `/starter-prompt` (git safety and end-to-end verification), `/nonhuman` (terse intra-session execution, while `Proportional sizing` and scoped briefs govern cross-agent fan-out), and `/ponytail` (minimal complete diffs and reuse over new code). Use the installed skill if present; otherwise read the bundled copies at `references/starter-prompt.md`, `references/nonhuman.md`, and `references/ponytail.md` (resolve against this skill's directory, and inline the relevant rules into subagent briefs that cannot read it).
 - Consult built-in `/antigravity-guide` for live model availability, thinking levels, and `Orchestrator` settings.
 - Project specs take precedence on deliverables, parity rules, and test scope.
