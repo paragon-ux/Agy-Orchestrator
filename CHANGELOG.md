@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Reordered the README so the first screen covers what `/orchestrate` is, the install and run commands, and what you get, including that it asks once about subagent models before spawning any. The six-step loop and the comparison with built-in `Orchestrator` moved below the Quickstart, and the benchmark numbers stay in the Benchmarks section.
+- Reordered the README so the first screen covers what `/orchestrate` is, the install and run commands, and what you get, including model routing as core execution strategy and the one-question prompt before spawning subagents. Added a Scope discipline section documenting the bundled `starter-prompt.md` (linking the OpenAI Cookbook's Codex Prompting Guide), `nonhuman.md`, `ponytail.md`, and `review-rubric.md` files alongside how they curb scope expansion and line-count growth. The six-step loop and comparison with built-in `Orchestrator` moved below Quickstart, and the benchmark numbers stay in the Benchmarks section.
 - Removed README wording that implied reviewers are a different model from the author. Subagents inherit your model unless you choose otherwise.
 - Ignored the local `wt/` worktree folder in Git.
 
