@@ -24,7 +24,7 @@ All three checks must hold before calling `invoke_subagent`; if any check fails,
 2. **Self-contained brief**: The task can be specified with verified existing file paths and 5 to 15 verbatim active requirement lines without re-explaining the coordinator's full conversation history.
 3. **Net leverage**: Cold-context inspection or true concurrency saves more tokens and rework than spawning, briefing, supervising, and integrating a child session.
 
-## Native `Orchestrator` cache swaps and `enter_plan_mode` guard
+## Native `Orchestrator` model swaps and `enter_plan_mode` guard
 
 In Antigravity's built-in `Orchestrator` mode (`Orchestrator (Neon)` and `Orchestrator (Carbon)`), the planner model (`Neon` or `Carbon`) runs in Plan Mode (where edit tools are disabled) and hands an internal `<plan>` block to the fast execution model (`Helium` or `Hydrogen`) via `exit_plan_mode`.
 

@@ -9,7 +9,7 @@ Before spawning its first subagent, `/orchestrate` checks whether subagent model
 | Situation | Behavior |
 | :--- | :--- |
 | Unspecified preference | Asks once concisely whether you prefer `inherit`, tier aliases (`flash_lite`, `flash`, `pro`), or explicit Gemini 4 models, recommending fast tiers for mapping/docs and `pro` or frontier for parity, security, and sign-off. Asks which primary model is active only if neither your prompt nor host metadata discloses it. |
-| Asked which primary model to pick | Recommends standalone `Gemini Neon` or `Gemini Carbon` over built-in `Orchestrator` mode on Pro, Ultra, and Team plans for multi-wave subagent work, avoiding intra-session prompt-cache swaps. |
+| Asked which primary model to pick | Recommends standalone `Gemini Neon` or `Gemini Carbon` over built-in `Orchestrator` mode on Pro, Ultra, and Team plans for multi-wave subagent work, avoiding intra-session model swaps that reset prompt cache. |
 | Active primary is native `Orchestrator` | Recommends pairing fast workers with an explicit standalone frontier model (`Gemini Neon (High)`/`(XHigh)` or `Gemini Carbon (High)`) for Step 4 and Step 6 sign-off rather than `inherit`, because `inherit` spawns a nested `Orchestrator` child whose reads run on the fast executor. |
 | Uniform frontier or `XHigh` user pin | Applies the pin without extra prompts and folds mechanical, docs, and hygiene checks into substantive reviewers instead of spawning dedicated high-tier hygiene subagents. |
 | Unattended or default fallback | Uses `inherit`, except `TypeName: "browser"`, which defaults to `Model: "flash"` unless overridden. |

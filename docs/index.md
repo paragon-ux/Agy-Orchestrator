@@ -61,7 +61,7 @@ flowchart LR
 
 | Task | Recommendation | Why |
 | :--- | :--- | :--- |
-| Multi-step feature, cross-layer bug fix, UI check, or security review | Use `/orchestrate` | Proportional subagent gates and independent review catch defects that passing unit tests miss while avoiding mid-chat cache swaps. |
+| Multi-step feature, cross-layer bug fix, UI check, or security review | Use `/orchestrate` | Proportional subagent gates and independent review catch defects that passing unit tests miss while avoiding mid-chat model swaps that reset prompt cache. |
 | Speed-first work where passing unit tests is enough | Stay in built-in `Orchestrator` | Built-in mode skips post-edit review and finished `1.6x` to `2.2x` faster in completed matched runs. |
 | Single-file tweak, copy edit, quick lookup, or prototype | Skip `/orchestrate` | Extra coordination and review add wait time without enough risk to pay off. |
 

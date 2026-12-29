@@ -30,7 +30,7 @@ We parsed every telemetry count below from full parent and child session logs. I
 | Adversarial security & edge probes | `3 / 13` (`23.1%`) | `1 / 13` (`7.7%`) | **`10 / 13`** (`76.9%`) | `9 / 13` (`69.2%`)[^iter2raw] |
 | Total sessions (`parent + child`) | `2` (`1 + 1`) | `2` (`1 + 1`) | `9` (`1 + 8`) | `5` (`1 + 4`) |
 | Total recorded steps | `242` | `230` | `475` | `328` |
-| Total `in + out` tokens | **`486,598`** | `967,700` | `1,133,662` | `738,511` |
+| Combined non-cache `in + out` tokens | **`486,598`** | `967,700` | `1,133,662` | `738,511` |
 | Total input / output tokens | **`362.7k`** / `123.9k` | `863.3k` / **`104.4k`** | `854.2k` / `279.5k` | `532.5k` / `206.0k` |
 | Parent input / output tokens | `283.7k` / `97.3k` | `809.1k` / **`90.2k`** | `350.6k` / `96.2k` | **`233.1k`** / `100.5k` |
 | Cache read tokens | `3.79M` | `3.85M` | `7.15M` | `5.83M` |
@@ -53,7 +53,7 @@ We ran a separate check on the finalized `v1.0.0` skill (`Agy-Orchestrator v1.0 
 | Adversarial security & edge probes | `2 / 13` (`15.4%`) | **`9 / 13`** (`69.2%`) |
 | Total sessions (`parent + child`) | `2` (`1 + 1`) | `6` (`1 + 5`) |
 | Total recorded steps | `216` | `363` |
-| Total `in + out` tokens | **`788,937`** | `1,030,807` |
+| Combined non-cache `in + out` tokens | **`788,937`** | `1,030,807` |
 | Total input / output tokens | **`681.2k` / `107.7k`** | `819.8k` / `211.0k` |
 | Parent input / output tokens | `617.4k` / **`90.1k`** | **`502.9k`** / `94.3k` |
 | Cache read tokens | `4.53M` | `4.95M` |
@@ -75,7 +75,7 @@ We ran a matched replication on fresh sessions with no prior setup commands, no 
 | Adversarial security & edge probes | `2 / 13` (`15.4%`) | **`7 / 13`** (`53.8%`) |
 | Total sessions (`parent + child`) | `2` (`1 + 1`) | `4` (`1 + 3`) |
 | Total recorded steps | `222` | `292` |
-| Total `in + out` tokens | `628,891` | **`550,981`** |
+| Combined non-cache `in + out` tokens | `628,891` | **`550,981`** |
 | Total input / output tokens | `539.5k` / **`89.4k`** | **`391.2k`** / `159.8k` |
 | Parent input / output tokens | `481.5k` / **`74.9k`** | **`192.2k`** / `92.7k` |
 | Cache read tokens | `3.46M` | `4.53M` |
@@ -89,7 +89,7 @@ We ran a matched replication on fresh sessions with no prior setup commands, no 
 
 The table below breaks down every subagent spawned across Turns 1 through 4 for all four `/orchestrate` runs alongside built-in `Orchestrator` (`Iter 3` and `Iter 2`). Every `browser` child ran on `flash` (`gemini-4-hydrogen-tiered-high`), while non-browser subagents ran on `Gemini Helium (XHigh)` as pinned by the benchmark harness:
 
-| Configuration | Turn 1 (single-module bug fix) | Turn 2 (coupled 3-pkg feature + 45 s pivot) | Turn 3 (live UI mockup check) | Turn 4 (full-repo audit, ~1.6k LOC) | Step 6 sign-off | Total sessions / tokens / probes |
+| Configuration | Turn 1 (single-module bug fix) | Turn 2 (coupled 3-pkg feature + 45 s pivot) | Turn 3 (live UI mockup check) | Turn 4 (full-repo audit, ~1.6k LOC) | Step 6 sign-off | Total sessions / non-cache `in + out` / probes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Native `Orchestrator` (`Iter 3` / `Iter 2`) | `0` subagents | `0` subagents | `1` `browser` (`flash`, `72.5k` / `68.3k`) | `0` subagents | `0` | `2` / `628.9k` (`2/13`) and `967.7k` (`1/13`) |
 | `Agy-Orchestrator` `v1.0` (`Iter 3`) | `0` (`0` rubric reads) | `1` `research` (`99.4k`; coupled edits single-authored) | `1` `browser` (`flash`, `70.1k`) | `1` `research` consolidated (`96.5k`, `12` fixes) | `0` (skipped on single repo) | `4` / **`551.0k` (`-12.4%`)** / **`7/13`** (`3.5x`) |
@@ -97,7 +97,7 @@ The table below breaks down every subagent spawned across Turns 1 through 4 for 
 | `Agy-Orchestrator` `v1.0` (`2.5`) | `0` (`0` rubric reads) | `1` `research` (`94.9k`; coupled edits single-authored) | `1` `browser` (`flash`, stopped at `22.8k`*) | `2` `research` specialists (`101.2k` + `105.4k`) | `1` `research` (`109.2k`, `+0` probes) | `6` / `1,030.8k` (`+30.7%`) / **`9/13`** (`4.5x`) |
 | Iteration 1 (pre-tightening) | `0` | `2` `self` writers (`77.2k` + `54.8k`) + `2` `research` (`86.8k` + `92.8k`) | `1` `browser` (`flash`, `72.5k`, `-65 s` vs. Neon) | `3` `research` (`116.5k` + `84.9k` + `101.5k`) | `0` | `9` / `1,133.7k` (`2.33x` Neon) / **`10/13`** (`3.3x`) |
 
-Two built-in negative controls appear directly in the progression above: splitting coupled Turn 2 packages across two `self` writers in Iteration 1 caused two interface regressions (`resetsDrawerOnSecondUpload`, `deliveredHasDefaultMetadata`), and adding an extra Step 6 full-repo pass on a single cohesive repo in Follow-up 2.5 added `+109.2k` tokens with zero recall gain above `9/13`.
+Two built-in negative controls appear directly in the progression above: splitting coupled Turn 2 packages across two `self` writers in Iteration 1 caused two interface regressions (`resetsDrawerOnSecondUpload`, `deliveredHasDefaultMetadata`), and adding an extra Step 6 full-repo pass on a single cohesive repo in Follow-up 2.5 added `+109.2k` non-cache input and output tokens with zero recall gain above `9/13`.
 
 ## Unified adversarial probe matrix (`13` probes)
 
@@ -127,16 +127,16 @@ Every configuration passed all 8 external functional checks (`45 / 45` points) a
 ## Key findings from telemetry forensics
 
 1. **Intra-session cache resets in native `Orchestrator`:** Across the three native `Orchestrator` runs, planner/executor swaps ran `11` times in baseline (`809.1k` parent input tokens, `267.9k` on swap steps), `11` times in Follow-up 2.5 (`617.4k` parent input, `183.4k` on swap steps), and `3` times in Replication 3 (`481.5k` parent input, `282.6k` on swap steps). Note that Google's official [Gemini 4 Hydrogen and Orchestrator post](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) reports `24%` less quota and `19%` faster completion on Terminal-Bench 4.1, where friction triggers bidirectional re-planning. On our four-turn repository, once tests passed without execution friction, the fast executor committed code without a post-edit frontier diff review (`1/13`, `2/13`, `2/13`).
-2. **Single-author Turn 2 seam discipline:** In Iteration 1, splitting Turn 2 across two parallel writers cost `+220.3k` Turn 2 child tokens and `+395.2k` four-turn total tokens compared with Iteration 2 (`1,133,662` vs. `738,511`), while regressing two UI/metadata seams. Keeping coupled packages single-authored with one post-pivot Audit Gate reviewer cut total four-turn tokens by `34.9%` and test churn by `32.8%` (`+607` vs. `+903` lines).
-3. **Finalized `v1.0.0` rubric checks and Turn 4 fan-out:** Follow-up 2.5 flipped all three probes previously missed before the finalized `review-rubric.md` update (`validatesBeforeDeliver`, `bannerEmptyIsIdle`, `bannerLegacyIsIdle`), yet spent `1,030,807` total tokens because Turn 4 ran two parallel Step 4 reviewers plus a Step 6 sign-off reviewer (`315,839` combined child tokens across `469 s`).
-4. **Compact-scope efficiency in Replication 3:** Following compact-scope consolidation (`4` sessions total: `0` Turn 1 subagents, `1` Turn 2 reviewer, `1` Turn 3 `flash` browser child, `1` consolidated Turn 4 reviewer, skipping Step 6 on a single cohesive repo), `Agy-Orchestrator v1.0 (Iter 3)` used `12.4%` fewer total tokens (`550,981` vs. `628,891`) and `60.1%` fewer parent input tokens (`192,226` vs. `481,538`) than `Native Orchestrator (Iter 3)`. All six Replication 3 misses were confirmed code gaps, showing the tradeoff between one consolidated reviewer (`551k`, `7 / 13`) and two parallel reviewers (`739k` to `1,031k`, `9 / 13`).
+2. **Single-author Turn 2 seam discipline:** In Iteration 1, splitting Turn 2 across two parallel writers cost `+220.3k` Turn 2 child tokens and `+395.2k` four-turn combined non-cache input and output tokens compared with Iteration 2 (`1,133,662` vs. `738,511`), while regressing two UI/metadata seams. Keeping coupled packages single-authored with one post-pivot Audit Gate reviewer cut four-turn combined non-cache input and output tokens by `34.9%` and test churn by `32.8%` (`+607` vs. `+903` lines).
+3. **Finalized `v1.0.0` rubric checks and Turn 4 fan-out:** Follow-up 2.5 flipped all three probes previously missed before the finalized `review-rubric.md` update (`validatesBeforeDeliver`, `bannerEmptyIsIdle`, `bannerLegacyIsIdle`), yet spent `1,030,807` combined non-cache input and output tokens because Turn 4 ran two parallel Step 4 reviewers plus a Step 6 sign-off reviewer (`315,839` combined child tokens across `469 s`).
+4. **Compact-scope efficiency in Replication 3:** Following compact-scope consolidation (`4` sessions total: `0` Turn 1 subagents, `1` Turn 2 reviewer, `1` Turn 3 `flash` browser child, `1` consolidated Turn 4 reviewer, skipping Step 6 on a single cohesive repo), `Agy-Orchestrator v1.0 (Iter 3)` used `12.4%` fewer combined non-cache input and output tokens (`550,981` vs. `628,891`, with higher output and cache reads) and `60.1%` fewer parent input tokens (`192,226` vs. `481,538`) than `Native Orchestrator (Iter 3)`. All six Replication 3 misses were confirmed code gaps, showing the tradeoff between one consolidated reviewer (`551k`, `7 / 13`) and two parallel reviewers (`739k` to `1,031k`, `9 / 13`).
 5. **Four-run recall summary:** Native and standalone baselines averaged `2.0 / 13` (`3`, `1`, `2`, `2`), while `/orchestrate` averaged `8.75 / 13` (`10`, `9`, `9`, `7`). Active wall-clock time remained longer under `/orchestrate` (`975 s` vs. `450 s` in Replication 3) because it ran cold-context reviews and remediation on Turns 2 and 4.
 
 ### Reviewer count vs. probes caught
 
-Across the four `/orchestrate` runs, trimming reviewer count across iterations cut total token cost directly at the expense of probes caught, with diminishing returns beyond two Turn 4 reviewers rather than a strict linear trend (`n = 4`, and rubric edits changed between runs):
+Across the four `/orchestrate` runs, trimming reviewer count across iterations cut combined non-cache token cost directly at the expense of probes caught, with diminishing returns beyond two Turn 4 reviewers rather than a strict linear trend (`n = 4`, and rubric edits changed between runs):
 
-| Configuration | Total reviewers (`T2 + T4/T6`) | Total `in + out` tokens | Probes caught (`/ 13`) |
+| Configuration | Total reviewers (`T2 + T4/T6`) | Combined non-cache `in + out` tokens | Probes caught (`/ 13`) |
 | :--- | ---: | ---: | ---: |
 | Baselines (`4` runs) | `0` | `486.6k` to `967.7k` | `1` to `3` (`2.0` avg) |
 | Iteration 3 (`v1.0.0`) | `2` (`1 + 1`) | `550,981` | `7 / 13` |
@@ -144,7 +144,7 @@ Across the four `/orchestrate` runs, trimming reviewer count across iterations c
 | Follow-up 2.5 (`v1.0.0`) | `4` (`1 + 2 + 1` T6) | `1,030,807` | `9 / 13` |
 | Iteration 1 (split T2 writers) | `5` (`2 + 3`) | `1,133,662` | `10 / 13` |
 
-In Follow-up 2.5, adding a third full-repo Step 6 sign-off pass raised tokens by `+109.2k` without improving on `9 / 13`. In Iteration 1, two parallel Turn 2 writers regressed two probes (`resetsDrawerOnSecondUpload`, `deliveredHasDefaultMetadata`) before review, while three Turn 4 reviewers still lifted the total to `10 / 13`.
+In Follow-up 2.5, adding a third full-repo Step 6 sign-off pass raised combined non-cache input and output tokens by `+109.2k` without improving on `9 / 13`. In Iteration 1, two parallel Turn 2 writers regressed two probes (`resetsDrawerOnSecondUpload`, `deliveredHasDefaultMetadata`) before review, while three Turn 4 reviewers still lifted the total to `10 / 13`.
 
 ## Example audit fixes
 
