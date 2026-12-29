@@ -17,6 +17,7 @@
     "uninstall": "node scripts/install-register.mjs --uninstall",
     "status": "node scripts/install-register.mjs --status",
     "preflight": "node scripts/release-preflight.mjs",
+    "digests:update": "node tests/update-frozen-digests.mjs",
     "verify:package": "node tests/verify-package.mjs --self-test && npm pack --dry-run --json | node tests/verify-package.mjs -",
     "check:syntax": "node scripts/check-syntax.mjs",
     "test": "node scripts/check-syntax.mjs && node tests/test-skill-conformance.mjs && node tests/test-cli.mjs && node tests/test-lifecycle-installer.mjs && node tests/test-check-only-readonly.mjs && node tests/test-public-copy-hygiene.mjs && node tests/verify-package.mjs --self-test",

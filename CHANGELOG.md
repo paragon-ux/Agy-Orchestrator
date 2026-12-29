@@ -4,6 +4,21 @@ All notable changes to `Agy-Orchestrator` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Added `npm run digests:update` (`tests/update-frozen-digests.mjs`) for contributors to refresh frozen skill and rubric SHA-256 digests and line-count locks after intentional edits.
+- Documented the built-in and bundled components `/orchestrate` relies on and noted the maintainer `agy 1.6.1` (Linux/WSL2) environment in `docs/installation.md`.
+- Updated `ADR-005` in `DECISIONS.md` to record the Quickstart-first `README.md` layout.
+
+### Changed
+
+- Reorganized `README.md` into shorter sections (`Quickstart`, `What you get`, `What you type`, `What your agent sees`, `How /orchestrate works`, `Compared with built-in Orchestrator`, and `Benchmarks`), reporting idle frontmatter as roughly `100` to `150` tokens and documenting the primary model boundary and inline model pinning.
+- Switched README image and license links to absolute GitHub URLs so they render on `npmjs.com`.
+- Clarified that subagents inherit your active model unless you select tiered routing (`browser` defaults to `flash`), removing wording that implied reviewers automatically run a different model.
+- Added `wt/` to `.gitignore` and aligned `Agy-Context-Saver` and `Agy-Squad` cross-links.
+
 ## [1.0.1] - 2026-12-21
 
 ### Changed
