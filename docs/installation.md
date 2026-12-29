@@ -30,8 +30,8 @@ npx --package=agy-orchestrator agy-orchestrator setup
 
 `agy-orchestrator setup` performs three safe operations:
 
-1. Validates any existing `~/.gemini/config/config.json` read-only via `O_NOFOLLOW` regular-file checks (failing closed without writing if `config.json` is malformed or symlinked). Because pure-skill plugins without `"enabled": false` are enabled automatically by Antigravity, setup never writes to `config.json`, `hooks.json`, or `mcp_config.json`.
-2. Copies the allowlisted plugin bundle matching `package.json` `"files"` into `~/.gemini/config/plugins/agy-orchestrator` when run from `npx`, `node_modules`, or `--copy` (or creates a directory symlink / Windows junction when run from a persistent local git checkout).
+1. Validates any existing `~/.gemini/config/config.json` read-only via `O_NOFOLLOW` regular-file checks (failing closed without writing if `config.json` is malformed or symlinked). Because pure-skill plugins without `"enabled": false` are enabled automatically by Antigravity, setup never writes to `config.json`, `hooks.json`, or `mcp_config.json` (if you previously disabled the plugin in `config.json`, re-enable it via `agy plugin enable agy-orchestrator` or the Customizations UI).
+2. Copies the allowlisted plugin bundle from `package.json` `"files"` into `~/.gemini/config/plugins/agy-orchestrator` when run via `npx`, `node_modules`, or `--copy`. From a persistent local git checkout, it creates a directory symlink (or Windows junction) instead.
 3. Installs a managed `agy-orchestrator` CLI shim into `~/.gemini/antigravity/bin/` (`0755` on POSIX; both extensionless and `.cmd` on Windows) without overwriting any pre-existing unmanaged executable.
 
 Antigravity discovers newly installed pure-skill plugins automatically from the next turn. If the Desktop UI Customizations page (`customization://agy-orchestrator`) has not refreshed its local directory cache yet, refresh the UI or restart the desktop app to view the plugin card.
@@ -126,7 +126,7 @@ agy-orchestrator status --json
 ```text
 Checking Agy-Orchestrator installation status...
 
-- Native Plugin (agy-orchestrator): ACTIVE (~/.gemini/config/plugins/agy-orchestrator [linked], v1.0.0)
+- Native Plugin (agy-orchestrator): ACTIVE (~/.gemini/config/plugins/agy-orchestrator [linked], v1.0.1)
 - Bundled /orchestrate Skill & Review Rubric: VERIFIED
 - CLI Shim (agy-orchestrator): INSTALLED (~/.gemini/antigravity/bin, on PATH)
 - Plugin Enabled (config.json): ENABLED
@@ -154,3 +154,5 @@ agy-orchestrator uninstall --restore-loose-skill
 # Zero-PATH fallback via npx:
 npx --package=agy-orchestrator agy-orchestrator uninstall
 ```
+
+Reload Antigravity Desktop IDE (or open a new `agy` session) after uninstalling so the removed skill clears cleanly.

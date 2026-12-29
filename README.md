@@ -41,6 +41,8 @@ Setup links or copies the plugin into `~/.gemini/config/plugins/agy-orchestrator
 npx --package=agy-orchestrator agy-orchestrator uninstall
 ```
 
+Pause anytime by skipping `/orchestrate` (or run `agy plugin disable agy-orchestrator` to hide its idle frontmatter). Uninstalling removes only the plugin and CLI shim, leaves `config.json`, other plugins, and unmanaged binaries untouched, and clears on reload or in a new session.
+
 ## What you get
 
 - Small fixes stay in your main chat with zero extra subagents. Reviewers and isolated workers spin up only when the task is large enough to benefit.
@@ -50,9 +52,11 @@ npx --package=agy-orchestrator agy-orchestrator uninstall
 
 ## What you type
 
-Run `/orchestrate <task>` directly in chat. Before spawning subagents, `/orchestrate` asks one short question if your subagent model preference is unset (`inherit`, per-angle tiering, or named models).
+Run `/orchestrate <task>` directly in chat. Before spawning subagents, `/orchestrate` asks one short question if your subagent model preference is unset (`inherit`, per-role tiering, or named models).
 
-If you skip the question or run unattended, subagents inherit your active model (`browser` defaults to `flash`). When you opt into tiered routing, faster tiers (`flash_lite`/`flash`) handle mapping and mechanical checks while stronger tiers (`pro` or standalone frontier) handle parity, security, and sign-off without swapping your coordinator's model mid-chat.
+Choose a standalone primary model (such as `Gemini Neon` or `Gemini Carbon`) in the model selector or `/model`. `/orchestrate` cannot switch your active primary model mid-chat, and leaving `inherit` active under built-in `Orchestrator` spawns nested `Orchestrator` subagents whose file reads run on its fast executor.
+
+To skip the Turn-1 question (including in unattended `agy -p` runs), state your subagent tiers or named models in your prompt or project instructions (`AGENTS.md`). If left unspecified, subagents inherit your active model (`browser` defaults to `flash`). When you opt into tiered routing, faster tiers (`flash_lite`/`flash`) handle mapping and mechanical checks while stronger tiers (`pro` or a named frontier model) handle spec parity, security, and sign-off without swapping your coordinator's model mid-chat.
 
 ## What your agent sees
 
@@ -60,7 +64,7 @@ When idle, Antigravity sees only roughly `100` to `150` tokens of skill frontmat
 
 - `starter-prompt.md` handles startup inspection, Git safety, and end-to-end verification, adapted from the OpenAI Cookbook's [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide). Uses your installed `/starter-prompt` copy if present.
 - `nonhuman.md` and `ponytail.md` keep execution batched, diffs minimal, and existing helpers reused before adding new abstractions. Uses your installed copies if present.
-- `review-rubric.md` always loads from this plugin and only when spawning read-only reviewers. It structures findings by impact (`Blocker`, `High`, `Medium`, `Low`) and authority (`Spec` for required specification fixes, `Security`, `Hardening` for optional defense-in-depth, and `Hygiene`), with exact `file:line` citations, test-assertion checks, and estimated diff size (`Est. LOC`).
+- `review-rubric.md` always loads from this plugin, and only when spawning read-only reviewers. It ranks findings by impact (`Blocker`, `High`, `Medium`, `Low`) and labels authority (`Spec` for required specification fixes, `Security`, `Hardening` for optional defense-in-depth, or `Hygiene`). Each item includes exact `file:line` citations, test-assertion checks, and estimated diff size (`Est. LOC`).
 
 ## How `/orchestrate` works
 
@@ -73,7 +77,7 @@ Unlike `/swarm`, which coordinates peers asynchronously across a shared message 
 | `3. Verify locally` | Unit owner | Runs formatting, lint, and tests until green; merges separate worktrees back before review. |
 | `4. Audit gate` | Read-only `research` reviewers scaled to scope | Uses 1 reviewer on compact scopes and fans out to specialists per subsystem on larger scopes. |
 | `5. Triage & fix` | Main coordinator | Deduplicates findings, resolves required `Spec` vs. optional `Hardening` conflicts, checks remediation diff size against `Est. LOC`, and reruns verification. |
-| `6. Final sign-off` | Read-only `research` reviewers (multi-unit tasks) | Verifies cross-unit manifests, checklists, and boundaries; single-unit tasks skip when Step 4 covered the scope. |
+| `6. Final sign-off` | Read-only `research` reviewers (multi-unit tasks) | Verifies cross-unit package/config files, checklists, and boundaries; single-unit tasks skip when Step 4 covered the scope. |
 
 Delegated writers below the frontier tier hand work back to the coordinator on four triggers: edits or public signature changes outside their owned paths, two consecutive failures on the same check, unauthorized test weakening, or an unspecified contract branch. Read [Workflow & Model Matrix](https://paragon-ux.github.io/Agy-Orchestrator/workflow/) for the full tier matrix and examples.
 
@@ -94,7 +98,7 @@ Google's [Gemini 4 Hydrogen and Orchestrator announcement](https://antigravity.g
 
 We ran four matched four-turn pairs on a three-package Node.js webhook relay fixture: three pairs against built-in `Orchestrator` (two completed cleanly) and one against standalone `Gemini Neon`, with all `70 / 70` functional tests passing.
 
-Across those runs, `/orchestrate` caught **`8.75` vs. `2.0 / 13`** adversarial security and edge-case probes on average (`3.5x` to `9x` against built-in `Orchestrator`). In both completed built-in `Orchestrator` pairs, it used **`12.4%` to `23.7%` fewer non-cache input + output tokens** (`60.1%` to `71.2%` fewer parent input tokens), trading higher output and cache-read tokens and `1.6x` to `2.2x` longer wall-clock time for review and remediation.
+Across those runs, `/orchestrate` caught **`8.75` vs. `2.0 / 13`** adversarial security and edge-case probes on average (`3.5x` to `9x` against built-in `Orchestrator`). In both completed built-in `Orchestrator` pairs, it used **12.4% to 23.7% fewer combined non-cache input and output tokens** (60.1% to 71.2% fewer parent input tokens). The tradeoff was higher output and cache-read volume, plus 1.6x to 2.2x longer wall-clock time for review and remediation.
 
 ![Adversarial recall vs. non-cache input + output tokens across four matched runs](https://raw.githubusercontent.com/paragon-ux/Agy-Orchestrator/main/docs/assets/orchestrator-benchmark.svg)
 

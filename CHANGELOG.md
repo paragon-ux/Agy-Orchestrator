@@ -9,11 +9,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - Added `npm run digests:update` (`tests/update-frozen-digests.mjs`) for contributors to refresh frozen skill and rubric SHA-256 digests and line-count locks after intentional edits.
-- Documented the built-in and bundled components `/orchestrate` relies on and noted the maintainer `agy 1.6.1` (Linux/WSL2) environment in `docs/installation.md`, and updated `ADR-005` in `DECISIONS.md` to record the Quickstart-first README layout.
+- Documented the built-in and bundled components `/orchestrate` relies on and noted the maintainer `agy 1.6.1` (Linux/WSL2) environment in `docs/installation.md`.
+- Updated `ADR-005` in `DECISIONS.md` to record the Quickstart-first `README.md` layout.
 
 ### Changed
 
-- Tightened `README.md` around Quickstart, install and uninstall footprint, model routing and the one-question model handshake, bundled scope-discipline references (linking the OpenAI Cookbook's Codex Prompting Guide), and matched benchmarks, switching image and license links to absolute GitHub URLs so they render on `npmjs.com`.
+- Reorganized `README.md` into shorter sections (`Quickstart`, `What you get`, `What you type`, `What your agent sees`, `How /orchestrate works`, `Compared with built-in Orchestrator`, and `Benchmarks`), reporting idle frontmatter as roughly `100` to `150` tokens and documenting the primary model boundary and inline model pinning.
+- Switched README image and license links to absolute GitHub URLs so they render on `npmjs.com`.
 - Clarified that subagents inherit your active model unless you select tiered routing (`browser` defaults to `flash`), removing wording that implied reviewers automatically run a different model.
 - Added `wt/` to `.gitignore` and aligned `Agy-Context-Saver` and `Agy-Squad` cross-links.
 

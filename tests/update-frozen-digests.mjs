@@ -2,7 +2,8 @@
 /**
  * Recomputes the frozen SHA-256 digests and line counts of SKILL.md and
  * review-rubric.md and updates scripts/release-preflight.mjs and
- * tests/test-skill-conformance.mjs atomically (skipping no-op writes).
+ * tests/test-skill-conformance.mjs together after validating both targets
+ * (skipping no-op writes).
  * Run after an intentional skill or rubric edit: npm run digests:update
  * Review the resulting diff and update docs/benchmarks.md per ADR-002 before committing.
  * This script is not shipped in the npm package.
