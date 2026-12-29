@@ -13,7 +13,7 @@ Nothing outside the plugin needs to be installed. The skill uses these pieces:
 
 | Piece | Where it comes from |
 | :--- | :--- |
-| `research`, `self`, and `browser` subagent types, and `/swarm` | Built into Antigravity |
+| `research`, `self`, and `browser` subagent types | Built into Antigravity |
 | `/antigravity-guide` | Built-in Antigravity skill |
 | `/starter-prompt`, `/nonhuman`, and `/ponytail` | Bundled under `skills/orchestrate/references/` (`starter-prompt.md`, `nonhuman.md`, `ponytail.md`). The skill reads an installed copy first and falls back to the bundled file. |
 | Review rubric | Bundled as `skills/orchestrate/references/review-rubric.md` |

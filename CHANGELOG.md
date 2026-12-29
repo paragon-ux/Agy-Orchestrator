@@ -8,8 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Added `npm run digests:update` (`tests/update-frozen-digests.mjs`) for contributors to refresh frozen skill and rubric SHA-256 digests after intentional edits.
-- Documented the built-in and bundled components `/orchestrate` relies on and noted the maintainer `agy 1.6.1` (Linux/WSL2) environment in `docs/installation.md`.
+- Added `npm run digests:update` (`tests/update-frozen-digests.mjs`) for contributors to refresh frozen skill and rubric SHA-256 digests and line-count locks after intentional edits.
+- Documented the built-in and bundled components `/orchestrate` relies on and noted the maintainer `agy 1.6.1` (Linux/WSL2) environment in `docs/installation.md`, and updated `ADR-005` in `DECISIONS.md` to record the Quickstart-first README layout.
 
 ### Changed
 
