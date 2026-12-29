@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agy-orchestrator",
   "displayName": "Agy-Orchestrator",
-  "version": "1.0.1",
-  "description": "Proportional subagent orchestration (/orchestrate) for Google Antigravity: keeps coupled edits together, assigns right-sized subagents without mid-chat cache swaps, and runs read-only review gates. Standalone, and compatible with Agy-Squad and Agy-Context-Saver.",
+  "version": "1.1.0",
+  "description": "Add /orchestrate to Google Antigravity (0 hooks, 0 MCP): keep coupled edits in one session, spawn subagents only when work splits, and run read-only reviews.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "paragon-ux",
@@ -13,22 +13,20 @@
   "repository": "https://github.com/paragon-ux/Agy-Orchestrator",
   "license": "MIT",
   "keywords": [
-    "antigravity",
-    "google-antigravity",
-    "agy-plugin",
     "orchestrator",
+    "agent-orchestration",
     "subagents",
     "multi-agent",
-    "gemini",
+    "multi-model",
+    "prompt-caching",
+    "token-optimization",
     "code-review",
-    "agent-orchestration",
-    "llm-orchestration",
-    "coding-agents",
+    "agent-skills",
     "agentic-coding"
   ],
   "suggestedPrompts": [
-    "/orchestrate Map this repository and propose a minimal plan before implementing the requested feature across affected packages",
-    "/orchestrate Reproduce and fix this intermittent production bug without weakening existing test assertions, then verify the diff",
-    "/orchestrate Review this repository for security boundary issues, inconsistent behavior, and duplicated logic, then fix confirmed findings"
+    "/orchestrate Map this repository's packages and propose a minimal implementation plan for: <describe feature>",
+    "/orchestrate Reproduce and fix <describe bug> without weakening existing tests, then run an independent read-only review",
+    "/orchestrate Audit this repository for security boundaries, contract drift, and duplicated logic, then fix confirmed findings"
   ]
 }

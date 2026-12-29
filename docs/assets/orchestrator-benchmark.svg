@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 492" width="920" height="492" style="max-width:100%;height:auto" role="img" aria-labelledby="orch-bench-title orch-bench-desc">
-  <title id="orch-bench-title">Agy-Orchestrator Benchmark: Recall vs. Total Tokens and Parent Cache Savings</title>
-  <desc id="orch-bench-desc">Hero two-dimensional trajectory scatter plot comparing adversarial probes caught against total tokens across all eight runs, paired on the right with average recall, paired horizontal bars showing 18.5% to 71.2% parent input reductions from avoiding model swaps, and the honest 1.6x to 2.2x wall-clock tradeoff.</desc>
+  <title id="orch-bench-title">Agy-Orchestrator Benchmark: Recall vs. Non-Cache Input + Output Tokens</title>
+  <desc id="orch-bench-desc">Hero two-dimensional trajectory scatter plot comparing adversarial probes caught against combined non-cache input and output tokens across all eight runs, paired on the right with average recall, paired horizontal bars showing 18.5% to 71.2% parent input reductions from avoiding model swaps, and the honest 1.6x to 2.2x wall-clock tradeoff.</desc>
   <defs>
     <linearGradient id="orchHdrCrest" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0891B2"/>
@@ -97,7 +97,7 @@
       <circle cx="82" cy="83" r="5" fill="#818CF8"/>
     </g>
     <text class="hdr-title" x="76" y="35">More defects caught per token across four matched runs</text>
-    <text class="hdr-sub" x="76" y="55">All 8 runs passed 70/70 checks. Green trajectory arrows move up-and-left: higher recall at lower total tokens.</text>
+    <text class="hdr-sub" x="76" y="55">All 8 runs passed 70/70 checks. Green trajectory arrows move up-and-left: higher recall at fewer in + out tokens.</text>
     <line x1="20" y1="70" x2="900" y2="70" stroke="var(--card-border)" stroke-width="1"/>
   </g>
 
@@ -145,7 +145,7 @@
       <text x="444" y="427">1,000k</text>
       <text x="564" y="427">1,200k</text>
     </g>
-    <text class="axis-title" x="324" y="447">Total input + output tokens (parent + child sessions)</text>
+    <text class="axis-title" x="324" y="447">Combined non-cache input + output tokens (parent + child sessions)</text>
     <text class="axis-title" transform="translate(42, 270) rotate(-90)">Adversarial probes caught (of 13)</text>
 
     <!-- Directional trajectory arrows (shortened 8px from destination markers) -->

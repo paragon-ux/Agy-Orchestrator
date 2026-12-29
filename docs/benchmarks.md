@@ -2,7 +2,7 @@
 
 We evaluated `Agy-Orchestrator` (`/orchestrate`) against Google Antigravity's built-in `Orchestrator` mode and standalone single-agent `Gemini Neon (XHigh)` on a four-turn software engineering benchmark. These runs measure one workflow where independent review made the largest difference, and do not yet benchmark other orchestration shapes such as large-repo mapping, multi-repo ports, or long refactors.
 
-![Adversarial recall vs. total tokens across four matched runs](assets/orchestrator-benchmark.svg)
+![Adversarial recall vs. non-cache input + output tokens across four matched runs](assets/orchestrator-benchmark.svg)
 
 ## Benchmark design
 

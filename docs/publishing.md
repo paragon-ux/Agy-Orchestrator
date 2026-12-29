@@ -15,7 +15,10 @@ The `"files"` array in `package.json` controls what ships in the published npm t
   "!docs/plans",
   "!docs/reviews/**",
   "!docs/reviews",
+  "!docs/assets/social-preview.png",
   "scripts",
+  "!scripts/release-preflight.mjs",
+  "!scripts/check-syntax.mjs",
   "skills",
   "plugin.json",
   "install.ps1",
@@ -29,8 +32,10 @@ The `"files"` array in `package.json` controls what ships in the published npm t
 Excluded from the npm tarball:
 
 - `docs/plans/` and `docs/reviews/` (internal maintainer planning and review notes)
+- `docs/assets/social-preview.png` (web OpenGraph social card served by GitHub Pages)
+- `scripts/release-preflight.mjs` and `scripts/check-syntax.mjs` (maintainer verification scripts)
 - `tests/` (unit, conformance, copy-hygiene, and lifecycle test suites)
-- `zensical.toml` and `site/` (documentation site build config and generated HTML)
+- `zensical.toml`, `overrides/`, and `site/` (documentation site build config, templates, and generated HTML)
 - `scratch/`, `artifacts/`, `.github/`, and temporary files
 
 ## Verification pipeline

@@ -1,7 +1,7 @@
 {
   "name": "agy-orchestrator",
-  "version": "1.0.1",
-  "description": "Proportional subagent orchestration (/orchestrate) for Google Antigravity: keeps coupled edits together, assigns right-sized subagents without mid-chat cache swaps, and runs read-only review gates. Standalone, and compatible with Agy-Squad and Agy-Context-Saver.",
+  "version": "1.1.0",
+  "description": "Google Antigravity /orchestrate plugin (0 hooks, 0 MCP): keep coupled edits in one session without mid-chat model swaps, spawn subagents only when work splits, and run read-only reviews. Works standalone or with Agy-Squad and Agy-Context-Saver.",
   "main": "scripts/install-register.mjs",
   "exports": {
     ".": "./scripts/install-register.mjs",
@@ -25,7 +25,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/paragon-ux/Agy-Orchestrator.git"
+    "url": "git+https://github.com/paragon-ux/Agy-Orchestrator.git"
   },
   "homepage": "https://paragon-ux.github.io/Agy-Orchestrator/",
   "bugs": {
@@ -40,15 +40,17 @@
   "keywords": [
     "antigravity",
     "google-antigravity",
+    "antigravity-plugin",
     "agy-plugin",
+    "antigravity-ide",
     "orchestrator",
+    "agent-orchestration",
     "subagents",
     "multi-agent",
-    "gemini",
+    "prompt-caching",
+    "token-optimization",
     "code-review",
-    "agent-orchestration",
-    "llm-orchestration",
-    "coding-agents",
+    "agent-skills",
     "agentic-coding"
   ],
   "files": [
@@ -59,7 +61,10 @@
     "!docs/plans",
     "!docs/reviews/**",
     "!docs/reviews",
+    "!docs/assets/social-preview.png",
     "scripts",
+    "!scripts/release-preflight.mjs",
+    "!scripts/check-syntax.mjs",
     "skills",
     "plugin.json",
     "install.ps1",

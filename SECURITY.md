@@ -2,7 +2,7 @@
 
 ## Supported releases
 
-Security fixes target the latest `1.0.x` release line.
+Security fixes target the latest minor release (`1.x`).
 
 ## Reporting a vulnerability
 
@@ -16,9 +16,9 @@ Maintainers aim to acknowledge reports within 7 calendar days and provide a stat
 
 ## Security-sensitive areas
 
-`Agy-Orchestrator` ships as a pure-skill Google Antigravity plugin (`skills/orchestrate/SKILL.md` and `skills/orchestrate/references/review-rubric.md`) with a zero-dependency Node.js installer (`scripts/install-register.mjs` and `bin/agy-orchestrator.mjs`). It installs zero background daemons, zero network services, zero MCP servers, and zero lifecycle hooks.
+`Agy-Orchestrator` ships as a pure-skill Google Antigravity plugin (`skills/orchestrate/SKILL.md` and four bundled reference files under `skills/orchestrate/references/`: `review-rubric.md`, `starter-prompt.md`, `nonhuman.md`, and `ponytail.md`) with a zero-dependency Node.js installer (`scripts/install-register.mjs` and `bin/agy-orchestrator.mjs`). It installs zero background daemons, zero network services, zero MCP servers, and zero lifecycle hooks.
 
-### Installer and profile safety (`v1.0.x`)
+### Installer and profile safety (`v1.x`)
 
 1. **Zero mutation of `config.json`, `hooks.json`, or `mcp_config.json`:** Antigravity enables discovered plugins without `"enabled": false` automatically. `scripts/install-register.mjs` never writes to `~/.gemini/config/config.json`, avoiding concurrent setting or permission-grant overwrites. When `config.json` exists, `setup` and `status` inspect it strictly read-only via `O_NOFOLLOW` regular-file checks (`openRegularFile`) and fail closed if the file is a symlink or contains malformed JSON.
 2. **Managed CLI shim markers:** CLI shims installed under `~/.gemini/antigravity/bin/` carry an explicit `AGY_ORCHESTRATOR_MANAGED_SHIM` marker (`0755` on POSIX). Neither `setup` nor `uninstall` overwrites or deletes an unmanaged executable at that path.

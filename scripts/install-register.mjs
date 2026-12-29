@@ -262,9 +262,11 @@ export function formatPathOnboardingLines(antigravityBinDir, { platform = os.pla
       `[NEXT STEP] CLI bin directory is not on your PATH: ${antigravityBinDir}`,
       "  PowerShell (current session):",
       '    $bin = "$env:USERPROFILE\\.gemini\\antigravity\\bin"; $parts = @($env:Path -split ";" | Where-Object { $_.Trim() }); if (@($parts | ForEach-Object { $_.TrimEnd("\\") }) -notcontains $bin) { $env:Path = ($parts + $bin) -join ";" }',
+      "  PowerShell (persistent user PATH, preserves REG_EXPAND_SZ):",
+      '    $bin = "$env:USERPROFILE\\.gemini\\antigravity\\bin"; $raw = "%USERPROFILE%\\.gemini\\antigravity\\bin"; $k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey("Environment"); try { $cur = [string]$k.GetValue("Path", "", [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames); $parts = @($cur -split ";" | Where-Object { $_.Trim() }); $norm = @($parts | ForEach-Object { $_.TrimEnd("\\") }); if ($norm -notcontains $bin -and $norm -notcontains $raw) { $k.SetValue("Path", (($parts + $raw) -join ";"), [Microsoft.Win32.RegistryValueKind]::ExpandString) } } finally { $k.Close() }',
       "  Or run without modifying PATH:",
-      "    npx --package=agy-orchestrator agy-orchestrator status",
-      "    npx --package=agy-orchestrator agy-orchestrator uninstall"
+      "    npx agy-orchestrator@latest status",
+      "    npx agy-orchestrator@latest uninstall"
     ];
   }
   return [
@@ -272,8 +274,8 @@ export function formatPathOnboardingLines(antigravityBinDir, { platform = os.pla
     "  Bash / Zsh (add to ~/.bashrc or ~/.zshrc):",
     '    export PATH="$HOME/.gemini/antigravity/bin:$PATH"',
     "  Or run without modifying PATH:",
-    "    npx --package=agy-orchestrator agy-orchestrator status",
-    "    npx --package=agy-orchestrator agy-orchestrator uninstall"
+    "    npx agy-orchestrator@latest status",
+    "    npx agy-orchestrator@latest uninstall"
   ];
 }
 
@@ -399,7 +401,10 @@ export function detectExistingInstallation() {
     } catch {}
     skillFilesPresent =
       fs.existsSync(path.join(pluginDest, "skills", "orchestrate", "SKILL.md")) &&
-      fs.existsSync(path.join(pluginDest, "skills", "orchestrate", "references", "review-rubric.md"));
+      fs.existsSync(path.join(pluginDest, "skills", "orchestrate", "references", "review-rubric.md")) &&
+      fs.existsSync(path.join(pluginDest, "skills", "orchestrate", "references", "starter-prompt.md")) &&
+      fs.existsSync(path.join(pluginDest, "skills", "orchestrate", "references", "nonhuman.md")) &&
+      fs.existsSync(path.join(pluginDest, "skills", "orchestrate", "references", "ponytail.md"));
   }
   const versionMismatch = Boolean(pluginExists && installedVersion !== PACKAGE_VERSION);
 
@@ -580,6 +585,8 @@ export async function runInstall(options = {}) {
     const base = lowerParts[lowerParts.length - 1];
     if (base === "hooks.json" || base === "mcp_config.json") return false;
     if (parts[0] === "docs" && DOC_EXCLUDED_ENTRIES.has(parts[1])) return false;
+    if (parts[0] === "docs" && parts[1] === "assets" && parts[2] === "social-preview.png") return false;
+    if (parts[0] === "scripts" && (parts[1] === "release-preflight.mjs" || parts[1] === "check-syntax.mjs")) return false;
     return true;
   };
 
@@ -645,7 +652,7 @@ export async function runInstall(options = {}) {
     log("  To let the agy-orchestrator plugin manage /orchestrate without duplicate discovery, run:");
     log("    agy-orchestrator setup --retire-loose-skill");
   }
-  log("\n[OK] Agy-Orchestrator setup complete. Manage in Antigravity via customization://agy-orchestrator");
+  log("\n[OK] Agy-Orchestrator setup complete. Reload Antigravity Desktop IDE (or open a new agy session), and manage via customization://agy-orchestrator");
   return after;
 }
 
@@ -746,7 +753,7 @@ export async function runUninstall(options = {}) {
     } catch {}
   }
 
-  log("\n[OK] Agy-Orchestrator uninstallation complete.");
+  log("\n[OK] Agy-Orchestrator uninstallation complete. Reload Antigravity Desktop IDE (or start a new agy session) to clear the skill.");
   return { removedPlugin, removedShims, restoredLooseSkill };
 }
 

@@ -43,7 +43,7 @@ Example `--json` payload:
 {
   "isInstalled": true,
   "isComplete": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "details": {
     "plugin": {
       "exists": true,
@@ -52,7 +52,7 @@ Example `--json` payload:
       "brokenSymlink": false,
       "isCopyFallback": false,
       "pointsElsewhere": false,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "versionMismatch": false,
       "skillFilesPresent": true,
       "path": "/home/user/.gemini/config/plugins/agy-orchestrator"
@@ -105,5 +105,5 @@ Prints the absolute filesystem path to the bundled `skills/orchestrate/SKILL.md`
 
 - `name` is `"agy-orchestrator"` (global unique plugin identifier) and `displayName` is `"Agy-Orchestrator"`.
 - `logo` points to `"assets/logo.svg"` (128x128 dual-theme SVG octagon gate crest).
-- `skills/orchestrate/SKILL.md` exposes the `/orchestrate` slash command (`22,122 / 24,000` bytes Markdown body) and lazy-loads `skills/orchestrate/references/review-rubric.md`.
+- `skills/orchestrate/SKILL.md` exposes the `/orchestrate` slash command (`22,380 / 24,000` bytes Markdown body) and pairs with four bundled reference files under `skills/orchestrate/references/`: `review-rubric.md` (always loaded from this plugin when spawning read-only reviewers), plus `starter-prompt.md`, `nonhuman.md`, and `ponytail.md` (used when standalone copies are not installed).
 - Open `customization://agy-orchestrator` inside Antigravity Desktop IDE to view or toggle the plugin (refresh the UI or restart the desktop app if the local directory cache has not updated).

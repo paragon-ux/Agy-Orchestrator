@@ -8,9 +8,10 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/agy-orchestrator"><img src="https://img.shields.io/npm/v/agy-orchestrator.svg" alt="npm version"></a>
-  <a href="https://github.com/paragon-ux/Agy-Orchestrator/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://github.com/paragon-ux/Agy-Orchestrator/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="https://paragon-ux.github.io/Agy-Orchestrator/"><img src="https://img.shields.io/badge/docs-Zensical-0e7490.svg" alt="Docs"></a>
   <a href="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml"><img src="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/github-code-scanning/codeql/badge.svg" alt="CodeQL"></a>
 </p>
 
 **Agy-Orchestrator** adds `/orchestrate` to Google Antigravity with zero hooks, MCP servers, or SDK boilerplate. In early results across 4 matched pairs where all 70/70 standard checks passed, `/orchestrate` caught **8.75 vs. 2.0 / 13** adversarial security and edge-case probes on average. In both completed built-in `Orchestrator` pairs, it also used **12.4% to 23.7%** fewer combined non-cache input and output tokens. The tradeoff is higher output and cache reads, plus 1.6x to 2.2x longer runs for independent read-only review.

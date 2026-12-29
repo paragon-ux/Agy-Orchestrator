@@ -16,6 +16,12 @@
   --md-typeset-a-color: #38bdf8;
 }
 
+.md-header__button.md-logo {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 6px;
+  padding: 2px;
+}
+
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
   height: 1.5rem;

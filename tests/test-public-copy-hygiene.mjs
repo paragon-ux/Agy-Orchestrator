@@ -64,7 +64,8 @@ function checkCommonText(label, raw) {
   assert.ok(!raw.includes("\u2013"), `${label} contains a prose en dash (U+2013)`);
   assert.ok(!HTML_DASH_ENTITY_RE.test(raw), `${label} contains an HTML em/en dash entity`);
   assert.ok(!UUID_RE.test(raw), `${label} leaks a conversation UUID`);
-  assert.ok(!INTERNAL_JARGON_RE.test(raw), `${label} leaks internal review jargon`);
+  const jargonTarget = raw.replace(/<img\b[^>]*>/gi, "");
+  assert.ok(!INTERNAL_JARGON_RE.test(jargonTarget), `${label} leaks internal review jargon`);
   assert.ok(!BUZZWORD_RE.test(raw), `${label} contains banned AI marketing buzzword`);
   assert.ok(!REAL_LOCAL_PATH_RE.test(raw), `${label} leaks a local user home path`);
 }

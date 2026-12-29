@@ -63,7 +63,7 @@
 
   <!-- Masthead -->
   <text class="hdr-title" x="24" y="34">Built-in Orchestrator vs. Agy-Orchestrator across four benchmark turns</text>
-  <text class="hdr-sub" x="24" y="54">Proportional subagent branching off one warm coordinator avoids mid-chat cache swaps and catches silent defects after checks pass</text>
+  <text class="hdr-sub" x="24" y="54">Proportional subagent branching off one warm coordinator avoids mid-chat model swaps and catches silent defects after checks pass</text>
   <line x1="24" y1="67" x2="896" y2="67" stroke="var(--card-border)" stroke-width="1"/>
 
   <!-- Column headers -->
@@ -140,7 +140,7 @@
     <text class="track-sub" x="34" y="334">0 mid-chat swaps</text>
     <text class="track-mono" x="34" y="354" style="fill:var(--green)">192k-503k in</text>
     <text class="track-sub" x="34" y="372" style="fill:var(--green)">-18.5% to -71.2%</text>
-    <text class="track-sub" x="34" y="410">590 B pure skill</text>
+    <text class="track-sub" x="34" y="410">0 hooks, 0 MCP</text>
     <text class="track-sub" x="34" y="428">Zero SDK code</text>
 
     <!-- Single unbroken Deep Teal coordinator spine -->
@@ -194,7 +194,7 @@
     <line x1="788" y1="328" x2="874" y2="328" stroke="var(--audit-border)" stroke-width="1" opacity="0.6"/>
     <text class="out-mono" x="831" y="350" style="fill:var(--teal)">551k-739k</text>
     <text class="pill-sub" x="831" y="368" style="fill:var(--green);font-weight:600">-12.4% / -23.7%</text>
-    <text class="pill-sub" x="831" y="384">total tokens</text>
+    <text class="pill-sub" x="831" y="384">in + out tokens</text>
     <line x1="788" y1="396" x2="874" y2="396" stroke="var(--audit-border)" stroke-width="1" opacity="0.6"/>
     <text class="out-mono" x="831" y="416" style="fill:var(--muted)">975-1,072 s</text>
     <text class="pill-sub" x="831" y="434">1.6x-2.2x slower</text>

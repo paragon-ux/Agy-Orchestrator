@@ -14,11 +14,12 @@ const REQUIRED = [
   "assets/architecture-overview.svg",
   "assets/logo.svg",
   "bin/agy-orchestrator.mjs",
-  "scripts/check-syntax.mjs",
   "scripts/install-register.mjs",
-  "scripts/release-preflight.mjs",
   "skills/orchestrate/SKILL.md",
   "skills/orchestrate/references/review-rubric.md",
+  "skills/orchestrate/references/starter-prompt.md",
+  "skills/orchestrate/references/nonhuman.md",
+  "skills/orchestrate/references/ponytail.md",
   "docs/architecture.md",
   "docs/benchmarks.md",
   "docs/index.md",
@@ -69,7 +70,10 @@ function validate(packages) {
       lower === "docs/plans" ||
       lower.startsWith("docs/plans/") ||
       lower === "docs/reviews" ||
-      lower.startsWith("docs/reviews/")
+      lower.startsWith("docs/reviews/") ||
+      lower === "docs/assets/social-preview.png" ||
+      lower === "scripts/release-preflight.mjs" ||
+      lower === "scripts/check-syntax.mjs"
     );
   };
 
@@ -110,6 +114,9 @@ function selfTest() {
     "docs/plans/LEDGER.md",
     "docs/reviews",
     "docs/reviews/audit.md",
+    "docs/assets/social-preview.png",
+    "scripts/release-preflight.mjs",
+    "scripts/check-syntax.mjs",
     "docs/package.tgz",
     "scripts/debug.log",
     "other/private.txt",
