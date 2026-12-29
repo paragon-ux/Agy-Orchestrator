@@ -59,7 +59,7 @@ Unlike `/swarm`, which coordinates peers asynchronously across a shared message 
 | `2. Implement` | Main session (or `self` writers in separate Git worktrees for disjoint units) | Builds each connected unit end to end; bug fixes capture failing output before editing. |
 | `3. Verify locally` | Unit owner | Runs formatting, lint, and tests until green; merges separate worktrees back before review. |
 | `4. Audit gate` | Read-only `research` reviewers scaled to scope | Uses 1 reviewer on compact scopes (up to ~2,500 lines across 15 files) and fans out to specialists per subsystem on larger scopes. |
-| `5. Triage & fix` | Main coordinator | Deduplicates findings, resolves required `Spec` vs. optional `Hardening` conflicts, checks remediation diff size against estimated `Est. LOC`, and reruns verification. |
+| `5. Triage & fix` | Main coordinator | Deduplicates findings, resolves required `Spec` vs. optional `Hardening` conflicts, checks remediation diff size against `Est. LOC`, and reruns verification. |
 | `6. Final sign-off` | Read-only `research` reviewers (multi-unit tasks) | Verifies cross-unit manifests, checklists, and boundaries; single-unit tasks skip when Step 4 covered the scope. |
 
 Delegated writers below the frontier tier receive four mechanical hand-back triggers (edits or public signature changes outside owned paths, two consecutive non-zero exits on the same check, unauthorized test weakening, or unspecified contract branches). Full workflow and model matrix: [Workflow & Model Matrix](https://paragon-ux.github.io/Agy-Orchestrator/workflow/).
@@ -79,9 +79,9 @@ Google's [Gemini 4 Hydrogen and Orchestrator announcement](https://antigravity.g
 
 ## Benchmarks vs. built-in `Orchestrator`
 
-Across four matched four-turn pairs on a three-package Node.js webhook relay fixture (three pairs against built-in `Orchestrator`, one against standalone `Gemini Neon`, all `70 / 70` functional tests passing), `/orchestrate` caught **`8.75` vs. `2.0 / 13`** adversarial security and edge-case probes on average (`3.5x` to `9x` against built-in `Orchestrator`) and used **`12.4%` to `23.7%` fewer non-cache input + output tokens** in both completed matched pairs (`60.1%` to `71.2%` fewer parent input tokens), with higher output and cache-read tokens and `1.6x` to `2.2x` longer wall-clock time for review and remediation.
+Across four matched four-turn pairs on a three-package Node.js webhook relay fixture (three pairs against built-in `Orchestrator`, two completed cleanly, plus one against standalone `Gemini Neon`; all `70 / 70` functional tests passing), `/orchestrate` caught **`8.75` vs. `2.0 / 13`** adversarial security and edge-case probes on average (`3.5x` to `9x` against built-in `Orchestrator`) and used **`12.4%` to `23.7%` fewer non-cache input + output tokens** in both completed built-in `Orchestrator` pairs (`60.1%` to `71.2%` fewer parent input tokens), with higher output and cache-read tokens and `1.6x` to `2.2x` longer wall-clock time for review and remediation.
 
-![Adversarial recall vs. total tokens across four matched runs](https://raw.githubusercontent.com/paragon-ux/Agy-Orchestrator/main/docs/assets/orchestrator-benchmark.svg)
+![Adversarial recall vs. non-cache input + output tokens across four matched runs](https://raw.githubusercontent.com/paragon-ux/Agy-Orchestrator/main/docs/assets/orchestrator-benchmark.svg)
 
 Early results (`4` matched pairs on one 4-turn Node.js workflow, pinned models): directional only. See [Benchmarks vs. Native](https://paragon-ux.github.io/Agy-Orchestrator/benchmarks/) for per-run input, output, and cache-read breakdowns, turn-by-turn tables, probe details, and caveats.
 
