@@ -13,11 +13,13 @@
   <a href="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml"><img src="https://github.com/paragon-ux/Agy-Orchestrator/actions/workflows/ci-matrix.yml/badge.svg" alt="CI"></a>
 </p>
 
-Agy-Orchestrator adds `/orchestrate` to Google Antigravity (`agy` CLI and Desktop IDE on Linux, macOS, and Windows; Node.js 22+, zero runtime dependencies, zero SDK boilerplate).
+**Agy-Orchestrator** adds `/orchestrate` to Google Antigravity with zero hooks, MCP servers, or SDK boilerplate. In early results across 4 matched pairs where all 70/70 standard checks passed, `/orchestrate` caught **8.75 vs. 2.0 / 13** adversarial security and edge-case probes on average. In both completed built-in `Orchestrator` pairs, it also used **12.4% to 23.7%** fewer combined non-cache input and output tokens. The tradeoff is higher output and cache reads, plus 1.6x to 2.2x longer runs for independent read-only review.
 
-Connected edits stay inside one warm coordinator session instead of resetting prompt cache across mid-chat planner and executor swaps. Antigravity's native `research`, `self`, and `browser` subagents spin up only at explicit gates, and larger changes finish with independent read-only review even when tests already pass.
+Connected edits stay inside one warm coordinator session instead of resetting prompt cache across mid-chat planner and executor swaps. Antigravity's native `research`, `self`, and `browser` subagents spin up only at explicit gates.
 
 ## Quickstart
+
+Requires Node.js 22+ and Google Antigravity (`agy` CLI or Desktop IDE) on Linux, macOS, and Windows (zero runtime dependencies).
 
 ```bash
 # Install the plugin and managed CLI shim
@@ -96,7 +98,7 @@ Google's [Gemini 4 Hydrogen and Orchestrator announcement](https://antigravity.g
 
 ## Benchmarks vs. built-in `Orchestrator`
 
-We ran four matched four-turn pairs on a three-package Node.js webhook relay fixture: three pairs against built-in `Orchestrator` (two completed cleanly) and one against standalone `Gemini Neon`, with all `70 / 70` functional tests passing.
+We ran four matched four-turn pairs on a three-package Node.js webhook relay fixture: three pairs against built-in `Orchestrator` (two completed cleanly) and one against standalone `Gemini Neon`, with all `70 / 70` standard functional and hygiene checks passing.
 
 Across those runs, `/orchestrate` caught **`8.75` vs. `2.0 / 13`** adversarial security and edge-case probes on average (`3.5x` to `9x` against built-in `Orchestrator`). In both completed built-in `Orchestrator` pairs, it used **12.4% to 23.7% fewer combined non-cache input and output tokens** (60.1% to 71.2% fewer parent input tokens). The tradeoff was higher output and cache-read volume, plus 1.6x to 2.2x longer wall-clock time for review and remediation.
 
