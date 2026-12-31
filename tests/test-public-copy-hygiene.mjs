@@ -22,6 +22,8 @@ function walkFiles(absDir, relPrefix = "", { skipDirs = new Set() } = {}) {
 
 const ROOT_PUBLIC_FILES = [
   "README.md",
+  "README.zh-CN.md",
+  "README.zh-TW.md",
   "CHANGELOG.md",
   "DECISIONS.md",
   "SECURITY.md",

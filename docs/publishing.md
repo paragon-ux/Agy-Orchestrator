@@ -24,6 +24,8 @@ The `"files"` array in `package.json` controls what ships in the published npm t
   "install.ps1",
   "install.sh",
   "README.md",
+  "README.zh-CN.md",
+  "README.zh-TW.md",
   "CHANGELOG.md",
   "LICENSE"
 ]
