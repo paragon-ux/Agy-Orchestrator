@@ -73,8 +73,12 @@ export function normalizePathDir(rawDir, platform = os.platform()) {
   const trimmed = String(rawDir || "").trim().replace(/^"(.*)"$/, "$1");
   if (!trimmed) return "";
   const sep = platform === "win32" ? "\\" : "/";
-  const normalized = (platform === "win32" ? path.win32.normalize(trimmed) : path.posix.normalize(trimmed))
-    .replace(/[\\/]+$/, "");
+  let normalized = platform === "win32" ? path.win32.normalize(trimmed) : path.posix.normalize(trimmed);
+  let end = normalized.length;
+  while (end > 0 && (normalized[end - 1] === "/" || normalized[end - 1] === "\\")) {
+    end -= 1;
+  }
+  normalized = normalized.slice(0, end);
   const rootFixed = normalized || sep;
   return isCaseInsensitivePlatform(platform) ? rootFixed.toLowerCase() : rootFixed;
 }
