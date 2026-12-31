@@ -7,6 +7,8 @@ const REQUIRED = [
   "package.json",
   "plugin.json",
   "README.md",
+  "README.zh-CN.md",
+  "README.zh-TW.md",
   "CHANGELOG.md",
   "LICENSE",
   "install.sh",
@@ -82,6 +84,8 @@ function validate(packages) {
     (name === "package.json" ||
       name === "plugin.json" ||
       name === "README.md" ||
+      name === "README.zh-CN.md" ||
+      name === "README.zh-TW.md" ||
       name === "CHANGELOG.md" ||
       name === "LICENSE" ||
       name === "install.sh" ||
